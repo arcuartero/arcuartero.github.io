@@ -26,7 +26,7 @@ const HeroSection = () => {
               {t("hero.badge")}
             </div>
             <h1
-              className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6"
+              className="text-4xl lg:text-5xl font-bold tracking-tight mb-6"
               dangerouslySetInnerHTML={{
                 __html: t("hero.title").replace(
                   /<span>(.*?)<\/span>/,
