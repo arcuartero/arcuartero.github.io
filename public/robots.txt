@@ -35,4 +35,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://admastr.com/sitemap.xml
+Sitemap: https://www.admastr.com/sitemap.xml

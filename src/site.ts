@@ -1,7 +1,8 @@
 // Single source of truth for business contact details and page routing.
 import type { Language } from './contexts/LanguageContext';
 
-export const SITE_URL = 'https://admastr.com';
+// Primary host: GitHub Pages serves the site on www (the bare domain is not on GitHub).
+export const SITE_URL = 'https://www.admastr.com';
 export const OWNER_NAME = 'Alberto Rodríguez Cuartero';
 export const CONTACT_EMAIL = 'arcuartero@gmail.com';
 export const CONTACT_PHONE = '+33624154552';
