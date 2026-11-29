@@ -2,6 +2,7 @@ import React, { createContext, useContext } from 'react';
 import es from '../translations/es.json';
 import en from '../translations/en.json';
 import fr from '../translations/fr.json';
+import { switchLanguagePath } from '../site';
 
 export type Language = 'es' | 'en' | 'fr';
 
@@ -48,7 +49,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode; language: L
     } catch {
       // ignore storage errors
     }
-    window.location.assign(pathForLanguage(next));
+    window.location.assign(switchLanguagePath(window.location.pathname, next) + window.location.hash);
   };
 
   const t = (key: string): string => translations[key] || key;

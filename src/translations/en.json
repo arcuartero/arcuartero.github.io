@@ -141,6 +141,8 @@
   "contact.form.submit": "Send Message",
   "contact.form.submitting": "Sending...",
   
+  "contact.form.error": "Your message could not be sent. Please try again or email me at",
+  "contact.form.privacy": "I will only use your data to answer your request. More information in the",
   "contact.form.success.title": "Message Sent Successfully!",
   "contact.form.success.message": "Thank you for contacting me. I'll get back to you as soon as possible.",
   "contact.form.success.button": "Send Another Message",

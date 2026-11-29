@@ -54,8 +54,8 @@ const testimonials = [{
   id: 7,
   name: "giskala704",
   location: "Dinamarca",
-  quote: "I worked with Alberto on setting up LinkedIn ads and am thrilled with the results. He was responsive, professional, and knowledgeable throughout the process. Arturo took the time to understand my goals and created a tailored strategy that was both effective and efficient.",
-  quoteEn: "I worked with Alberto on setting up LinkedIn ads and am thrilled with the results. He was responsive, professional, and knowledgeable throughout the process. Arturo took the time to understand my goals and created a tailored strategy that was both effective and efficient.",
+  quote: "I worked with Alberto on setting up LinkedIn ads and am thrilled with the results. He was responsive, professional, and knowledgeable throughout the process. Alberto took the time to understand my goals and created a tailored strategy that was both effective and efficient.",
+  quoteEn: "I worked with Alberto on setting up LinkedIn ads and am thrilled with the results. He was responsive, professional, and knowledgeable throughout the process. Alberto took the time to understand my goals and created a tailored strategy that was both effective and efficient.",
   countryCode: "DK",
   rating: 5
 }, {

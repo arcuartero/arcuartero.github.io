@@ -11,6 +11,14 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    // Lovable's editor script is only needed in the Lovable dev preview, not on the live site.
+    {
+      name: "lovable-editor-script",
+      apply: "serve",
+      transformIndexHtml: () => [
+        { tag: "script", attrs: { src: "https://cdn.gpteng.co/gptengineer.js", type: "module" }, injectTo: "body-prepend" },
+      ],
+    },
     mode === 'development' &&
     componentTagger(),
   ].filter(Boolean),

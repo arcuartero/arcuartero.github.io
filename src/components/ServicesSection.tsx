@@ -2,6 +2,8 @@ import React from 'react';
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { CALENDLY_URL, pagePath, type ServiceKey } from "@/site";
+import { serviceUi } from "@/content/services";
 
 const ServicesSection = () => {
   const { t } = useLanguage();
@@ -50,6 +52,7 @@ const ServicesSection = () => {
             ]}
             color="primary"
             isLeft={true}
+            page="google-ads"
           />
 
           <ServiceCard 
@@ -74,6 +77,7 @@ const ServicesSection = () => {
             ]}
             color="accent"
             isLeft={false}
+            page="facebook-ads"
           />
         </div>
       </div>
@@ -89,10 +93,11 @@ interface ServiceCardProps {
   metrics: { label: string; value: string }[];
   color: "primary" | "accent";
   isLeft: boolean;
+  page: ServiceKey;
 }
 
-const ServiceCard = ({ title, icon, description, features, metrics, color, isLeft }: ServiceCardProps) => {
-  const { t } = useLanguage();
+const ServiceCard = ({ title, icon, description, features, metrics, color, isLeft, page }: ServiceCardProps) => {
+  const { t, language } = useLanguage();
   const isAnimLeft = isLeft ? "fade-in-right" : "fade-in-left";
   const bgColor = color === "primary" ? "bg-primary/5" : "bg-accent/5";
   const iconColor = color === "primary" ? "text-primary" : "text-accent";
@@ -104,7 +109,7 @@ const ServiceCard = ({ title, icon, description, features, metrics, color, isLef
         <div className={cn("flex-shrink-0 w-16 h-16 flex items-center justify-center rounded-xl", bgColor, iconColor)}>
           {icon}
         </div>
-        <h3 className="text-2xl font-bold ml-4">{title}</h3>
+        <h3 className="text-2xl font-bold ml-4"><a href={pagePath(page, language)} className="hover:text-primary transition-colors">{title}</a></h3>
       </div>
       
       <p className="text-foreground/80 mb-6">
@@ -135,15 +140,24 @@ const ServiceCard = ({ title, icon, description, features, metrics, color, isLef
         ))}
       </div>
       
-      <a 
-        href="https://calendly.com/arcuartero/30min" 
-        className="inline-flex items-center text-sm font-medium hover:underline"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {t('contact.alternativecta')}
-        <ArrowRight className="ml-1 h-4 w-4" />
-      </a>
+      <div className="flex flex-wrap gap-x-6 gap-y-3">
+        <a
+          href={pagePath(page, language)}
+          className={cn("inline-flex items-center text-sm font-semibold hover:underline", color === "primary" ? "text-primary" : "text-accent")}
+        >
+          {serviceUi[language].learnMore}: {title}
+          <ArrowRight className="ml-1 h-4 w-4" />
+        </a>
+        <a
+          href={CALENDLY_URL}
+          className="inline-flex items-center text-sm font-medium hover:underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t('contact.alternativecta')}
+          <ArrowRight className="ml-1 h-4 w-4" />
+        </a>
+      </div>
     </div>
   );
 };

@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Phone, Mail } from "lucide-react";
+import { CONTACT_EMAIL, FORMSPREE_ENDPOINT, pagePath } from "@/site";
 
 const ContactSection = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const [formState, setFormState] = useState({
     name: '',
@@ -23,23 +24,45 @@ const ContactSection = () => {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const resetForm = () =>
+    setFormState({ name: '', email: '', phone: '', company: '', message: '', service: 'both' });
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormStatus('submitting');
-    
-    // Simulate form submission
-    setTimeout(() => {
-      console.log('Form submitted with data:', formState);
-      setFormStatus('success');
-      setFormState({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        message: '',
-        service: 'both'
+
+    const serviceLabel = t(`contact.form.service.${formState.service}`);
+
+    if (!FORMSPREE_ENDPOINT) {
+      // No form backend configured yet: hand the message to the visitor's email app.
+      const body = [
+        `${t('contact.form.name')}: ${formState.name}`,
+        `${t('contact.form.email')}: ${formState.email}`,
+        `${t('contact.form.phone')}: ${formState.phone}`,
+        `${t('contact.form.company')}: ${formState.company}`,
+        `${t('contact.form.service')}: ${serviceLabel}`,
+        '',
+        formState.message,
+      ].join('\n');
+      const subject = `Admastr – ${formState.name}`;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setFormStatus('idle');
+      return;
+    }
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...formState, service: serviceLabel, language, _subject: `Admastr – ${formState.name}` }),
       });
-    }, 1500);
+      if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
+      setFormStatus('success');
+      resetForm();
+    } catch (error) {
+      console.error(error);
+      setFormStatus('error');
+    }
   };
 
   return (
@@ -193,6 +216,15 @@ const ContactSection = () => {
                     </>
                   ) : t('contact.form.submit')}
                 </button>
+                {formStatus === 'error' && (
+                  <p role="alert" className="mt-4 text-sm text-red-600">
+                    {t('contact.form.error')} <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>
+                  </p>
+                )}
+                <p className="mt-4 text-xs text-foreground/60">
+                  {t('contact.form.privacy')}{' '}
+                  <a href={pagePath('privacy', language)} className="underline hover:text-primary">{t('footer.privacy')}</a>.
+                </p>
               </form>
             )}
           </div>

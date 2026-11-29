@@ -4,19 +4,30 @@
 
 ## Datos clave
 
-- Servicios: gestión de Google Ads (investigación de palabras clave, creación y optimización de anuncios, segmentación, informes mensuales) y gestión de Facebook e Instagram Ads (audiencias personalizadas, creatividades, optimización para conversiones, retargeting).
-- Modelo de precios: tarifa fija mensual según los servicios; no cobra un porcentaje del presupuesto publicitario.
+- Servicios: gestión de Google Ads (investigación de palabras clave, creación y optimización de anuncios, seguimiento de conversiones, segmentación, informes mensuales) y gestión de Facebook e Instagram Ads (audiencias personalizadas y similares, creatividades, píxel de Meta, optimización para conversiones, retargeting).
+- Modelo de precios: tarifa fija mensual según los servicios; no cobra un porcentaje del presupuesto publicitario. El presupuesto de anuncios se paga directamente a Google o Meta.
 - Sin permanencia: se puede cancelar en cualquier momento.
 - Presupuesto publicitario orientativo para empezar: unos 300 € al mes.
 - Plazos: primeras mejoras medibles en unas 2 semanas; se recomiendan al menos 3 meses para resultados consolidados.
+- Resultados medios publicados: Google Ads +80% CTR, -40% CPC, +125% conversiones; Meta Ads +210% alcance, -35% coste por resultado, +95% ventas.
 - Informes mensuales con impresiones, clics, CTR, conversiones, coste por conversión, análisis de competencia (Google Ads Search) y recomendaciones.
 - Trato directo con el consultor, sin intermediarios ni ejecutivos junior.
 - Primera consulta gratuita de 30 minutos: https://calendly.com/arcuartero/30min
+- Email: arcuartero@gmail.com
 - Teléfono y WhatsApp: +33 6 24 15 45 52
 - LinkedIn: https://www.linkedin.com/in/albertorodriguezcuartero/
 
-## Páginas
+## Servicios
+
+- [Gestión de Google Ads](https://admastr.com/google-ads/): qué incluye, para quién es, metodología, precio y preguntas frecuentes.
+- [Gestión de Facebook Ads e Instagram Ads](https://admastr.com/facebook-ads/): qué incluye, para quién es, metodología, precio y preguntas frecuentes.
+
+## Páginas principales
 
 - [Admastr (español)](https://admastr.com/): servicios, metodología, testimonios, preguntas frecuentes y contacto.
-- [Admastr (English)](https://admastr.com/en/): same content in English.
-- [Admastr (français)](https://admastr.com/fr/): même contenu en français.
+- [Admastr (English)](https://admastr.com/en/): same content in English. Services: [Google Ads](https://admastr.com/en/google-ads/), [Facebook & Instagram Ads](https://admastr.com/en/facebook-ads/).
+- [Admastr (français)](https://admastr.com/fr/): même contenu en français. Services : [Google Ads](https://admastr.com/fr/google-ads/), [Facebook et Instagram Ads](https://admastr.com/fr/facebook-ads/).
+
+## Legal
+
+- [Aviso legal](https://admastr.com/legal/) · [Términos y condiciones](https://admastr.com/terms/) · [Política de privacidad](https://admastr.com/privacy/) · [Política de cookies](https://admastr.com/cookies/)

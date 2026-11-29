@@ -141,6 +141,8 @@
   "contact.form.submit": "Enviar mensaje",
   "contact.form.submitting": "Enviando...",
   
+  "contact.form.error": "No se ha podido enviar el mensaje. Inténtalo de nuevo o escríbeme a",
+  "contact.form.privacy": "Usaré tus datos solo para responder a tu solicitud. Más información en la",
   "contact.form.success.title": "¡Mensaje enviado con éxito!",
   "contact.form.success.message": "Gracias por contactarme. Me pondré en contacto contigo lo antes posible.",
   "contact.form.success.button": "Enviar otro mensaje",

@@ -141,6 +141,8 @@
   "contact.form.submit": "Envoyer le message",
   "contact.form.submitting": "Envoi en cours...",
   
+  "contact.form.error": "Votre message n’a pas pu être envoyé. Réessayez ou écrivez-moi à",
+  "contact.form.privacy": "J’utiliserai vos données uniquement pour répondre à votre demande. Plus d’informations dans la",
   "contact.form.success.title": "Message envoyé avec succès!",
   "contact.form.success.message": "Merci de m'avoir contacté. Je reviendrai vers vous dès que possible.",
   "contact.form.success.button": "Envoyer un autre message",

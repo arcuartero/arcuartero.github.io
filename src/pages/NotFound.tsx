@@ -1,23 +1,25 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { serviceUi } from "@/content/services";
+import { pagePath } from "@/site";
+
+const text = {
+  es: { title: 'Página no encontrada', body: 'La página que buscas no existe o se ha movido.' },
+  en: { title: 'Page not found', body: 'The page you are looking for does not exist or has moved.' },
+  fr: { title: 'Page introuvable', body: 'La page que vous cherchez n’existe pas ou a été déplacée.' },
+};
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
-  }, [location.pathname]);
+  const { language } = useLanguage();
+  const t = text[language];
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+    <div className="min-h-screen flex items-center justify-center bg-secondary px-4">
       <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
+        <p className="text-5xl font-bold text-primary mb-4">404</p>
+        <h1 className="text-2xl font-bold mb-2">{t.title}</h1>
+        <p className="text-foreground/70 mb-6">{t.body}</p>
+        <a href={pagePath('home', language)} className="text-primary underline">
+          {serviceUi[language].home}
         </a>
       </div>
     </div>
