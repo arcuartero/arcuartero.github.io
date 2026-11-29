@@ -33,9 +33,9 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
         {
           title: 'Responsable del sitio web',
           paragraphs: [
-            `El sitio ${SITE_URL} es editado por ${OWNER_NAME}, profesional independiente establecido en Francia, que presta servicios de consultoría en publicidad digital con el nombre comercial Admastr.`,
+            `El sitio ${SITE_URL} es editado por ${OWNER_NAME}, profesional independiente establecido en Dippach (Luxemburgo), que presta servicios de consultoría en publicidad digital con el nombre comercial Admastr.`,
           ],
-          bullets: [`Email: ${CONTACT_EMAIL}`, `Teléfono y WhatsApp: ${CONTACT_PHONE_DISPLAY}`, `Director de la publicación: ${OWNER_NAME}`],
+          bullets: [`Email: ${CONTACT_EMAIL}`, `Teléfono y WhatsApp: ${CONTACT_PHONE_DISPLAY}`, 'Dirección: Dippach, Luxemburgo'],
         },
         { title: 'Alojamiento', paragraphs: [`El sitio está alojado por ${HOST}, a través del servicio GitHub Pages.`] },
         {
@@ -55,7 +55,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
           title: 'Datos personales y cookies',
           paragraphs: ['El tratamiento de datos personales se describe en la Política de privacidad y el uso de cookies en la Política de cookies.'],
         },
-        { title: 'Ley aplicable', paragraphs: ['Este aviso legal se rige por la ley francesa.'] },
+        { title: 'Ley aplicable', paragraphs: ['Este aviso legal se rige por la ley luxemburguesa.'] },
       ],
     },
     en: {
@@ -65,9 +65,9 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
         {
           title: 'Site publisher',
           paragraphs: [
-            `${SITE_URL} is published by ${OWNER_NAME}, an independent professional established in France who provides digital advertising consulting services under the trade name Admastr.`,
+            `${SITE_URL} is published by ${OWNER_NAME}, an independent professional established in Dippach, Luxembourg, who provides digital advertising consulting services under the trade name Admastr.`,
           ],
-          bullets: [`Email: ${CONTACT_EMAIL}`, `Phone and WhatsApp: ${CONTACT_PHONE_DISPLAY}`, `Publication director: ${OWNER_NAME}`],
+          bullets: [`Email: ${CONTACT_EMAIL}`, `Phone and WhatsApp: ${CONTACT_PHONE_DISPLAY}`, 'Address: Dippach, Luxembourg'],
         },
         { title: 'Hosting', paragraphs: [`The site is hosted by ${HOST}, via the GitHub Pages service.`] },
         {
@@ -87,7 +87,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
           title: 'Personal data and cookies',
           paragraphs: ['The processing of personal data is described in the Privacy policy and the use of cookies in the Cookie policy.'],
         },
-        { title: 'Governing law', paragraphs: ['This legal notice is governed by French law.'] },
+        { title: 'Governing law', paragraphs: ['This legal notice is governed by Luxembourg law.'] },
       ],
     },
     fr: {
@@ -97,9 +97,9 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
         {
           title: 'Éditeur du site',
           paragraphs: [
-            `Le site ${SITE_URL} est édité par ${OWNER_NAME}, entrepreneur individuel établi en France, qui exerce une activité de conseil en publicité digitale sous le nom commercial Admastr.`,
+            `Le site ${SITE_URL} est édité par ${OWNER_NAME}, indépendant établi à Dippach (Luxembourg), qui exerce une activité de conseil en publicité digitale sous le nom commercial Admastr.`,
           ],
-          bullets: [`E-mail : ${CONTACT_EMAIL}`, `Téléphone et WhatsApp : ${CONTACT_PHONE_DISPLAY}`, `Directeur de la publication : ${OWNER_NAME}`],
+          bullets: [`E-mail : ${CONTACT_EMAIL}`, `Téléphone et WhatsApp : ${CONTACT_PHONE_DISPLAY}`, 'Adresse : Dippach, Luxembourg'],
         },
         { title: 'Hébergement', paragraphs: [`Le site est hébergé par ${HOST}, via le service GitHub Pages.`] },
         {
@@ -119,7 +119,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
           title: 'Données personnelles et cookies',
           paragraphs: ['Le traitement des données personnelles est décrit dans la Politique de confidentialité et l’usage des cookies dans la Politique de cookies.'],
         },
-        { title: 'Droit applicable', paragraphs: ['Les présentes mentions légales sont régies par le droit français.'] },
+        { title: 'Droit applicable', paragraphs: ['Les présentes mentions légales sont régies par le droit luxembourgeois.'] },
       ],
     },
   },
@@ -181,7 +181,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
             'La responsabilidad del prestador se limita a los daños directos y, en todo caso, al importe de los honorarios abonados en los tres últimos meses. No responde de las decisiones de las plataformas publicitarias (rechazo de anuncios, suspensión de cuentas, cambios de algoritmo) ni del contenido aportado por el cliente.',
           ],
         },
-        { title: 'Ley aplicable', paragraphs: ['Estas condiciones se rigen por la ley francesa. Las partes intentarán resolver cualquier desacuerdo de forma amistosa antes de acudir a los tribunales competentes.'] },
+        { title: 'Ley aplicable', paragraphs: ['Estas condiciones se rigen por la ley luxemburguesa. Las partes intentarán resolver cualquier desacuerdo de forma amistosa antes de acudir a los tribunales competentes.'] },
       ],
     },
     en: {
@@ -240,7 +240,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
             'The provider’s liability is limited to direct damages and, in any case, to the fees paid in the last three months. The provider is not liable for decisions made by advertising platforms (ad disapprovals, account suspensions, algorithm changes) or for content supplied by the client.',
           ],
         },
-        { title: 'Governing law', paragraphs: ['These terms are governed by French law. The parties will try to settle any dispute amicably before going to the competent courts.'] },
+        { title: 'Governing law', paragraphs: ['These terms are governed by Luxembourg law. The parties will try to settle any dispute amicably before going to the competent courts.'] },
       ],
     },
     fr: {
@@ -299,7 +299,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
             'La responsabilité du prestataire est limitée aux dommages directs et, en tout état de cause, au montant des honoraires versés au cours des trois derniers mois. Le prestataire n’est pas responsable des décisions des plateformes publicitaires (refus d’annonces, suspension de comptes, changements d’algorithme) ni des contenus fournis par le client.',
           ],
         },
-        { title: 'Droit applicable', paragraphs: ['Les présentes conditions sont régies par le droit français. Les parties rechercheront une solution amiable avant toute action devant les tribunaux compétents.'] },
+        { title: 'Droit applicable', paragraphs: ['Les présentes conditions sont régies par le droit luxembourgeois. Les parties rechercheront une solution amiable avant toute action devant les tribunaux compétents.'] },
       ],
     },
   },
@@ -311,7 +311,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
       sections: [
         {
           title: 'Responsable del tratamiento',
-          paragraphs: [`${OWNER_NAME} (Admastr), profesional independiente establecido en Francia. Contacto para cualquier cuestión sobre tus datos: ${CONTACT_EMAIL}.`],
+          paragraphs: [`${OWNER_NAME} (Admastr), profesional independiente establecido en Dippach (Luxemburgo). Contacto para cualquier cuestión sobre tus datos: ${CONTACT_EMAIL}.`],
         },
         {
           title: 'Qué datos recojo',
@@ -348,14 +348,14 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
           title: 'Cuánto tiempo conservo tus datos',
           bullets: [
             'Solicitudes de contacto que no se convierten en clientes: 3 años desde el último contacto.',
-            'Clientes: durante la relación comercial y, después, los plazos legales (10 años para los documentos contables en Francia).',
+            'Clientes: durante la relación comercial y, después, los plazos legales (10 años para los documentos contables en Luxemburgo).',
           ],
         },
         {
           title: 'Tus derechos',
           paragraphs: [
-            `Puedes acceder a tus datos, rectificarlos, suprimirlos, limitar u oponerte a su tratamiento, solicitar su portabilidad y dar instrucciones sobre su destino tras tu fallecimiento. Escríbeme a ${CONTACT_EMAIL}; te responderé en un plazo máximo de un mes.`,
-            'Si consideras que tus derechos no se han respetado, puedes presentar una reclamación ante la CNIL (www.cnil.fr) o ante la autoridad de protección de datos de tu país.',
+            `Puedes acceder a tus datos, rectificarlos, suprimirlos, limitar u oponerte a su tratamiento y solicitar su portabilidad. Escríbeme a ${CONTACT_EMAIL}; te responderé en un plazo máximo de un mes.`,
+            'Si consideras que tus derechos no se han respetado, puedes presentar una reclamación ante la Comisión Nacional para la Protección de Datos de Luxemburgo (CNPD, cnpd.public.lu) o ante la autoridad de protección de datos de tu país.',
           ],
         },
       ],
@@ -366,7 +366,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
       sections: [
         {
           title: 'Data controller',
-          paragraphs: [`${OWNER_NAME} (Admastr), an independent professional established in France. Contact for any question about your data: ${CONTACT_EMAIL}.`],
+          paragraphs: [`${OWNER_NAME} (Admastr), an independent professional established in Dippach, Luxembourg. Contact for any question about your data: ${CONTACT_EMAIL}.`],
         },
         {
           title: 'What data I collect',
@@ -403,14 +403,14 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
           title: 'How long I keep your data',
           bullets: [
             'Contact requests that do not become clients: 3 years from the last contact.',
-            'Clients: for the duration of the business relationship and then the legal retention periods (10 years for accounting records in France).',
+            'Clients: for the duration of the business relationship and then the legal retention periods (10 years for accounting records in Luxembourg).',
           ],
         },
         {
           title: 'Your rights',
           paragraphs: [
-            `You can access, rectify or erase your data, restrict or object to its processing, request its portability and give instructions about it after your death. Write to ${CONTACT_EMAIL}; I will reply within one month.`,
-            'If you believe your rights have not been respected, you can lodge a complaint with the CNIL (www.cnil.fr) or with the data protection authority in your country.',
+            `You can access, rectify or erase your data, restrict or object to its processing and request its portability. Write to ${CONTACT_EMAIL}; I will reply within one month.`,
+            'If you believe your rights have not been respected, you can lodge a complaint with Luxembourg’s National Commission for Data Protection (CNPD, cnpd.public.lu) or with the data protection authority in your country.',
           ],
         },
       ],
@@ -421,7 +421,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
       sections: [
         {
           title: 'Responsable du traitement',
-          paragraphs: [`${OWNER_NAME} (Admastr), entrepreneur individuel établi en France. Contact pour toute question sur vos données : ${CONTACT_EMAIL}.`],
+          paragraphs: [`${OWNER_NAME} (Admastr), indépendant établi à Dippach (Luxembourg). Contact pour toute question sur vos données : ${CONTACT_EMAIL}.`],
         },
         {
           title: 'Données collectées',
@@ -458,14 +458,14 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
           title: 'Durée de conservation',
           bullets: [
             'Demandes de contact sans suite commerciale : 3 ans à compter du dernier contact.',
-            'Clients : pendant la relation commerciale, puis pendant les durées légales (10 ans pour les pièces comptables).',
+            'Clients : pendant la relation commerciale, puis pendant les durées légales (10 ans pour les pièces comptables au Luxembourg).',
           ],
         },
         {
           title: 'Vos droits',
           paragraphs: [
-            `Vous pouvez accéder à vos données, les rectifier, les effacer, limiter ou vous opposer à leur traitement, demander leur portabilité et définir des directives sur leur sort après votre décès. Écrivez-moi à ${CONTACT_EMAIL} ; je vous répondrai dans un délai d’un mois maximum.`,
-            'Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la CNIL (www.cnil.fr).',
+            `Vous pouvez accéder à vos données, les rectifier, les effacer, limiter ou vous opposer à leur traitement et demander leur portabilité. Écrivez-moi à ${CONTACT_EMAIL} ; je vous répondrai dans un délai d’un mois maximum.`,
+            'Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la Commission nationale pour la protection des données du Luxembourg (CNPD, cnpd.public.lu) ou de l’autorité de protection des données de votre pays.',
           ],
         },
       ],
@@ -486,7 +486,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
         {
           title: 'Almacenamiento local de tu preferencia de idioma',
           paragraphs: [
-            'Cuando cambias de idioma, el sitio guarda tu elección en el almacenamiento local de tu navegador (clave «preferredLanguage»). No contiene datos personales, no se envía a ningún servidor y solo sirve para recordar el idioma que has elegido. Al ser estrictamente necesario para un servicio que tú solicitas, no requiere consentimiento según las directrices de la CNIL.',
+            'Cuando cambias de idioma, el sitio guarda tu elección en el almacenamiento local de tu navegador (clave «preferredLanguage»). No contiene datos personales, no se envía a ningún servidor y solo sirve para recordar el idioma que has elegido. Al ser estrictamente necesario para un servicio que tú solicitas, no requiere consentimiento según la normativa europea de privacidad electrónica (Directiva 2002/58/CE).',
           ],
         },
         {
@@ -517,7 +517,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
         {
           title: 'Local storage of your language preference',
           paragraphs: [
-            'When you change language, the site saves your choice in your browser’s local storage (key “preferredLanguage”). It contains no personal data, is never sent to a server and is only used to remember the language you chose. Being strictly necessary for a service you request, it does not require consent under CNIL guidelines.',
+            'When you change language, the site saves your choice in your browser’s local storage (key “preferredLanguage”). It contains no personal data, is never sent to a server and is only used to remember the language you chose. Being strictly necessary for a service you request, it does not require consent under EU ePrivacy rules (Directive 2002/58/EC).',
           ],
         },
         {
@@ -548,7 +548,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
         {
           title: 'Stockage local de votre préférence de langue',
           paragraphs: [
-            'Lorsque vous changez de langue, le site enregistre votre choix dans le stockage local de votre navigateur (clé « preferredLanguage »). Il ne contient aucune donnée personnelle, n’est jamais envoyé à un serveur et sert uniquement à mémoriser la langue choisie. Strictement nécessaire à un service que vous demandez, il est exempté de consentement selon les lignes directrices de la CNIL.',
+            'Lorsque vous changez de langue, le site enregistre votre choix dans le stockage local de votre navigateur (clé « preferredLanguage »). Il ne contient aucune donnée personnelle, n’est jamais envoyé à un serveur et sert uniquement à mémoriser la langue choisie. Strictement nécessaire à un service que vous demandez, il est exempté de consentement selon les règles européennes de vie privée en ligne (directive 2002/58/CE).',
           ],
         },
         {
