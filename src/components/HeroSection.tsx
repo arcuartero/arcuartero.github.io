@@ -62,7 +62,7 @@ const HeroSection = () => {
               <div className="absolute top-5 -left-5 w-20 h-20 bg-primary/10 rounded-full blur-xl"></div>
               <div className="absolute bottom-10 -right-5 w-20 h-20 bg-accent/10 rounded-full blur-xl"></div>
               <img
-                alt="Digital Advertising Illustration"
+                alt={t("hero.image.alt")}
                 className="w-full max-w-lg mx-auto drop-shadow-xl animate-float"
                 src="/lovable-uploads/1637cdfd-3f87-4eb2-919d-bb981b8d6bc5.png"
               />
@@ -77,7 +77,7 @@ const HeroSection = () => {
               <div className="absolute top-5 -left-5 w-20 h-20 bg-primary/10 rounded-full blur-xl"></div>
               <div className="absolute bottom-10 -right-5 w-20 h-20 bg-accent/10 rounded-full blur-xl"></div>
               <img
-                alt="Digital Advertising Illustration"
+                alt={t("hero.image.alt")}
                 className="w-full max-w-xs mx-auto drop-shadow-xl animate-float"
                 src="/lovable-uploads/1637cdfd-3f87-4eb2-919d-bb981b8d6bc5.png"
               />

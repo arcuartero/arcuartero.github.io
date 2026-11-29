@@ -9,14 +9,12 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import ProcessSection from "@/components/ProcessSection";
 import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
-import DynamicTitle from "@/components/DynamicTitle";
 
 const Index = () => {
   const {
     t
   } = useLanguage();
   return <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <DynamicTitle />
       <Header />
       <main>
         <HeroSection />

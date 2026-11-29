@@ -22,7 +22,7 @@ const AboutMeSection = () => {
             <div className="relative">
               <div className="absolute inset-0 rounded-xl border-8 border-primary/20 -rotate-6 scale-105"></div>
               <Avatar className="w-[400px] h-[400px] rounded-xl border-4 border-background shadow-xl">
-                <img alt="Experto en Publicidad Digital" src="/lovable-uploads/05de5e57-31ee-44fc-bcee-913b1f00256c.jpg" className="w-full h-full rounded-lg object-contain" />
+                <img alt={t('about.image.alt')} src="/lovable-uploads/05de5e57-31ee-44fc-bcee-913b1f00256c.jpg" className="w-full h-full rounded-lg object-contain" />
               </Avatar>
             </div>
           </div>
