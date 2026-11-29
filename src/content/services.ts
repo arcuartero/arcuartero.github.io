@@ -79,7 +79,7 @@ export const services: Record<ServiceKey, Record<Language, ServiceContent>> = {
     es: {
       metaTitle: 'Gestión de Google Ads | Consultor freelance certificado | Admastr',
       metaDescription:
-        'Gestión de campañas de Google Ads orientada a conversiones: palabras clave, anuncios, seguimiento y optimización continua. Tarifa fija mensual, sin permanencia. Consulta gratuita.',
+        'Gestión de Google Ads orientada a conversiones: palabras clave, anuncios, seguimiento y optimización. Tarifa fija y sin permanencia.',
       name: 'Gestión de Google Ads',
       badge: 'Servicio de Google Ads',
       h1: 'Gestión de Google Ads orientada a conseguir clientes',
@@ -161,9 +161,9 @@ export const services: Record<ServiceKey, Record<Language, ServiceContent>> = {
       ],
     },
     en: {
-      metaTitle: 'Google Ads Management | Certified Freelance Consultant | Admastr',
+      metaTitle: 'Google Ads Management | Freelance Consultant | Admastr',
       metaDescription:
-        'Conversion-focused Google Ads management: keyword research, ads, tracking and continuous optimisation. Flat monthly fee, no long-term contract. Free consultation.',
+        'Conversion-focused Google Ads management: keywords, ads, tracking and ongoing optimisation. Flat monthly fee, no contract. Free consultation.',
       name: 'Google Ads management',
       badge: 'Google Ads service',
       h1: 'Google Ads management focused on winning customers',
@@ -247,7 +247,7 @@ export const services: Record<ServiceKey, Record<Language, ServiceContent>> = {
     fr: {
       metaTitle: 'Gestion Google Ads | Consultant freelance certifié | Admastr',
       metaDescription:
-        'Gestion de campagnes Google Ads orientée conversions : mots-clés, annonces, suivi et optimisation continue. Tarif mensuel fixe, sans engagement. Consultation gratuite.',
+        'Gestion Google Ads orientée conversions : mots-clés, annonces, suivi et optimisation continue. Forfait fixe, sans engagement. Consultation offerte.',
       name: 'Gestion Google Ads',
       badge: 'Service Google Ads',
       h1: 'Gestion Google Ads orientée acquisition de clients',
@@ -333,7 +333,7 @@ export const services: Record<ServiceKey, Record<Language, ServiceContent>> = {
     es: {
       metaTitle: 'Gestión de Facebook Ads e Instagram Ads (Meta Ads) | Admastr',
       metaDescription:
-        'Campañas de Facebook e Instagram Ads orientadas a ventas: audiencias, creatividades, píxel de Meta, retargeting y optimización continua. Tarifa fija, sin permanencia. Consulta gratuita.',
+        'Gestión de Facebook e Instagram Ads orientada a ventas: audiencias, creatividades, píxel de Meta y retargeting. Tarifa fija, sin permanencia.',
       name: 'Gestión de Facebook Ads e Instagram Ads',
       badge: 'Servicio de Meta Ads',
       h1: 'Gestión de Facebook Ads e Instagram Ads que generan ventas',
@@ -412,7 +412,7 @@ export const services: Record<ServiceKey, Record<Language, ServiceContent>> = {
     en: {
       metaTitle: 'Facebook Ads & Instagram Ads Management (Meta Ads) | Admastr',
       metaDescription:
-        'Sales-focused Facebook and Instagram Ads campaigns: audiences, creatives, Meta pixel, retargeting and continuous optimisation. Flat fee, no long-term contract. Free consultation.',
+        'Sales-focused Facebook & Instagram Ads: audiences, creatives, Meta pixel and retargeting. Flat monthly fee, no contract. Free consultation.',
       name: 'Facebook Ads and Instagram Ads management',
       badge: 'Meta Ads service',
       h1: 'Facebook Ads and Instagram Ads management that drives sales',
@@ -491,7 +491,7 @@ export const services: Record<ServiceKey, Record<Language, ServiceContent>> = {
     fr: {
       metaTitle: 'Gestion Facebook Ads et Instagram Ads (Meta Ads) | Admastr',
       metaDescription:
-        'Campagnes Facebook et Instagram Ads orientées ventes : audiences, créations, pixel Meta, retargeting et optimisation continue. Tarif fixe, sans engagement. Consultation gratuite.',
+        'Campagnes Facebook et Instagram Ads orientées ventes : audiences, créations, pixel Meta et retargeting. Forfait fixe, sans engagement.',
       name: 'Gestion Facebook Ads et Instagram Ads',
       badge: 'Service Meta Ads',
       h1: 'Gestion Facebook Ads et Instagram Ads qui génère des ventes',

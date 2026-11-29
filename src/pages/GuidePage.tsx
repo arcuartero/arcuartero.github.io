@@ -3,6 +3,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import RichText from "@/components/RichText";
 import { GUIDE_PUBLISHED, guideMeta, guides, guidesUi } from "@/content/guides";
 import { services, serviceUi } from "@/content/services";
 import { CALENDLY_URL, GUIDE_PAGES, LINKEDIN_URL, OWNER_NAME, pagePath, type GuideKey } from "@/site";
@@ -48,14 +49,14 @@ const GuidePage = ({ guide }: { guide: GuideKey }) => {
             <section key={section.title} className="mb-12">
               <h2 className="text-2xl md:text-3xl font-bold mb-5">{section.title}</h2>
               {section.paragraphs?.map((p) => (
-                <p key={p} className="text-foreground/80 mb-4 leading-relaxed">{p}</p>
+                <p key={p} className="text-foreground/80 mb-4 leading-relaxed"><RichText text={p} /></p>
               ))}
               {section.bullets && (
                 <ul className="space-y-3 mb-4">
                   {section.bullets.map((b) => (
                     <li key={b} className="flex items-start gap-3">
                       <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
-                      <span className="text-foreground/80">{b}</span>
+                      <span className="text-foreground/80"><RichText text={b} /></span>
                     </li>
                   ))}
                 </ul>
@@ -63,7 +64,7 @@ const GuidePage = ({ guide }: { guide: GuideKey }) => {
               {section.numbered && (
                 <ol className="space-y-4 mb-4 list-decimal pl-6 marker:font-bold marker:text-primary">
                   {section.numbered.map((item) => (
-                    <li key={item} className="text-foreground/80 leading-relaxed pl-1">{item}</li>
+                    <li key={item} className="text-foreground/80 leading-relaxed pl-1"><RichText text={item} /></li>
                   ))}
                 </ol>
               )}
@@ -94,7 +95,7 @@ const GuidePage = ({ guide }: { guide: GuideKey }) => {
                 </div>
               )}
               {section.after?.map((p) => (
-                <p key={p} className="text-foreground/80 mb-4 leading-relaxed">{p}</p>
+                <p key={p} className="text-foreground/80 mb-4 leading-relaxed"><RichText text={p} /></p>
               ))}
             </section>
           ))}

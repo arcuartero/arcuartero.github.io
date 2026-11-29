@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -22,16 +21,12 @@ const GuidesPage = () => {
           {GUIDE_PAGES.map((key) => {
             const g = guides[key][language];
             return (
-              <li key={key} className="glass-card p-6 flex flex-col">
+              <li key={key} className="glass-card p-6 flex flex-col relative">
                 <h2 className="text-xl font-semibold mb-3">
-                  <a href={pagePath(key, language)} className="hover:text-primary transition-colors">{g.title}</a>
+                  <a href={pagePath(key, language)} className="hover:text-primary transition-colors after:absolute after:inset-0">{g.title}</a>
                 </h2>
                 <p className="text-sm text-foreground/70 mb-4 flex-1">{g.metaDescription}</p>
-                <p className="text-xs text-foreground/50 mb-4">{guideMeta[key].readingMinutes} {ui.minutes}</p>
-                <a href={pagePath(key, language)} className="inline-flex items-center text-sm font-semibold text-primary hover:underline">
-                  {ui.readGuide}
-                  <ArrowRight className="ml-1 h-4 w-4" />
-                </a>
+                <p className="text-xs text-foreground/50">{guideMeta[key].readingMinutes} {ui.minutes}</p>
               </li>
             );
           })}

@@ -33,17 +33,17 @@ export const homeMeta: Record<Language, { title: string; description: string }> 
   es: {
     title: 'Consultor freelance de Google Ads y Facebook Ads | Admastr',
     description:
-      'Gestión de campañas de Google Ads, Facebook e Instagram Ads por un consultor certificado con más de 8 años de experiencia. Tarifa fija mensual, sin permanencia. Consulta gratuita.',
+      'Consultor freelance certificado de Google Ads y Facebook Ads, con más de 8 años de experiencia. Tarifa fija, sin permanencia. Consulta gratis.',
   },
   en: {
     title: 'Freelance Google Ads & Facebook Ads Consultant | Admastr',
     description:
-      'Google Ads, Facebook and Instagram Ads management by a certified consultant with 8+ years of experience. Flat monthly fee, no long-term contract. Free consultation.',
+      'Certified freelance Google Ads & Facebook Ads consultant with 8+ years of experience. Flat monthly fee, no contract. Free first consultation.',
   },
   fr: {
     title: 'Consultant freelance Google Ads et Facebook Ads | Admastr',
     description:
-      "Gestion de campagnes Google Ads, Facebook et Instagram Ads par un consultant certifié avec plus de 8 ans d'expérience. Tarif mensuel fixe, sans engagement. Consultation gratuite.",
+      'Consultant freelance Google Ads et Facebook Ads certifié, plus de 8 ans d’expérience. Forfait mensuel fixe, sans engagement. Consultation offerte.',
   },
 };
 
@@ -77,6 +77,7 @@ const business = (language: Language) => {
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE,
     founder: { '@id': PERSON_ID },
+    address: { '@type': 'PostalAddress', addressLocality: 'Dippach', addressCountry: 'LU' },
     areaServed: 'Worldwide',
     availableLanguage: ['es', 'en', 'fr'],
     sameAs: [LINKEDIN_URL],

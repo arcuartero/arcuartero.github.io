@@ -39,7 +39,6 @@ export interface GuidesUi {
   published: string;
   date: string;
   minutes: string;
-  readGuide: string;
   relatedService: string;
   otherGuides: string;
   authorBio: string;
@@ -59,7 +58,6 @@ export const guidesUi: Record<Language, GuidesUi> = {
     published: 'Publicado el',
     date: '29 de noviembre de 2026',
     minutes: 'min de lectura',
-    readGuide: 'Leer la guía',
     relatedService: 'Servicio relacionado',
     otherGuides: 'Otras guías',
     authorBio:
@@ -78,7 +76,6 @@ export const guidesUi: Record<Language, GuidesUi> = {
     published: 'Published on',
     date: '29 November 2026',
     minutes: 'min read',
-    readGuide: 'Read the guide',
     relatedService: 'Related service',
     otherGuides: 'More guides',
     authorBio:
@@ -97,7 +94,6 @@ export const guidesUi: Record<Language, GuidesUi> = {
     published: 'Publié le',
     date: '29 novembre 2026',
     minutes: 'min de lecture',
-    readGuide: 'Lire le guide',
     relatedService: 'Service associé',
     otherGuides: 'Autres guides',
     authorBio:
@@ -108,9 +104,9 @@ export const guidesUi: Record<Language, GuidesUi> = {
 export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
   'guide-google-ads-cost': {
     es: {
-      metaTitle: '¿Cuánto cuesta Google Ads en 2026? Presupuesto y gestión | Admastr',
+      metaTitle: '¿Cuánto cuesta Google Ads en 2026? Precio real | Admastr',
       metaDescription:
-        'Cuánto cuesta anunciarse en Google Ads: cómo se fija el precio por clic, cómo calcular tu presupuesto mensual, cuánto cuesta la gestión y cómo pagar menos por cliente.',
+        'Cuánto cuesta Google Ads: cómo se fija el precio por clic, cómo calcular tu presupuesto mensual y cuánto cuesta la gestión.',
       title: '¿Cuánto cuesta Google Ads en 2026?',
       summary:
         'Google Ads no tiene un precio fijo: pagas por cada clic y tú decides el presupuesto. El coste total tiene dos partes: la inversión en anuncios, que pagas directamente a Google (no hay mínimo, pero unos 300 € al mes suelen bastar para empezar a obtener datos y resultados), y la gestión de las campañas si la delegas en un profesional. Lo que importa no es el precio del clic, sino cuánto te cuesta conseguir un cliente.',
@@ -157,7 +153,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
             ],
           },
           after: [
-            'Yo trabajo con tarifa fija mensual según el número de campañas, mercados e idiomas, sin porcentaje sobre la inversión y sin permanencia.',
+            'Yo ofrezco la [gestión de Google Ads](page:google-ads) con tarifa fija mensual según el número de campañas, mercados e idiomas, sin porcentaje sobre la inversión y sin permanencia.',
           ],
         },
         {
@@ -187,9 +183,9 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
       ],
     },
     en: {
-      metaTitle: 'How Much Does Google Ads Cost in 2026? Budget & Management | Admastr',
+      metaTitle: 'How Much Does Google Ads Cost in 2026? | Admastr',
       metaDescription:
-        'How much Google Ads costs: how cost per click is set, how to calculate your monthly budget, what management costs and how to pay less per customer.',
+        'How much Google Ads costs: how cost per click is set, how to calculate your monthly budget and what management costs.',
       title: 'How much does Google Ads cost in 2026?',
       summary:
         'Google Ads has no fixed price: you pay for each click and you set the budget. The total cost has two parts: the ad spend, paid directly to Google (there is no minimum, but around €300 per month is usually enough to start getting data and results), and campaign management if you hand it to a professional. What matters is not the price of a click but how much it costs you to win a customer.',
@@ -236,7 +232,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
             ],
           },
           after: [
-            'I work on a flat monthly fee based on the number of campaigns, markets and languages, with no percentage of ad spend and no long-term contract.',
+            'I offer [Google Ads management](page:google-ads) on a flat monthly fee based on the number of campaigns, markets and languages, with no percentage of ad spend and no long-term contract.',
           ],
         },
         {
@@ -268,7 +264,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
     fr: {
       metaTitle: 'Combien coûte Google Ads en 2026 ? Budget et gestion | Admastr',
       metaDescription:
-        'Prix de Google Ads : comment est fixé le coût par clic, comment calculer votre budget mensuel, combien coûte la gestion et comment payer moins cher chaque client.',
+        'Prix de Google Ads : comment est fixé le coût par clic, comment calculer votre budget mensuel et combien coûte la gestion.',
       title: 'Combien coûte Google Ads en 2026 ?',
       summary:
         'Google Ads n’a pas de prix fixe : vous payez chaque clic et vous fixez vous-même le budget. Le coût total comprend deux parties : le budget publicitaire, payé directement à Google (il n’y a pas de minimum, mais environ 300 € par mois suffisent généralement pour obtenir des premières données et des résultats), et la gestion des campagnes si vous la confiez à un professionnel. L’important n’est pas le prix du clic, mais ce que vous coûte un client.',
@@ -315,7 +311,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
             ],
           },
           after: [
-            'Je travaille au forfait mensuel fixe selon le nombre de campagnes, de marchés et de langues, sans pourcentage sur le budget et sans engagement.',
+            'Je propose la [gestion Google Ads](page:google-ads) au forfait mensuel fixe selon le nombre de campagnes, de marchés et de langues, sans pourcentage sur le budget et sans engagement.',
           ],
         },
         {
@@ -348,7 +344,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
 
   'guide-google-vs-facebook': {
     es: {
-      metaTitle: 'Google Ads o Facebook Ads: ¿cuál elegir para tu negocio? | Admastr',
+      metaTitle: 'Google Ads o Facebook Ads: ¿cuál elegir? | Admastr',
       metaDescription:
         'Diferencias entre Google Ads y Facebook/Instagram Ads: intención, segmentación, creatividades y cuándo conviene cada uno o combinarlos.',
       title: 'Google Ads o Facebook Ads: ¿cuál elegir?',
@@ -390,6 +386,9 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
             'Es un producto visual o de compra emocional: moda, decoración, alimentación, ocio.',
             'Quieres recuperar a visitantes de tu web con retargeting o crear una audiencia de marca.',
           ],
+          after: [
+            'Si encaja con tu negocio, puedo encargarme de la [gestión de Facebook Ads e Instagram Ads](page:facebook-ads) de principio a fin: audiencias, creatividades y seguimiento de conversiones.',
+          ],
         },
         {
           title: 'Cuándo combinarlos',
@@ -415,7 +414,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
       ],
     },
     en: {
-      metaTitle: 'Google Ads vs Facebook Ads: Which Should You Choose? | Admastr',
+      metaTitle: 'Google Ads vs Facebook Ads: Which to Choose? | Admastr',
       metaDescription:
         'Differences between Google Ads and Facebook/Instagram Ads: intent, targeting, creatives, and when to use each one or combine them.',
       title: 'Google Ads vs Facebook Ads: which should you choose?',
@@ -456,6 +455,9 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
             'Your product is new or people don’t know it exists, so they don’t search for it.',
             'It is a visual or emotional purchase: fashion, home decor, food, leisure.',
             'You want to win back website visitors with retargeting or build brand awareness.',
+          ],
+          after: [
+            'If it fits your business, I can handle your [Facebook and Instagram Ads management](page:facebook-ads) end to end: audiences, creatives and conversion tracking.',
           ],
         },
         {
@@ -524,6 +526,9 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
             'C’est un achat visuel ou émotionnel : mode, décoration, alimentation, loisirs.',
             'Vous voulez reconquérir les visiteurs de votre site grâce au retargeting ou développer votre notoriété.',
           ],
+          after: [
+            'Si cela correspond à votre activité, je peux prendre en charge la [gestion Facebook Ads et Instagram Ads](page:facebook-ads) de A à Z : audiences, créations et suivi des conversions.',
+          ],
         },
         {
           title: 'Quand les combiner',
@@ -554,7 +559,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
     es: {
       metaTitle: 'Auditoría de Google Ads: checklist de 10 puntos | Admastr',
       metaDescription:
-        '¿Está bien gestionada tu cuenta de Google Ads? Checklist de 10 puntos para auditarla tú mismo: conversiones, términos de búsqueda, ubicación, Display, anuncios y más.',
+        'Checklist de 10 puntos para auditar tu cuenta de Google Ads: conversiones, términos de búsqueda, ubicación, Display, anuncios y más.',
       title: 'Auditoría de Google Ads: 10 puntos para saber si tu cuenta está bien gestionada',
       summary:
         'Para saber si tu cuenta de Google Ads está bien gestionada, revisa sobre todo cuatro cosas: que el seguimiento de conversiones mida ventas o contactos reales, que se revisen los términos de búsqueda y se usen palabras clave negativas, que la segmentación geográfica y de redes sea la correcta, y que los informes hablen de coste por cliente y no solo de clics. Esta checklist de 10 puntos te permite comprobarlo tú mismo en menos de una hora.',
@@ -588,7 +593,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
           title: 'Qué hacer si encuentras problemas',
           paragraphs: [
             'Empieza por el seguimiento de conversiones: sin datos fiables, cualquier otra optimización es a ciegas. Después elimina el gasto desperdiciado (términos irrelevantes, Display no deseado, ubicaciones incorrectas) y, por último, mejora anuncios y páginas de destino.',
-            'Si prefieres que lo revise un profesional, en la consulta gratuita de 30 minutos puedo echar un vistazo a tu cuenta y decirte cuáles son las mejoras prioritarias.',
+            'Si prefieres que lo revise un [consultor de Google Ads](page:google-ads), en la consulta gratuita de 30 minutos puedo echar un vistazo a tu cuenta y decirte cuáles son las mejoras prioritarias.',
           ],
         },
       ],
@@ -644,7 +649,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
           title: 'What to do if you find problems',
           paragraphs: [
             'Start with conversion tracking: without reliable data, every other optimisation is blind. Then cut wasted spend (irrelevant terms, unwanted Display, wrong locations) and finally improve ads and landing pages.',
-            'If you would rather have a professional look at it, in the free 30-minute consultation I can review your account and tell you which improvements to prioritise.',
+            'If you would rather have a [Google Ads consultant](page:google-ads) look at it, in the free 30-minute consultation I can review your account and tell you which improvements to prioritise.',
           ],
         },
       ],
@@ -666,7 +671,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
     fr: {
       metaTitle: 'Audit Google Ads : la checklist en 10 points | Admastr',
       metaDescription:
-        'Votre compte Google Ads est-il bien géré ? Une checklist en 10 points pour l’auditer vous-même : conversions, termes de recherche, zones, Display, annonces…',
+        'Checklist en 10 points pour auditer votre compte Google Ads : conversions, termes de recherche, zones, Display, annonces…',
       title: 'Audit Google Ads : 10 points pour savoir si votre compte est bien géré',
       summary:
         'Pour savoir si votre compte Google Ads est bien géré, vérifiez avant tout quatre choses : que le suivi des conversions mesure de vraies ventes ou de vrais contacts, que les termes de recherche sont analysés et que des mots-clés négatifs sont utilisés, que le ciblage géographique et réseau est correct, et que les rapports parlent de coût par client et pas seulement de clics. Cette checklist en 10 points vous permet de le vérifier vous-même en moins d’une heure.',
@@ -700,7 +705,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
           title: 'Que faire si vous trouvez des problèmes',
           paragraphs: [
             'Commencez par le suivi des conversions : sans données fiables, toute autre optimisation se fait à l’aveugle. Supprimez ensuite les dépenses inutiles (termes hors sujet, Display non souhaité, mauvaises zones), puis améliorez les annonces et les pages de destination.',
-            'Si vous préférez l’avis d’un professionnel, lors de la consultation gratuite de 30 minutes je peux regarder votre compte et vous indiquer les améliorations prioritaires.',
+            'Si vous préférez l’avis d’un [consultant Google Ads](page:google-ads), lors de la consultation gratuite de 30 minutes je peux regarder votre compte et vous indiquer les améliorations prioritaires.',
           ],
         },
       ],
