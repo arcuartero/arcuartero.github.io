@@ -17,15 +17,25 @@ export const FORMSPREE_ENDPOINT = '';
 export const SERVICE_PAGES = ['google-ads', 'facebook-ads'] as const;
 export type ServiceKey = (typeof SERVICE_PAGES)[number];
 
-export const GUIDE_PAGES = ['guide-google-ads-cost', 'guide-google-vs-facebook', 'guide-google-ads-audit'] as const;
+export const GUIDE_PAGES = [
+  'guide-google-ads-cost',
+  'guide-google-vs-facebook',
+  'guide-google-ads-audit',
+  'guide-agency-vs-freelance',
+  'guide-conversion-tracking',
+  'guide-ads-not-converting',
+  'guide-facebook-ads-budget',
+  'guide-performance-max',
+  'guide-google-ads-luxembourg',
+] as const;
 export type GuideKey = (typeof GUIDE_PAGES)[number];
 
 export const LEGAL_PAGES = ['legal', 'terms', 'privacy', 'cookies'] as const;
 export type LegalKey = (typeof LEGAL_PAGES)[number];
 
-export type PageKey = 'home' | 'guides' | ServiceKey | GuideKey | LegalKey;
+export type PageKey = 'home' | 'guides' | 'calculator' | ServiceKey | GuideKey | LegalKey;
 
-export const PAGES: PageKey[] = ['home', ...SERVICE_PAGES, 'guides', ...GUIDE_PAGES, ...LEGAL_PAGES];
+export const PAGES: PageKey[] = ['home', ...SERVICE_PAGES, 'calculator', 'guides', ...GUIDE_PAGES, ...LEGAL_PAGES];
 
 const same = (slug: string): Record<Language, string> => ({ es: slug, en: slug, fr: slug });
 
@@ -49,6 +59,37 @@ const SLUGS: Record<PageKey, Record<Language, string>> = {
     es: 'guias/auditoria-google-ads',
     en: 'guides/google-ads-audit',
     fr: 'guides/audit-google-ads',
+  },
+  'guide-agency-vs-freelance': {
+    es: 'guias/agencia-o-freelance-google-ads',
+    en: 'guides/google-ads-agency-vs-freelancer',
+    fr: 'guides/agence-ou-freelance-google-ads',
+  },
+  'guide-conversion-tracking': {
+    es: 'guias/seguimiento-conversiones-google-ads',
+    en: 'guides/google-ads-conversion-tracking',
+    fr: 'guides/suivi-conversions-google-ads',
+  },
+  'guide-ads-not-converting': {
+    es: 'guias/anuncios-google-no-convierten',
+    en: 'guides/google-ads-not-converting',
+    fr: 'guides/google-ads-pas-de-conversions',
+  },
+  'guide-facebook-ads-budget': {
+    es: 'guias/presupuesto-facebook-ads',
+    en: 'guides/facebook-ads-budget',
+    fr: 'guides/budget-facebook-ads',
+  },
+  'guide-performance-max': { es: 'guias/performance-max', en: 'guides/performance-max', fr: 'guides/performance-max' },
+  'guide-google-ads-luxembourg': {
+    es: 'guias/google-ads-luxemburgo',
+    en: 'guides/google-ads-luxembourg',
+    fr: 'guides/google-ads-luxembourg',
+  },
+  calculator: {
+    es: 'calculadora-presupuesto-google-ads',
+    en: 'google-ads-budget-calculator',
+    fr: 'calculateur-budget-google-ads',
   },
   legal: same('legal'),
   terms: same('terms'),

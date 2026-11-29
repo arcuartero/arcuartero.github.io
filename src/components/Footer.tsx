@@ -1,5 +1,9 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { GUIDE_PAGES, LINKEDIN_URL, pagePath, SERVICE_PAGES, LEGAL_PAGES } from "@/site";
+import { LINKEDIN_URL, pagePath, SERVICE_PAGES, LEGAL_PAGES, type GuideKey } from "@/site";
+import { calculator } from "@/content/calculator";
+
+// The guides index (linked in the heading) lists every guide; the footer keeps the most commercial ones.
+const FOOTER_GUIDES: GuideKey[] = ['guide-google-ads-cost', 'guide-agency-vs-freelance', 'guide-google-ads-luxembourg'];
 import { guides, guidesUi } from "@/content/guides";
 import { services } from "@/content/services";
 import { legal } from "@/content/legal";
@@ -44,7 +48,12 @@ const Footer = () => {
               <a href={pagePath('guides', language)} className="hover:text-primary transition-colors">{guidesUi[language].nav}</a>
             </h2>
             <ul className="space-y-3">
-              {GUIDE_PAGES.map((key) => (
+              <li>
+                <a href={pagePath('calculator', language)} className="text-sm text-foreground/70 hover:text-primary transition-colors">
+                  {calculator[language].name}
+                </a>
+              </li>
+              {FOOTER_GUIDES.map((key) => (
                 <li key={key}>
                   <a href={pagePath(key, language)} className="text-sm text-foreground/70 hover:text-primary transition-colors">
                     {guides[key][language].title}

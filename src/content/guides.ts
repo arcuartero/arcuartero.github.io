@@ -1,5 +1,6 @@
 import type { Language } from '../contexts/LanguageContext';
 import type { GuideKey, ServiceKey } from '../site';
+import { moreGuideMeta, moreGuides } from './guides-more';
 
 export interface GuideSection {
   title: string;
@@ -23,6 +24,7 @@ export interface GuideContent {
 export const GUIDE_PUBLISHED = '2026-11-29';
 
 export const guideMeta: Record<GuideKey, { service: ServiceKey; readingMinutes: number }> = {
+  ...moreGuideMeta,
   'guide-google-ads-cost': { service: 'google-ads', readingMinutes: 6 },
   'guide-google-vs-facebook': { service: 'facebook-ads', readingMinutes: 5 },
   'guide-google-ads-audit': { service: 'google-ads', readingMinutes: 6 },
@@ -102,6 +104,7 @@ export const guidesUi: Record<Language, GuidesUi> = {
 };
 
 export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
+  ...moreGuides,
   'guide-google-ads-cost': {
     es: {
       metaTitle: '¿Cuánto cuesta Google Ads en 2026? Precio real | Admastr',
@@ -138,6 +141,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
           },
           after: [
             'Las cifras del ejemplo son orientativas: el coste por clic y la tasa de conversión cambian mucho según el sector y la calidad de tu web. Compara siempre el coste por cliente con lo que te deja cada venta: si un cliente vale 1.000 €, pagar 120 € por conseguirlo es rentable.',
+            'Puedes hacer el cálculo con tus propias cifras en la [calculadora de presupuesto](page:calculator).',
             'Ten en cuenta cómo gasta Google: el presupuesto se define por día y un día concreto puede gastar hasta el doble, pero en el mes no se factura más de unas 30,4 veces el presupuesto diario.',
           ],
         },
@@ -217,6 +221,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
           },
           after: [
             'The figures in the example are indicative: cost per click and conversion rate vary widely by industry and by the quality of your website. Always compare cost per customer with the profit from each sale: if a customer is worth €1,000, paying €120 to win one is profitable.',
+            'You can run the numbers with your own figures in the [budget calculator](page:calculator).',
             'Keep in mind how Google spends: budgets are set per day and a single day can spend up to twice that amount, but over a month you are not charged more than about 30.4 times your daily budget.',
           ],
         },
@@ -296,6 +301,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
           },
           after: [
             'Les chiffres de l’exemple sont indicatifs : le coût par clic et le taux de conversion varient fortement selon le secteur et la qualité de votre site. Comparez toujours le coût par client à la marge de chaque vente : si un client vous rapporte 1 000 €, payer 120 € pour l’obtenir est rentable.',
+            'Vous pouvez faire le calcul avec vos propres chiffres dans le [calculateur de budget](page:calculator).',
             'Sachez comment Google dépense : le budget est fixé par jour et une journée peut dépenser jusqu’au double, mais sur le mois vous ne payez pas plus d’environ 30,4 fois votre budget quotidien.',
           ],
         },

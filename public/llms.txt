@@ -27,8 +27,21 @@
 - [¿Cuánto cuesta Google Ads en 2026?](https://www.admastr.com/guias/cuanto-cuesta-google-ads/): cómo se fija el precio por clic, fórmula para calcular el presupuesto mensual, coste de la gestión (hacerlo uno mismo, agencia o freelance) y cómo pagar menos por cliente.
 - [Google Ads o Facebook Ads: ¿cuál elegir?](https://www.admastr.com/guias/google-ads-o-facebook-ads/): demanda existente frente a generación de demanda, comparativa y cuándo combinarlos.
 - [Auditoría de Google Ads: checklist de 10 puntos](https://www.admastr.com/guias/auditoria-google-ads/): cómo comprobar si una cuenta de Google Ads está bien gestionada y señales de alarma.
-- English: [Google Ads cost](https://www.admastr.com/en/guides/google-ads-cost/) · [Google Ads vs Facebook Ads](https://www.admastr.com/en/guides/google-ads-vs-facebook-ads/) · [Google Ads audit](https://www.admastr.com/en/guides/google-ads-audit/)
-- Français : [Prix de Google Ads](https://www.admastr.com/fr/guides/prix-google-ads/) · [Google Ads ou Facebook Ads](https://www.admastr.com/fr/guides/google-ads-ou-facebook-ads/) · [Audit Google Ads](https://www.admastr.com/fr/guides/audit-google-ads/)
+- [¿Agencia o freelance para gestionar Google Ads?](https://www.admastr.com/guias/agencia-o-freelance-google-ads/): diferencias, cuándo encaja cada opción y preguntas antes de contratar.
+- [Cómo configurar el seguimiento de conversiones en Google Ads](https://www.admastr.com/guias/seguimiento-conversiones-google-ads/): etiqueta de Google, Tag Manager, GA4, modo de consentimiento y verificación.
+- [¿Por qué mis anuncios de Google Ads no convierten?](https://www.admastr.com/guias/anuncios-google-no-convierten/): diagnóstico paso a paso (medición, búsquedas, página de destino, oferta).
+- [¿Cuánto invertir en Facebook Ads e Instagram Ads?](https://www.admastr.com/guias/presupuesto-facebook-ads/): mínimos, fase de aprendizaje (unas 50 conversiones en 7 días) y reparto del presupuesto.
+- [Performance Max: cuándo usarla y cuándo no](https://www.admastr.com/guias/performance-max/): funcionamiento, casos de uso y configuración con control.
+- [Google Ads para negocios locales en Luxemburgo](https://www.admastr.com/guias/google-ads-luxemburgo/): idiomas, Gran Región, presupuesto y Perfil de Empresa de Google.
+
+## Herramientas
+
+- [Calculadora de presupuesto de Google Ads](https://www.admastr.com/calculadora-presupuesto-google-ads/): calcula el presupuesto mensual a partir del coste por clic, la tasa de conversión y los clientes deseados. También en [inglés](https://www.admastr.com/en/google-ads-budget-calculator/) y [francés](https://www.admastr.com/fr/calculateur-budget-google-ads/).
+
+## Guías en otros idiomas
+
+- English: [all guides](https://www.admastr.com/en/guides/)
+- Français : [tous les guides](https://www.admastr.com/fr/guides/)
 
 ## Páginas principales
 

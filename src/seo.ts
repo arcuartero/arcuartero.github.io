@@ -2,6 +2,7 @@ import { Language, LANGUAGES, translationsByLanguage } from './contexts/Language
 import { services, serviceUi } from './content/services';
 import { legal } from './content/legal';
 import { GUIDE_PUBLISHED, guides, guidesUi } from './content/guides';
+import { calculator } from './content/calculator';
 import {
   CALENDLY_URL,
   CONTACT_EMAIL,
@@ -52,6 +53,9 @@ export const pageMeta = (page: PageKey, language: Language) => {
   if (isServicePage(page)) {
     const c = services[page][language];
     return { title: c.metaTitle, description: c.metaDescription };
+  }
+  if (page === 'calculator') {
+    return { title: calculator[language].metaTitle, description: calculator[language].metaDescription };
   }
   if (page === 'guides') {
     return { title: guidesUi[language].indexMetaTitle, description: guidesUi[language].indexMetaDescription };
@@ -168,6 +172,29 @@ export const buildJsonLd = (page: PageKey, language: Language) => {
     graph.push(
       ...SERVICE_PAGES.map((key) => service(key, language)),
       faqPage(url, language, [1, 2, 3, 4, 5].map((i) => ({ q: t[`faq.question${i}`], a: t[`faq.answer${i}`] })))
+    );
+  } else if (page === 'calculator') {
+    const c = calculator[language];
+    webpage.breadcrumb = { '@id': `${url}#breadcrumb` };
+    graph.push(
+      {
+        '@type': 'WebApplication',
+        '@id': `${url}#app`,
+        name: c.name,
+        description: c.metaDescription,
+        url,
+        inLanguage: language,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+        provider: { '@id': BUSINESS_ID },
+      },
+      faqPage(url, language, c.faq),
+      breadcrumb(url, [
+        { name: serviceUi[language].home, url: home },
+        { name: c.name, url },
+      ])
     );
   } else if (page === 'guides') {
     webpage['@type'] = 'CollectionPage';

@@ -5,7 +5,8 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { services, serviceUi } from "@/content/services";
 import { CALENDLY_URL, GUIDE_PAGES, pagePath, SERVICE_PAGES, type ServiceKey } from "@/site";
-import { guides } from "@/content/guides";
+import { guideMeta, guides } from "@/content/guides";
+import { calculator } from "@/content/calculator";
 
 const ServicePage = ({ service }: { service: ServiceKey }) => {
   const { language } = useLanguage();
@@ -124,7 +125,15 @@ const ServicePage = ({ service }: { service: ServiceKey }) => {
                     </a>
                   </li>
                 ))}
-                {GUIDE_PAGES.map((key) => (
+                {service === 'google-ads' && (
+                  <li>
+                    <a href={pagePath('calculator', language)} className="inline-flex items-center font-medium text-primary hover:underline">
+                      {calculator[language].name}
+                      <ArrowRight className="ml-1 h-4 w-4" />
+                    </a>
+                  </li>
+                )}
+                {GUIDE_PAGES.filter((key) => guideMeta[key].service === service).map((key) => (
                   <li key={key}>
                     <a href={pagePath(key, language)} className="inline-flex items-center font-medium text-primary hover:underline">
                       {guides[key][language].title}

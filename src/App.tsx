@@ -4,6 +4,7 @@ import ServicePage from './pages/ServicePage';
 import LegalPage from './pages/LegalPage';
 import GuidesPage from './pages/GuidesPage';
 import GuidePage from './pages/GuidePage';
+import CalculatorPage from './pages/CalculatorPage';
 import WhatsAppButton from './components/WhatsAppButton';
 import { isGuidePage, isLegalPage, isServicePage, type PageKey } from './site';
 
@@ -12,6 +13,7 @@ const PageView = ({ page }: { page: PageKey | null }) => {
   if (page === null) return <NotFound />;
   if (page === 'home') return <Index />;
   if (page === 'guides') return <GuidesPage />;
+  if (page === 'calculator') return <CalculatorPage />;
   if (isServicePage(page)) return <ServicePage service={page} />;
   if (isGuidePage(page)) return <GuidePage guide={page} />;
   if (isLegalPage(page)) return <LegalPage doc={page} />;

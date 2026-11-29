@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { guideMeta, guides, guidesUi } from "@/content/guides";
 import { serviceUi } from "@/content/services";
+import { calculator } from "@/content/calculator";
 import { GUIDE_PAGES, pagePath } from "@/site";
 
 const GuidesPage = () => {
@@ -17,6 +18,12 @@ const GuidesPage = () => {
         <Breadcrumbs items={[{ name: serviceUi[language].home, href: pagePath('home', language) }, { name: ui.nav }]} />
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">{ui.indexTitle}</h1>
         <p className="text-lg text-foreground/80 max-w-3xl mb-12">{ui.indexIntro}</p>
+        <div className="relative rounded-xl bg-primary text-primary-foreground p-6 mb-8 max-w-3xl">
+          <h2 className="text-xl font-semibold mb-2">
+            <a href={pagePath('calculator', language)} className="after:absolute after:inset-0 hover:underline">{calculator[language].name}</a>
+          </h2>
+          <p className="text-sm opacity-90">{calculator[language].intro}</p>
+        </div>
         <ul className="grid gap-6 md:grid-cols-3">
           {GUIDE_PAGES.map((key) => {
             const g = guides[key][language];
