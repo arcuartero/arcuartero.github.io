@@ -2,7 +2,7 @@ import React, { createContext, useContext } from 'react';
 import es from '../translations/es.json';
 import en from '../translations/en.json';
 import fr from '../translations/fr.json';
-import { switchLanguagePath } from '../site';
+import type { PageKey } from '../site';
 
 export type Language = 'es' | 'en' | 'fr';
 
@@ -10,11 +10,7 @@ export const LANGUAGES: Language[] = ['es', 'en', 'fr'];
 
 export const translationsByLanguage: Record<Language, Record<string, string>> = { es, en, fr };
 
-// Each language lives on its own URL so search engines and AI crawlers can index it:
-// "/" -> es, "/en/" -> en, "/fr/" -> fr
-export const pathForLanguage = (language: Language): string =>
-  language === 'es' ? '/' : `/${language}/`;
-
+// Each language lives on its own URL: "/" -> es, "/en/..." -> en, "/fr/..." -> fr
 export const languageFromPath = (pathname: string): Language => {
   const segment = pathname.split('/').filter(Boolean)[0];
   return segment === 'en' || segment === 'fr' ? segment : 'es';
@@ -22,7 +18,8 @@ export const languageFromPath = (pathname: string): Language => {
 
 interface LanguageContextType {
   language: Language;
-  setLanguage: (language: Language) => void;
+  /** The page being shown, so components can link to it in other languages. */
+  page: PageKey | null;
   t: (key: string) => string;
 }
 
@@ -36,27 +33,13 @@ export const useLanguage = () => {
   return context;
 };
 
-export const LanguageProvider: React.FC<{ children: React.ReactNode; language: Language }> = ({
+export const LanguageProvider: React.FC<{ children: React.ReactNode; language: Language; page: PageKey | null }> = ({
   children,
   language,
+  page,
 }) => {
   const translations = translationsByLanguage[language];
-
-  const setLanguage = (next: Language) => {
-    if (next === language || typeof window === 'undefined') return;
-    try {
-      localStorage.setItem('preferredLanguage', next);
-    } catch {
-      // ignore storage errors
-    }
-    window.location.assign(switchLanguagePath(window.location.pathname, next) + window.location.hash);
-  };
-
   const t = (key: string): string => translations[key] || key;
 
-  return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  return <LanguageContext.Provider value={{ language, page, t }}>{children}</LanguageContext.Provider>;
 };

@@ -1,5 +1,6 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { LINKEDIN_URL, pagePath, SERVICE_PAGES, LEGAL_PAGES } from "@/site";
+import { GUIDE_PAGES, LINKEDIN_URL, pagePath, SERVICE_PAGES, LEGAL_PAGES } from "@/site";
+import { guides, guidesUi } from "@/content/guides";
 import { services } from "@/content/services";
 import { legal } from "@/content/legal";
 
@@ -14,7 +15,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           <div>
             <a href={home} className="inline-block mb-6" aria-label="Admastr">
-              <img src="/lovable-uploads/9426dda7-648b-4cbf-98ba-45570277276e.png" alt="Admastr" className="h-8 w-auto" width="137" height="32" loading="lazy" />
+              <img src="/img/admastr-logo.webp" alt="Admastr" className="h-8 w-auto" width="137" height="32" loading="lazy" />
             </a>
             <p className="text-sm text-foreground/70 mb-6">{t('footer.description')}</p>
             <div className="flex space-x-4">
@@ -35,6 +36,18 @@ const Footer = () => {
                 <li key={key}>
                   <a href={pagePath(key, language)} className="text-sm text-foreground/70 hover:text-primary transition-colors">
                     {services[key][language].name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <h2 className="font-semibold mt-8 mb-6 text-base">
+              <a href={pagePath('guides', language)} className="hover:text-primary transition-colors">{guidesUi[language].nav}</a>
+            </h2>
+            <ul className="space-y-3">
+              {GUIDE_PAGES.map((key) => (
+                <li key={key}>
+                  <a href={pagePath(key, language)} className="text-sm text-foreground/70 hover:text-primary transition-colors">
+                    {guides[key][language].title}
                   </a>
                 </li>
               ))}

@@ -33,7 +33,10 @@ const ServicesSection = () => {
             title={t('services.google.title')}
             icon={
               <img 
-                src="/lovable-uploads/b449bcff-2812-4fa8-a6f9-38be5b5cbd8f.png" 
+                src="/img/google-ads.webp"
+                width="40"
+                height="40"
+                loading="lazy"
                 alt="Google Ads Logo" 
                 className="w-10 h-10 object-contain"
               />

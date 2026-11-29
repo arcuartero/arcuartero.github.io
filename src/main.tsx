@@ -1,19 +1,19 @@
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
 import './index.css';
 import { LanguageProvider, languageFromPath } from './contexts/LanguageContext';
+import { pageFromPath } from './site';
 
 const container = document.getElementById('root')!;
-const language = languageFromPath(window.location.pathname);
+const { pathname } = window.location;
+const language = languageFromPath(pathname);
+const page = pageFromPath(pathname);
 
 const app = (
   <React.StrictMode>
-    <LanguageProvider language={language}>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+    <LanguageProvider language={language} page={page}>
+      <App page={page} />
     </LanguageProvider>
   </React.StrictMode>
 );

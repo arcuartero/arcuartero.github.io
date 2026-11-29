@@ -4,7 +4,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { services, serviceUi } from "@/content/services";
-import { CALENDLY_URL, pagePath, SERVICE_PAGES, type ServiceKey } from "@/site";
+import { CALENDLY_URL, GUIDE_PAGES, pagePath, SERVICE_PAGES, type ServiceKey } from "@/site";
+import { guides } from "@/content/guides";
 
 const ServicePage = ({ service }: { service: ServiceKey }) => {
   const { language } = useLanguage();
@@ -114,11 +115,19 @@ const ServicePage = ({ service }: { service: ServiceKey }) => {
 
             <aside>
               <h2 className="text-xl font-semibold mb-4">{ui.otherService}</h2>
-              <ul className="flex flex-wrap gap-4">
+              <ul className="flex flex-col gap-3">
                 {others.map((key) => (
                   <li key={key}>
                     <a href={pagePath(key, language)} className="inline-flex items-center font-medium text-primary hover:underline">
                       {services[key][language].name}
+                      <ArrowRight className="ml-1 h-4 w-4" />
+                    </a>
+                  </li>
+                ))}
+                {GUIDE_PAGES.map((key) => (
+                  <li key={key}>
+                    <a href={pagePath(key, language)} className="inline-flex items-center font-medium text-primary hover:underline">
+                      {guides[key][language].title}
                       <ArrowRight className="ml-1 h-4 w-4" />
                     </a>
                   </li>

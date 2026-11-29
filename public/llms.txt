@@ -22,6 +22,14 @@
 - [Gestión de Google Ads](https://admastr.com/google-ads/): qué incluye, para quién es, metodología, precio y preguntas frecuentes.
 - [Gestión de Facebook Ads e Instagram Ads](https://admastr.com/facebook-ads/): qué incluye, para quién es, metodología, precio y preguntas frecuentes.
 
+## Guías
+
+- [¿Cuánto cuesta Google Ads en 2026?](https://admastr.com/guias/cuanto-cuesta-google-ads/): cómo se fija el precio por clic, fórmula para calcular el presupuesto mensual, coste de la gestión (hacerlo uno mismo, agencia o freelance) y cómo pagar menos por cliente.
+- [Google Ads o Facebook Ads: ¿cuál elegir?](https://admastr.com/guias/google-ads-o-facebook-ads/): demanda existente frente a generación de demanda, comparativa y cuándo combinarlos.
+- [Auditoría de Google Ads: checklist de 10 puntos](https://admastr.com/guias/auditoria-google-ads/): cómo comprobar si una cuenta de Google Ads está bien gestionada y señales de alarma.
+- English: [Google Ads cost](https://admastr.com/en/guides/google-ads-cost/) · [Google Ads vs Facebook Ads](https://admastr.com/en/guides/google-ads-vs-facebook-ads/) · [Google Ads audit](https://admastr.com/en/guides/google-ads-audit/)
+- Français : [Prix de Google Ads](https://admastr.com/fr/guides/prix-google-ads/) · [Google Ads ou Facebook Ads](https://admastr.com/fr/guides/google-ads-ou-facebook-ads/) · [Audit Google Ads](https://admastr.com/fr/guides/audit-google-ads/)
+
 ## Páginas principales
 
 - [Admastr (español)](https://admastr.com/): servicios, metodología, testimonios, preguntas frecuentes y contacto.

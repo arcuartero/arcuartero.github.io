@@ -1,5 +1,4 @@
 
-import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { BadgeCheck, Award, TrendingUp } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -21,9 +20,9 @@ const AboutMeSection = () => {
           <div className="md:col-span-5 flex justify-center md:justify-start fade-up order-1 md:order-none">
             <div className="relative">
               <div className="absolute inset-0 rounded-xl border-8 border-primary/20 -rotate-6 scale-105"></div>
-              <Avatar className="w-[400px] h-[400px] rounded-xl border-4 border-background shadow-xl">
-                <img alt={t('about.image.alt')} src="/lovable-uploads/05de5e57-31ee-44fc-bcee-913b1f00256c.jpg" className="w-full h-full rounded-lg object-contain" />
-              </Avatar>
+              <div className="relative overflow-hidden w-full max-w-[400px] aspect-square rounded-xl border-4 border-background shadow-xl">
+                <img alt={t('about.image.alt')} src="/img/alberto-rodriguez-cuartero.webp" width="800" height="800" loading="lazy" decoding="async" className="w-full h-full rounded-lg object-contain" />
+              </div>
             </div>
           </div>
           

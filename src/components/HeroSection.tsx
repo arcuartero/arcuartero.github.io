@@ -2,11 +2,9 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useIsMobile } from "@/hooks/use-mobile";
 
 const HeroSection = () => {
   const { t } = useLanguage();
-  const isMobile = useIsMobile();
 
   return (
     <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden">
@@ -56,34 +54,21 @@ const HeroSection = () => {
             </div>
           </div>
 
-          {/* Desktop image - hidden on mobile */}
-          <div className="hidden md:block fade-in-left">
+          <div className="fade-in-left -mt-4 mb-8 md:m-0">
             <div className="relative w-full">
               <div className="absolute top-5 -left-5 w-20 h-20 bg-primary/10 rounded-full blur-xl"></div>
               <div className="absolute bottom-10 -right-5 w-20 h-20 bg-accent/10 rounded-full blur-xl"></div>
               <img
                 alt={t("hero.image.alt")}
-                className="w-full max-w-lg mx-auto drop-shadow-xl animate-float"
-                src="/lovable-uploads/1637cdfd-3f87-4eb2-919d-bb981b8d6bc5.png"
+                className="w-full max-w-xs md:max-w-lg mx-auto drop-shadow-xl animate-float"
+                src="/img/publicidad-digital.webp"
+                width="746"
+                height="438"
+                {...{ fetchpriority: "high" }}
               />
             </div>
           </div>
         </div>
-
-        {/* Mobile image - shown only on mobile, below the buttons */}
-        {isMobile && (
-          <div className="mt-8 mb-8 fade-in-up">
-            <div className="relative w-full">
-              <div className="absolute top-5 -left-5 w-20 h-20 bg-primary/10 rounded-full blur-xl"></div>
-              <div className="absolute bottom-10 -right-5 w-20 h-20 bg-accent/10 rounded-full blur-xl"></div>
-              <img
-                alt={t("hero.image.alt")}
-                className="w-full max-w-xs mx-auto drop-shadow-xl animate-float"
-                src="/lovable-uploads/1637cdfd-3f87-4eb2-919d-bb981b8d6bc5.png"
-              />
-            </div>
-          </div>
-        )}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 fade-up-delay-2 mt-8">
           <div className="glass-card p-6 flex flex-col items-center text-center">

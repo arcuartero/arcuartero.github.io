@@ -13,32 +13,70 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/albertorodriguezcuarter
 // While empty, the contact form falls back to opening the visitor's email app.
 export const FORMSPREE_ENDPOINT = '';
 
-export type PageKey =
-  | 'home'
-  | 'google-ads'
-  | 'facebook-ads'
-  | 'legal'
-  | 'terms'
-  | 'privacy'
-  | 'cookies';
-
-export const PAGES: PageKey[] = ['home', 'google-ads', 'facebook-ads', 'legal', 'terms', 'privacy', 'cookies'];
-
 export const SERVICE_PAGES = ['google-ads', 'facebook-ads'] as const;
 export type ServiceKey = (typeof SERVICE_PAGES)[number];
+
+export const GUIDE_PAGES = ['guide-google-ads-cost', 'guide-google-vs-facebook', 'guide-google-ads-audit'] as const;
+export type GuideKey = (typeof GUIDE_PAGES)[number];
 
 export const LEGAL_PAGES = ['legal', 'terms', 'privacy', 'cookies'] as const;
 export type LegalKey = (typeof LEGAL_PAGES)[number];
 
+export type PageKey = 'home' | 'guides' | ServiceKey | GuideKey | LegalKey;
+
+export const PAGES: PageKey[] = ['home', ...SERVICE_PAGES, 'guides', ...GUIDE_PAGES, ...LEGAL_PAGES];
+
+const same = (slug: string): Record<Language, string> => ({ es: slug, en: slug, fr: slug });
+
+// URL path (without language prefix) of each page, per language.
+const SLUGS: Record<PageKey, Record<Language, string>> = {
+  home: same(''),
+  'google-ads': same('google-ads'),
+  'facebook-ads': same('facebook-ads'),
+  guides: { es: 'guias', en: 'guides', fr: 'guides' },
+  'guide-google-ads-cost': {
+    es: 'guias/cuanto-cuesta-google-ads',
+    en: 'guides/google-ads-cost',
+    fr: 'guides/prix-google-ads',
+  },
+  'guide-google-vs-facebook': {
+    es: 'guias/google-ads-o-facebook-ads',
+    en: 'guides/google-ads-vs-facebook-ads',
+    fr: 'guides/google-ads-ou-facebook-ads',
+  },
+  'guide-google-ads-audit': {
+    es: 'guias/auditoria-google-ads',
+    en: 'guides/google-ads-audit',
+    fr: 'guides/audit-google-ads',
+  },
+  legal: same('legal'),
+  terms: same('terms'),
+  privacy: same('privacy'),
+  cookies: same('cookies'),
+};
+
 const languagePrefix = (language: Language) => (language === 'es' ? '' : `/${language}`);
 
-export const pagePath = (page: PageKey, language: Language) =>
-  page === 'home' ? `${languagePrefix(language)}/` : `${languagePrefix(language)}/${page}/`;
+export const pagePath = (page: PageKey, language: Language) => {
+  const slug = SLUGS[page][language];
+  return `${languagePrefix(language)}/${slug ? `${slug}/` : ''}`;
+};
 
 export const pageUrl = (page: PageKey, language: Language) => `${SITE_URL}${pagePath(page, language)}`;
 
-/** Same page in another language: "/en/google-ads/" -> "/fr/google-ads/". */
-export const switchLanguagePath = (pathname: string, language: Language) => {
-  const rest = pathname.replace(/^\/(en|fr)(?=\/|$)/, '') || '/';
-  return `${languagePrefix(language)}${rest.startsWith('/') ? rest : `/${rest}`}`;
+const LANGS: Language[] = ['es', 'en', 'fr'];
+
+/** Which page a URL path belongs to (null = not found). */
+export const pageFromPath = (pathname: string): PageKey | null => {
+  const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  for (const page of PAGES) {
+    for (const language of LANGS) {
+      if (pagePath(page, language) === normalized) return page;
+    }
+  }
+  return null;
 };
+
+export const isServicePage = (page: PageKey): page is ServiceKey => (SERVICE_PAGES as readonly string[]).includes(page);
+export const isGuidePage = (page: PageKey): page is GuideKey => (GUIDE_PAGES as readonly string[]).includes(page);
+export const isLegalPage = (page: PageKey): page is LegalKey => (LEGAL_PAGES as readonly string[]).includes(page);

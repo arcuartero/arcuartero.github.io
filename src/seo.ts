@@ -1,12 +1,16 @@
 import { Language, LANGUAGES, translationsByLanguage } from './contexts/LanguageContext';
 import { services, serviceUi } from './content/services';
 import { legal } from './content/legal';
+import { GUIDE_PUBLISHED, guides, guidesUi } from './content/guides';
 import {
   CALENDLY_URL,
   CONTACT_EMAIL,
   CONTACT_PHONE,
   LINKEDIN_URL,
   OWNER_NAME,
+  GUIDE_PAGES,
+  isGuidePage,
+  isServicePage,
   PageKey,
   pageUrl,
   SERVICE_PAGES,
@@ -43,13 +47,18 @@ export const homeMeta: Record<Language, { title: string; description: string }> 
   },
 };
 
-const isService = (page: PageKey): page is ServiceKey => (SERVICE_PAGES as readonly string[]).includes(page);
-
 export const pageMeta = (page: PageKey, language: Language) => {
   if (page === 'home') return homeMeta[language];
-  if (isService(page)) {
+  if (isServicePage(page)) {
     const c = services[page][language];
     return { title: c.metaTitle, description: c.metaDescription };
+  }
+  if (page === 'guides') {
+    return { title: guidesUi[language].indexMetaTitle, description: guidesUi[language].indexMetaDescription };
+  }
+  if (isGuidePage(page)) {
+    const g = guides[page][language];
+    return { title: g.metaTitle, description: g.metaDescription };
   }
   const d = legal[page as LegalKey][language];
   return { title: `${d.title} | Admastr`, description: d.metaDescription };
@@ -159,7 +168,51 @@ export const buildJsonLd = (page: PageKey, language: Language) => {
       ...SERVICE_PAGES.map((key) => service(key, language)),
       faqPage(url, language, [1, 2, 3, 4, 5].map((i) => ({ q: t[`faq.question${i}`], a: t[`faq.answer${i}`] })))
     );
-  } else if (isService(page)) {
+  } else if (page === 'guides') {
+    webpage['@type'] = 'CollectionPage';
+    webpage.breadcrumb = { '@id': `${url}#breadcrumb` };
+    webpage.mainEntity = {
+      '@type': 'ItemList',
+      itemListElement: GUIDE_PAGES.map((key, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: pageUrl(key, language),
+        name: guides[key][language].title,
+      })),
+    };
+    graph.push(
+      breadcrumb(url, [
+        { name: serviceUi[language].home, url: home },
+        { name: guidesUi[language].nav, url },
+      ])
+    );
+  } else if (isGuidePage(page)) {
+    const g = guides[page][language];
+    webpage.breadcrumb = { '@id': `${url}#breadcrumb` };
+    graph.push(
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        headline: g.title,
+        description: g.metaDescription,
+        abstract: g.summary,
+        inLanguage: language,
+        datePublished: GUIDE_PUBLISHED,
+        dateModified: GUIDE_PUBLISHED,
+        author: { '@id': PERSON_ID },
+        publisher: { '@id': BUSINESS_ID },
+        image: OG_IMAGE,
+        mainEntityOfPage: { '@id': `${url}#webpage` },
+        articleSection: guidesUi[language].nav,
+      },
+      faqPage(url, language, g.faq),
+      breadcrumb(url, [
+        { name: serviceUi[language].home, url: home },
+        { name: guidesUi[language].nav, url: pageUrl('guides', language) },
+        { name: g.title, url },
+      ])
+    );
+  } else if (isServicePage(page)) {
     const c = services[page][language];
     webpage.about = { '@id': `${url}#service` };
     webpage.breadcrumb = { '@id': `${url}#breadcrumb` };
@@ -206,7 +259,7 @@ export const buildHead = (page: PageKey, language: Language) => {
     ${alternates}
     <link rel="alternate" hreflang="x-default" href="${pageUrl(page, 'es')}" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="${isGuidePage(page) ? 'article' : 'website'}" />
     <meta property="og:site_name" content="Admastr" />
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${escapeAttr(m.title)}" />

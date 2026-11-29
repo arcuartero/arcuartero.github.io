@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LanguageSelector from './LanguageSelector';
 import { pagePath } from '@/site';
+import { guidesUi } from '@/content/guides';
 
 const NAV_ITEMS = ['about', 'services', 'benefits', 'testimonials', 'process', 'faq'] as const;
 
@@ -24,7 +25,7 @@ const Header = () => {
   return <header className={cn("fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-4 sm:px-6 md:px-8", menuOpen ? "bg-white shadow-sm" : scrolled ? "bg-white/80 backdrop-blur-md shadow-sm" : "bg-transparent")}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <a href={home} className="text-xl font-semibold text-primary" aria-label="Admastr">
-          <img alt="Admastr" src="/lovable-uploads/9426dda7-648b-4cbf-98ba-45570277276e.png" className="h-8 w-auto object-scale-down" width="137" height="32" />
+          <img alt="Admastr" src="/img/admastr-logo.webp" className="h-8 w-auto object-scale-down" width="137" height="32"/>
         </a>
         <nav className="hidden md:flex items-center space-x-8 text-sm" aria-label="Main">
           {NAV_ITEMS.map((item) => (
@@ -32,6 +33,9 @@ const Header = () => {
               {t(`header.${item}`)}
             </a>
           ))}
+          <a href={pagePath('guides', language)} className="font-medium text-foreground/80 hover:text-primary transition-colors">
+            {guidesUi[language].nav}
+          </a>
         </nav>
         <div className="hidden md:flex items-center space-x-4">
           <LanguageSelector />
@@ -70,6 +74,9 @@ const Header = () => {
               {t(`header.${item}`)}
             </a>
           ))}
+          <a href={pagePath('guides', language)} className="py-2 font-medium text-foreground/80 hover:text-primary transition-colors">
+            {guidesUi[language].nav}
+          </a>
           <a href={`${home}#contact`} onClick={() => setMenuOpen(false)} className="mt-2 inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">
             {t('header.contact')}
           </a>
