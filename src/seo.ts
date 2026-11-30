@@ -285,7 +285,7 @@ export const buildHead = (page: PageKey, language: Language) => {
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="${url}" />
     ${alternates}
-    <link rel="alternate" hreflang="x-default" href="${pageUrl(page, 'es')}" />
+    <link rel="alternate" hreflang="x-default" href="${pageUrl(page, 'fr')}" />
 
     <meta property="og:type" content="${isGuidePage(page) ? 'article' : 'website'}" />
     <meta property="og:site_name" content="Admastr" />

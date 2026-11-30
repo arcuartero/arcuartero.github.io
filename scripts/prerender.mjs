@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
-const { render, buildHead, LANGUAGES, PAGES, pagePath, pageUrl } = await import(
+const { render, buildHead, LANGUAGES, PAGES, pagePath, pageUrl, legacySpanishPath, DEFAULT_LANGUAGE } = await import(
   pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
 );
 
@@ -21,7 +21,7 @@ if (!template.includes('<!--app-head-->') || !template.includes('<!--app-html-->
 for (const page of PAGES) {
   for (const language of LANGUAGES) {
     const html = template
-      .replace('<html lang="es">', `<html lang="${language}">`)
+      .replace('<html lang="fr">', `<html lang="${language}">`)
       .replace('<!--app-head-->', buildHead(page, language))
       .replace('<!--app-html-->', render(page, language));
     const outDir = path.join(dist, pagePath(page, language));
@@ -37,7 +37,7 @@ const urls = PAGES.flatMap((page) =>
   LANGUAGES.map((language) => {
     const alternates = [
       ...LANGUAGES.map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${pageUrl(page, alt)}" />`),
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(page, 'es')}" />`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(page, 'fr')}" />`,
     ].join('\n');
     return `  <url>\n    <loc>${pageUrl(page, language)}</loc>\n    <lastmod>${today}</lastmod>\n${alternates}\n  </url>`;
   })
@@ -48,11 +48,28 @@ fs.writeFileSync(
 );
 console.log(`sitemap.xml: ${urls.length} URLs`);
 
+// Redirects (GitHub Pages has no server redirects: instant meta refresh, which Google treats as permanent).
+// - "/" -> main language; - old Spanish URLs without /es/ -> their /es/ version.
+const redirectPage = (target) =>
+  `<!doctype html><html><head><meta charset="utf-8"><title>Admastr</title><link rel="canonical" href="${target}"><meta http-equiv="refresh" content="0; url=${target}"><script>location.replace(${JSON.stringify(target)}+location.search+location.hash)</script></head><body><a href="${target}">${target}</a></body></html>`;
+const writeRedirect = (fromPath, target) => {
+  const dir = path.join(dist, fromPath);
+  if (fs.existsSync(path.join(dir, 'index.html'))) throw new Error(`redirect would overwrite a page: ${fromPath}`);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), redirectPage(target));
+};
+fs.rmSync(path.join(dist, 'index.html'));
+writeRedirect('/', pageUrl('home', DEFAULT_LANGUAGE));
+for (const page of PAGES) {
+  if (page !== 'home') writeRedirect(legacySpanishPath(page), pageUrl(page, 'es'));
+}
+console.log(`redirects: / and ${PAGES.length - 1} old Spanish URLs`);
+
 // GitHub Pages serves 404.html for unknown paths: client-rendered, not indexable.
 const notFound = template
   .replace(
     '<!--app-head-->',
-    '<title>Página no encontrada | Admastr</title>\n    <meta name="robots" content="noindex" />'
+    '<title>Page introuvable | Admastr</title>\n    <meta name="robots" content="noindex" />'
   )
   .replace('<!--app-html-->', '');
 fs.writeFileSync(path.join(dist, '404.html'), notFound);

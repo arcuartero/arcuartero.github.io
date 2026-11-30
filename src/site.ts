@@ -97,7 +97,8 @@ const SLUGS: Record<PageKey, Record<Language, string>> = {
   cookies: same('cookies'),
 };
 
-const languagePrefix = (language: Language) => (language === 'es' ? '' : `/${language}`);
+// Every language lives in its own folder (/fr/, /es/, /en/); French is the main language.
+const languagePrefix = (language: Language) => `/${language}`;
 
 export const pagePath = (page: PageKey, language: Language) => {
   const slug = SLUGS[page][language];
@@ -106,7 +107,16 @@ export const pagePath = (page: PageKey, language: Language) => {
 
 export const pageUrl = (page: PageKey, language: Language) => `${SITE_URL}${pagePath(page, language)}`;
 
-const LANGS: Language[] = ['es', 'en', 'fr'];
+const LANGS: Language[] = ['fr', 'es', 'en'];
+
+/** Main language: target of the site root and of hreflang x-default. */
+export const DEFAULT_LANGUAGE: Language = 'fr';
+
+/** Spanish URLs before every language got its own folder ("/google-ads/" instead of "/es/google-ads/"). */
+export const legacySpanishPath = (page: PageKey) => {
+  const slug = SLUGS[page].es;
+  return `/${slug ? `${slug}/` : ''}`;
+};
 
 /** Which page a URL path belongs to (null = not found). */
 export const pageFromPath = (pathname: string): PageKey | null => {

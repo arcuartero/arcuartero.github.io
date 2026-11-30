@@ -6,7 +6,7 @@ import { PageKey } from './site';
 
 export { buildHead } from './seo';
 export { LANGUAGES } from './contexts/LanguageContext';
-export { PAGES, pagePath, pageUrl } from './site';
+export { PAGES, pagePath, pageUrl, legacySpanishPath, DEFAULT_LANGUAGE } from './site';
 
 export const render = (page: PageKey, language: Language) =>
   renderToString(

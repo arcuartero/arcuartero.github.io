@@ -6,14 +6,14 @@ import type { PageKey } from '../site';
 
 export type Language = 'es' | 'en' | 'fr';
 
-export const LANGUAGES: Language[] = ['es', 'en', 'fr'];
+export const LANGUAGES: Language[] = ['fr', 'es', 'en'];
 
 export const translationsByLanguage: Record<Language, Record<string, string>> = { es, en, fr };
 
-// Each language lives on its own URL: "/" -> es, "/en/..." -> en, "/fr/..." -> fr
+// Each language lives in its own folder: /fr/ (main), /es/, /en/
 export const languageFromPath = (pathname: string): Language => {
   const segment = pathname.split('/').filter(Boolean)[0];
-  return segment === 'en' || segment === 'fr' ? segment : 'es';
+  return segment === 'en' || segment === 'es' ? segment : 'fr';
 };
 
 interface LanguageContextType {
