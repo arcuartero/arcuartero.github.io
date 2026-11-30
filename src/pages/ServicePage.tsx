@@ -1,8 +1,9 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Quote, TrendingUp } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import FaqList from "@/components/FaqList";
 import { services, serviceUi } from "@/content/services";
 import { CALENDLY_URL, GUIDE_PAGES, pagePath, SERVICE_PAGES, type ServiceKey } from "@/site";
 import { guideMeta, guides } from "@/content/guides";
@@ -20,50 +21,68 @@ const ServicePage = ({ service }: { service: ServiceKey }) => {
       <Header />
       <main>
         <article>
-          <header className="relative pt-28 pb-12 md:pt-36 md:pb-16 bg-gradient-to-br from-primary/5 to-accent/5">
-            <div className="container-tight">
-              <Breadcrumbs items={[{ name: ui.home, href: home }, { name: ui.services, href: `${home}#services` }, { name: c.name }]} />
-              <div className="inline-block mb-4 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">{c.badge}</div>
-              <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 max-w-4xl">{c.h1}</h1>
-              {c.intro.map((p) => (
-                <p key={p} className="text-lg text-foreground/80 mb-4 max-w-3xl">{p}</p>
-              ))}
-              <div className="flex flex-col sm:flex-row gap-4 mt-8">
-                <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-6 text-base font-medium text-primary-foreground shadow-sm hover:bg-primary/90 transition-colors">
-                  {ui.ctaButton}
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </a>
-                <a href={`${home}#contact`} className="inline-flex h-12 items-center justify-center rounded-md border border-input bg-background px-6 text-base font-medium hover:bg-secondary transition-colors">
-                  {ui.contactButton}
-                </a>
+          <header className="hero-band pt-28 pb-16 md:pt-36 md:pb-20 px-4 sm:px-6 md:px-8">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-14 items-center">
+              <div>
+                <Breadcrumbs tone="dark" items={[{ name: ui.home, href: home }, { name: ui.services, href: `${home}#services` }, { name: c.name }]} />
+                <div className="eyebrow-on-dark mb-5">{c.badge}</div>
+                <h1 className="text-4xl md:text-5xl lg:leading-[1.08] font-extrabold tracking-tight text-white mb-6">{c.h1}</h1>
+                {c.intro.map((p) => (
+                  <p key={p} className="text-lg text-white/85 mb-4">{p}</p>
+                ))}
+                <div className="flex flex-col sm:flex-row gap-3 mt-8">
+                  <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn-lime">
+                    {ui.ctaButton}
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </a>
+                  <a href={`${home}#contact`} className="btn-ghost-dark">
+                    {ui.contactButton}
+                  </a>
+                </div>
               </div>
+
+              <section className="rounded-3xl bg-accent text-navy p-6 md:p-8 shadow-2xl shadow-navy/30" aria-labelledby="results-title">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-navy/80"><TrendingUp className="h-6 w-6" aria-hidden="true" /></span>
+                  <h2 id="results-title" className="text-xl md:text-2xl font-extrabold text-primary">{c.resultsTitle}</h2>
+                </div>
+                <p className="text-sm font-medium mb-5">{c.resultsIntro}</p>
+                <dl className="rounded-2xl bg-navy p-5 grid grid-cols-3 gap-3 text-center">
+                  {c.metrics.map((m) => (
+                    <div key={m.label}>
+                      <dd className="text-2xl md:text-3xl font-extrabold text-accent">{m.value}</dd>
+                      <dt className="text-xs text-white/80 mt-1">{m.label}</dt>
+                    </div>
+                  ))}
+                </dl>
+              </section>
             </div>
           </header>
 
-          <div className="container-tight py-16 space-y-16">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-16 md:py-20 space-y-16 md:space-y-20">
             {c.sections.map((section) => (
               <section key={section.title}>
-                <h2 className="text-2xl md:text-3xl font-bold mb-6">{section.title}</h2>
+                <h2 className="section-title mb-6">{section.title}</h2>
                 {section.paragraphs?.map((p) => (
-                  <p key={p} className="text-foreground/80 mb-4 max-w-3xl leading-relaxed">{p}</p>
+                  <p key={p} className="text-lg text-foreground/80 mb-4 max-w-3xl leading-relaxed">{p}</p>
                 ))}
                 {section.bullets && (
-                  <ul className="grid gap-3 md:grid-cols-2">
+                  <ul className="grid gap-4 md:grid-cols-2">
                     {section.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-3">
-                        <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
-                        <span className="text-foreground/80">{b}</span>
+                      <li key={b} className="glass-card p-5 flex items-start gap-4">
+                        <span className="icon-tile h-10 w-10"><Check className="w-5 h-5" aria-hidden="true" /></span>
+                        <span className="text-foreground/85 pt-2">{b}</span>
                       </li>
                     ))}
                   </ul>
                 )}
                 {section.steps && (
-                  <ol className="grid gap-6 md:grid-cols-4">
+                  <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
                     {section.steps.map((step, i) => (
                       <li key={step.title} className="glass-card p-6">
-                        <div className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold mb-4">{i + 1}</div>
-                        <h3 className="font-semibold mb-2">{step.title}</h3>
-                        <p className="text-sm text-foreground/70">{step.text}</p>
+                        <div className="w-12 h-12 rounded-xl bg-accent text-navy flex items-center justify-center text-lg font-extrabold mb-5">{String(i + 1).padStart(2, '0')}</div>
+                        <h3 className="text-lg font-extrabold text-primary mb-2">{step.title}</h3>
+                        <p className="text-sm text-foreground/75">{step.text}</p>
                       </li>
                     ))}
                   </ol>
@@ -71,73 +90,55 @@ const ServicePage = ({ service }: { service: ServiceKey }) => {
               </section>
             ))}
 
-            <section className="glass-card p-8">
-              <h2 className="text-2xl md:text-3xl font-bold mb-3">{c.resultsTitle}</h2>
-              <p className="text-foreground/80 mb-8">{c.resultsIntro}</p>
-              <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-                {c.metrics.map((m) => (
-                  <div key={m.label}>
-                    <dd className="text-3xl md:text-4xl font-bold text-primary mb-1">{m.value}</dd>
-                    <dt className="text-sm text-foreground/70">{m.label}</dt>
-                  </div>
-                ))}
-              </dl>
-              {c.quote && (
-                <figure className="mt-10 border-l-4 border-primary pl-6">
-                  <blockquote className="italic text-foreground/90">“{c.quote.text}”</blockquote>
-                  <figcaption className="mt-3 text-sm text-foreground/60">— {c.quote.author} · {c.quote.context}</figcaption>
-                </figure>
-              )}
-            </section>
+            {c.quote && (
+              <figure className="callout-lime p-6 md:p-8 flex flex-col sm:flex-row gap-5 sm:items-center">
+                <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl border-2 border-navy/80" aria-hidden="true"><Quote className="h-7 w-7" /></span>
+                <span className="hidden sm:block self-stretch w-px bg-navy/40" aria-hidden="true"></span>
+                <div>
+                  <blockquote className="text-lg font-semibold leading-relaxed">“{c.quote.text}”</blockquote>
+                  <figcaption className="mt-3 text-sm font-medium">— {c.quote.author} · {c.quote.context}</figcaption>
+                </div>
+              </figure>
+            )}
 
             <section>
-              <h2 className="text-2xl md:text-3xl font-bold mb-6">{ui.faqTitle}</h2>
-              <div className="space-y-4">
-                {c.faq.map((item) => (
-                  <details key={item.q} className="glass-card p-6 group">
-                    <summary className="font-semibold cursor-pointer list-none flex justify-between gap-4">
-                      <h3 className="text-base">{item.q}</h3>
-                      <span className="text-primary group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
-                    </summary>
-                    <p className="mt-4 text-foreground/80 leading-relaxed">{item.a}</p>
-                  </details>
-                ))}
-              </div>
+              <h2 className="section-title mb-6">{ui.faqTitle}</h2>
+              <FaqList items={c.faq} />
             </section>
 
-            <section className="rounded-2xl bg-primary text-primary-foreground p-8 md:p-12 text-center">
-              <h2 className="text-2xl md:text-3xl font-bold mb-4">{ui.ctaTitle}</h2>
-              <p className="mb-8 opacity-90 max-w-2xl mx-auto">{ui.ctaText}</p>
-              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-md bg-background text-foreground px-6 font-medium hover:bg-secondary transition-colors">
+            <section className="hero-band rounded-3xl p-8 md:p-12 text-center">
+              <h2 className="text-2xl md:text-4xl font-extrabold text-white mb-4">{ui.ctaTitle}</h2>
+              <p className="mb-8 text-white/85 max-w-2xl mx-auto">{ui.ctaText}</p>
+              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn-lime">
                 {ui.ctaButton}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </section>
 
             <aside>
-              <h2 className="text-xl font-semibold mb-4">{ui.otherService}</h2>
-              <ul className="flex flex-col gap-3">
+              <h2 className="text-xl font-extrabold text-primary mb-4">{ui.otherService}</h2>
+              <ul className="grid gap-3 md:grid-cols-2">
                 {others.map((key) => (
                   <li key={key}>
-                    <a href={pagePath(key, language)} className="inline-flex items-center font-medium text-primary hover:underline">
+                    <a href={pagePath(key, language)} className="glass-card flex items-center justify-between gap-3 p-4 font-bold text-primary hover:bg-accent hover:text-navy transition-colors">
                       {services[key][language].name}
-                      <ArrowRight className="ml-1 h-4 w-4" />
+                      <ArrowRight className="h-4 w-4 flex-shrink-0" />
                     </a>
                   </li>
                 ))}
                 {service === 'google-ads' && (
                   <li>
-                    <a href={pagePath('calculator', language)} className="inline-flex items-center font-medium text-primary hover:underline">
+                    <a href={pagePath('calculator', language)} className="glass-card flex items-center justify-between gap-3 p-4 font-bold text-primary hover:bg-accent hover:text-navy transition-colors">
                       {calculator[language].name}
-                      <ArrowRight className="ml-1 h-4 w-4" />
+                      <ArrowRight className="h-4 w-4 flex-shrink-0" />
                     </a>
                   </li>
                 )}
                 {GUIDE_PAGES.filter((key) => guideMeta[key].service === service).map((key) => (
                   <li key={key}>
-                    <a href={pagePath(key, language)} className="inline-flex items-center font-medium text-primary hover:underline">
+                    <a href={pagePath(key, language)} className="glass-card flex items-center justify-between gap-3 p-4 font-bold text-primary hover:bg-accent hover:text-navy transition-colors">
                       {guides[key][language].title}
-                      <ArrowRight className="ml-1 h-4 w-4" />
+                      <ArrowRight className="h-4 w-4 flex-shrink-0" />
                     </a>
                   </li>
                 ))}

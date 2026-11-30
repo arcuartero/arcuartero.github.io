@@ -10,17 +10,13 @@ const ServicesSection = () => {
 
   return (
     <section id="services" className="section-padding bg-secondary relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-24 left-1/4 w-64 h-64 rounded-full bg-primary/5 blur-3xl"></div>
-        <div className="absolute bottom-0 right-1/3 w-96 h-96 rounded-full bg-accent/5 blur-3xl"></div>
-      </div>
       
       <div className="container-tight relative">
         <div className="text-center mb-16 fade-up">
-          <div className="inline-block mb-4 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
+          <div className="eyebrow mb-4">
             {t('services.badge')}
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className="section-title mb-6">
             {t('services.title')}
           </h2>
           <p className="text-lg text-foreground/80 max-w-3xl mx-auto">
@@ -102,17 +98,17 @@ interface ServiceCardProps {
 const ServiceCard = ({ title, icon, description, features, metrics, color, isLeft, page }: ServiceCardProps) => {
   const { t, language } = useLanguage();
   const isAnimLeft = isLeft ? "fade-in-right" : "fade-in-left";
-  const bgColor = color === "primary" ? "bg-primary/5" : "bg-accent/5";
-  const iconColor = color === "primary" ? "text-primary" : "text-accent";
+  const bgColor = "bg-secondary";
+  const iconColor = color === "primary" ? "text-primary" : "text-navy";
 
   return (
     <div className={cn("glass-card p-8 relative", isAnimLeft)}>
-      <div className={cn("absolute top-0 -left-4 right-0 h-1 rounded-full", color === "primary" ? "bg-primary" : "bg-accent")}></div>
+      <div className={cn("absolute top-0 left-8 right-8 h-1.5 rounded-b-full", color === "primary" ? "bg-primary" : "bg-accent")}></div>
       <div className="flex items-center mb-6">
         <div className={cn("flex-shrink-0 w-16 h-16 flex items-center justify-center rounded-xl", bgColor, iconColor)}>
           {icon}
         </div>
-        <h3 className="text-2xl font-bold ml-4"><a href={pagePath(page, language)} className="hover:text-primary transition-colors">{title}</a></h3>
+        <h3 className="text-2xl font-extrabold text-primary ml-4"><a href={pagePath(page, language)} className="hover:text-primary transition-colors">{title}</a></h3>
       </div>
       
       <p className="text-foreground/80 mb-6">
@@ -122,7 +118,7 @@ const ServiceCard = ({ title, icon, description, features, metrics, color, isLef
       <ul className="space-y-2 mb-8">
         {features.map((feature, index) => (
           <li key={index} className="flex items-start">
-            <svg className={cn("w-5 h-5 mr-2 flex-shrink-0 mt-0.5", color === "primary" ? "text-primary" : "text-accent")} viewBox="0 0 20 20" fill="currentColor">
+            <svg className={cn("w-5 h-5 mr-2 flex-shrink-0 mt-0.5", color === "primary" ? "text-primary" : "text-navy")} viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
             </svg>
             <span className="text-sm">{feature}</span>
@@ -133,7 +129,7 @@ const ServiceCard = ({ title, icon, description, features, metrics, color, isLef
       <div className="grid grid-cols-3 gap-4 mb-8">
         {metrics.map((metric, index) => (
           <div key={index} className="text-center">
-            <div className={cn("text-xl md:text-2xl font-bold mb-1", color === "primary" ? "text-primary" : "text-accent")}>
+            <div className={cn("text-xl md:text-2xl font-bold mb-1", color === "primary" ? "text-primary" : "text-navy")}>
               {metric.value}
             </div>
             <div className="text-xs text-foreground/60">
@@ -146,14 +142,14 @@ const ServiceCard = ({ title, icon, description, features, metrics, color, isLef
       <div className="flex flex-wrap gap-x-6 gap-y-3">
         <a
           href={pagePath(page, language)}
-          className={cn("inline-flex items-center text-sm font-semibold hover:underline", color === "primary" ? "text-primary" : "text-accent")}
+          className={cn("inline-flex items-center text-sm font-semibold hover:underline", color === "primary" ? "text-primary" : "text-navy")}
         >
           {serviceUi[language].learnMore}: {title}
           <ArrowRight className="ml-1 h-4 w-4" />
         </a>
         <a
           href={CALENDLY_URL}
-          className="inline-flex items-center text-sm font-medium hover:underline"
+          className="inline-flex items-center text-sm font-bold text-primary hover:underline"
           target="_blank"
           rel="noopener noreferrer"
         >

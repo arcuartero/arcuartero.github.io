@@ -115,17 +115,13 @@ const TestimonialsSection = () => {
   };
 
   return <section id="testimonials" className="section-padding bg-secondary relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute bottom-0 left-1/4 w-72 h-72 rounded-full bg-primary/5 blur-3xl"></div>
-        <div className="absolute top-1/4 right-1/4 w-80 h-80 rounded-full bg-accent/5 blur-3xl"></div>
-      </div>
       
       <div className="container-tight relative">
         <div className="text-center mb-16 fade-up">
-          <div className="inline-block mb-4 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
+          <div className="eyebrow mb-4">
             {t('testimonials.badge')}
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className="section-title mb-6">
             {t('testimonials.title')}
           </h2>
           <p className="text-lg text-foreground/80 max-w-3xl mx-auto">
@@ -134,15 +130,15 @@ const TestimonialsSection = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16 scale-in">
-          {testimonials.map(testimonial => <div key={testimonial.id} className="glass-card p-6 hover:shadow-lg transition-all duration-300">
+          {testimonials.map(testimonial => <div key={testimonial.id} className="glass-card p-6 transition-transform duration-300 hover:-translate-y-1">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary overflow-hidden">
                     <img src={`https://flagcdn.com/${testimonial.countryCode.toLowerCase()}.svg`} alt={`${testimonial.location} flag`} className="w-full h-full object-cover" />
                   </div>
                   <div>
-                    <div className="font-bold">{testimonial.name}</div>
-                    <div className="text-sm opacity-90">{testimonial.location}</div>
+                    <div className="font-extrabold text-primary">{testimonial.name}</div>
+                    <div className="text-sm text-foreground/70">{testimonial.location}</div>
                   </div>
                 </div>
                 
@@ -150,7 +146,7 @@ const TestimonialsSection = () => {
                   {renderStars(testimonial.rating)}
                 </div>
                 
-                <blockquote className="text-base font-medium leading-relaxed italic">
+                <blockquote className="text-base leading-relaxed text-foreground/85">
                   "{getLocalizedQuote(testimonial)}"
                 </blockquote>
               </div>

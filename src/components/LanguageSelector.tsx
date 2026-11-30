@@ -44,13 +44,13 @@ const LanguageSelector = () => {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="true"
-        className="h-9 w-9 inline-flex items-center justify-center rounded-md text-foreground/80 hover:bg-secondary hover:text-primary transition-colors"
+        className="h-9 w-9 inline-flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
       >
         <span className="text-lg" aria-hidden="true">{LABELS[language].flag}</span>
         <span className="sr-only">Change language</span>
       </button>
       <ul
-        className={`${open ? 'block' : 'hidden'} absolute right-0 mt-2 min-w-[140px] rounded-md border border-border bg-background p-1 shadow-md z-50`}
+        className={`${open ? 'block' : 'hidden'} absolute right-0 mt-2 min-w-[150px] rounded-xl border border-border bg-background p-1.5 shadow-lg z-50 text-foreground`}
       >
         {LANGUAGES.map((lang) => (
           <li key={lang}>
@@ -60,7 +60,7 @@ const LanguageSelector = () => {
               lang={lang}
               onClick={() => remember(lang)}
               aria-current={lang === language ? 'true' : undefined}
-              className={`flex items-center gap-2 rounded-sm px-3 py-2 text-sm hover:bg-secondary ${lang === language ? 'bg-primary/10 text-primary' : ''}`}
+              className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold hover:bg-secondary ${lang === language ? 'bg-primary/10 text-primary' : ''}`}
             >
               <span aria-hidden="true">{LABELS[lang].flag}</span>
               {LABELS[lang].name}

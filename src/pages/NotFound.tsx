@@ -13,12 +13,12 @@ const NotFound = () => {
   const t = text[language];
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-secondary px-4">
+    <div className="min-h-screen hero-band flex items-center justify-center px-4">
       <div className="text-center">
-        <p className="text-5xl font-bold text-primary mb-4">404</p>
-        <h1 className="text-2xl font-bold mb-2">{t.title}</h1>
-        <p className="text-foreground/70 mb-6">{t.body}</p>
-        <a href={pagePath('home', language)} className="text-primary underline">
+        <p className="text-7xl md:text-8xl font-extrabold text-accent mb-4">404</p>
+        <h1 className="text-3xl font-extrabold text-white mb-3">{t.title}</h1>
+        <p className="text-white/80 mb-8">{t.body}</p>
+        <a href={pagePath('home', language)} className="btn-lime">
           {serviceUi[language].home}
         </a>
       </div>

@@ -6,16 +6,13 @@ const ProcessSection = () => {
   
   return (
     <section id="process" className="section-padding relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
-      </div>
       
       <div className="container-tight relative">
         <div className="text-center mb-16 fade-up">
-          <div className="inline-block mb-4 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
+          <div className="eyebrow mb-4">
             {t('process.badge')}
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className="section-title mb-6">
             {t('process.title')}
           </h2>
           <p className="text-lg text-foreground/80 max-w-3xl mx-auto">
@@ -53,34 +50,34 @@ const ProcessSection = () => {
           />
         </div>
 
-        <div className="mt-16 glass-card p-8 md:p-10 fade-up-delay-4">
+        <div className="mt-12 rounded-3xl hero-band p-8 md:p-10 fade-up-delay-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div>
-              <h3 className="text-2xl font-bold mb-4">{t('process.support.title')}</h3>
-              <p className="text-foreground/80 mb-6">
+              <h3 className="text-2xl font-extrabold text-white mb-4">{t('process.support.title')}</h3>
+              <p className="text-white/85 mb-6">
                 {t('process.support.description')}
               </p>
               <ul className="space-y-2">
                 <li className="flex items-start">
-                  <svg className="w-5 h-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <svg className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                   <span>{t('process.support.point1')}</span>
                 </li>
                 <li className="flex items-start">
-                  <svg className="w-5 h-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <svg className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                   <span>{t('process.support.point2')}</span>
                 </li>
                 <li className="flex items-start">
-                  <svg className="w-5 h-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <svg className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                   <span>{t('process.support.point3')}</span>
                 </li>
                 <li className="flex items-start">
-                  <svg className="w-5 h-5 text-primary mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <svg className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                   <span>{t('process.support.point4')}</span>
@@ -110,10 +107,10 @@ interface ProcessStepProps {
 const ProcessStep = ({ number, title, description, delay }: ProcessStepProps) => {
   return (
     <div className={`glass-card p-6 fade-up-delay-${delay}`}>
-      <div className="w-12 h-12 flex items-center justify-center rounded-full bg-primary/10 text-primary font-bold mb-6">
+      <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-accent text-navy font-extrabold text-lg mb-5">
         {number}
       </div>
-      <h3 className="text-xl font-semibold mb-3">{title}</h3>
+      <h3 className="text-lg font-extrabold text-primary mb-2">{title}</h3>
       <p className="text-foreground/80 text-sm">{description}</p>
     </div>
   );

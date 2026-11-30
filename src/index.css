@@ -1,39 +1,45 @@
 
+@import '@fontsource-variable/plus-jakarta-sans';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /* Admastr brand: electric blue, deep navy, lime accent, blue-grey cards */
   :root {
-    --background: 0 0% 98%;
-    --foreground: 220 40% 10%;
+    --background: 0 0% 100%;
+    --foreground: 238 45% 16%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 220 40% 10%;
+    --card: 222 64% 96%;
+    --card-foreground: 238 45% 16%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 40% 10%;
+    --popover-foreground: 238 45% 16%;
 
-    --primary: 220 90% 50%;
+    --primary: 242 74% 42%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 6% 95%;
-    --secondary-foreground: 220 40% 10%;
+    --navy: 238 76% 24%;
+    --navy-foreground: 0 0% 100%;
 
-    --muted: 240 6% 90%;
-    --muted-foreground: 220 10% 40%;
+    --secondary: 222 64% 96%;
+    --secondary-foreground: 238 45% 16%;
 
-    --accent: 25 95% 53%;
-    --accent-foreground: 0 0% 100%;
+    --muted: 222 40% 92%;
+    --muted-foreground: 235 15% 38%;
+
+    --accent: 68 89% 62%;
+    --accent-foreground: 238 76% 24%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 220 90% 50%;
+    --border: 226 45% 89%;
+    --input: 226 45% 85%;
+    --ring: 242 74% 42%;
 
-    --radius: 0.5rem;
+    --radius: 0.875rem;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -86,16 +92,96 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
+    @apply bg-background text-foreground antialiased font-sans;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply tracking-tight;
   }
 
+  h1, h2 {
+    @apply font-extrabold text-primary;
+  }
+
+  h3 {
+    @apply font-bold;
+  }
+
+  /* Blue-grey rounded card (former glass card) */
   .glass-card {
-    @apply bg-white/50 backdrop-blur-md border border-white/20 shadow-sm rounded-xl;
+    @apply rounded-2xl;
+    background-color: hsl(var(--secondary));
+  }
+
+  /* Uppercase pill label above titles */
+  .eyebrow {
+    @apply inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-primary;
+    background-color: hsl(var(--secondary));
+  }
+
+  .bg-secondary .eyebrow {
+    background-color: #fff;
+  }
+
+  .eyebrow-on-dark {
+    @apply inline-flex items-center rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-[2.6rem] md:leading-[1.1] font-extrabold text-primary tracking-tight;
+  }
+
+  /* Small rounded square holding a line icon */
+  .icon-tile {
+    @apply inline-flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl text-primary;
+    background-color: hsl(var(--secondary));
+  }
+
+  .glass-card .icon-tile {
+    background-color: #fff;
+  }
+
+  /* On blue-grey sections, cards turn white */
+  .bg-secondary .glass-card {
+    background-color: #fff;
+  }
+
+  .bg-secondary .glass-card .icon-tile {
+    background-color: hsl(var(--secondary));
+  }
+
+  .btn-lime {
+    @apply inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 text-base font-bold text-navy transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary;
+  }
+
+  .btn-blue {
+    @apply inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-base font-bold text-white transition hover:bg-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  .btn-ghost-dark {
+    @apply inline-flex h-12 items-center justify-center rounded-full border-2 border-white/40 px-6 text-base font-bold text-white transition hover:bg-white/10;
+  }
+
+  .btn-ghost-light {
+    @apply inline-flex h-12 items-center justify-center rounded-full border-2 border-primary/25 px-6 text-base font-bold text-primary transition hover:bg-secondary;
+  }
+
+  /* Lime highlight box with icon and vertical rule ("L'essentiel") */
+  .callout-lime {
+    @apply rounded-2xl bg-accent text-navy;
+  }
+
+  /* Electric-blue page header band */
+  .hero-band {
+    @apply bg-primary text-white;
+  }
+
+  .hero-band a:not([class*="btn-"]):not([class*="bg-"]) {
+    @apply text-white;
+  }
+
+  .text-link {
+    @apply font-semibold text-primary underline decoration-2 underline-offset-4 hover:no-underline;
   }
 
   .section-padding {

@@ -67,16 +67,13 @@ const ContactSection = () => {
 
   return (
     <section id="contact" className="section-padding relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
-      </div>
       
       <div className="container-tight relative">
         <div className="text-center mb-16 fade-up">
-          <div className="inline-block mb-4 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
+          <div className="eyebrow mb-4">
             {t('contact.badge')}
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className="section-title mb-6">
             {t('contact.title')}
           </h2>
           <p className="text-lg text-foreground/80 max-w-3xl mx-auto">
@@ -88,7 +85,7 @@ const ContactSection = () => {
           <div className="lg:col-span-3 glass-card p-8 md:p-10 fade-in-right">
             {formStatus === 'success' ? (
               <div className="text-center py-8">
-                <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                <div className="w-16 h-16 bg-accent text-navy rounded-2xl flex items-center justify-center mx-auto mb-6">
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20 6L9 17L4 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
@@ -99,7 +96,7 @@ const ContactSection = () => {
                 </p>
                 <button 
                   onClick={() => setFormStatus('idle')} 
-                  className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 py-2 text-sm font-medium text-primary-foreground shadow hover:bg-primary/90 transition-colors"
+                  className="btn-blue"
                 >
                   {t('contact.form.success.button')}
                 </button>
@@ -108,7 +105,7 @@ const ContactSection = () => {
               <form onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium mb-2">
+                    <label htmlFor="name" className="block text-sm font-bold text-navy mb-2">
                       {t('contact.form.name')} *
                     </label>
                     <input
@@ -118,12 +115,12 @@ const ContactSection = () => {
                       value={formState.name}
                       onChange={handleChange}
                       required
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="flex h-11 w-full rounded-xl border border-input bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       placeholder={t('contact.form.name')}
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium mb-2">
+                    <label htmlFor="email" className="block text-sm font-bold text-navy mb-2">
                       {t('contact.form.email')} *
                     </label>
                     <input
@@ -133,12 +130,12 @@ const ContactSection = () => {
                       value={formState.email}
                       onChange={handleChange}
                       required
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="flex h-11 w-full rounded-xl border border-input bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       placeholder="you@example.com"
                     />
                   </div>
                   <div>
-                    <label htmlFor="phone" className="block text-sm font-medium mb-2">
+                    <label htmlFor="phone" className="block text-sm font-bold text-navy mb-2">
                       {t('contact.form.phone')}
                     </label>
                     <input
@@ -147,12 +144,12 @@ const ContactSection = () => {
                       name="phone"
                       value={formState.phone}
                       onChange={handleChange}
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="flex h-11 w-full rounded-xl border border-input bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       placeholder="+33 624 15 45 52"
                     />
                   </div>
                   <div>
-                    <label htmlFor="company" className="block text-sm font-medium mb-2">
+                    <label htmlFor="company" className="block text-sm font-bold text-navy mb-2">
                       {t('contact.form.company')}
                     </label>
                     <input
@@ -161,14 +158,14 @@ const ContactSection = () => {
                       name="company"
                       value={formState.company}
                       onChange={handleChange}
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="flex h-11 w-full rounded-xl border border-input bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       placeholder={t('contact.form.company')}
                     />
                   </div>
                 </div>
                 
                 <div className="mb-6">
-                  <label htmlFor="service" className="block text-sm font-medium mb-2">
+                  <label htmlFor="service" className="block text-sm font-bold text-navy mb-2">
                     {t('contact.form.service')} *
                   </label>
                   <select
@@ -177,7 +174,7 @@ const ContactSection = () => {
                     value={formState.service}
                     onChange={handleChange}
                     required
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    className="flex h-11 w-full rounded-xl border border-input bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >
                     <option value="both">{t('contact.form.service.both')}</option>
                     <option value="google">{t('contact.form.service.google')}</option>
@@ -186,7 +183,7 @@ const ContactSection = () => {
                 </div>
                 
                 <div className="mb-6">
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">
+                  <label htmlFor="message" className="block text-sm font-bold text-navy mb-2">
                     {t('contact.form.message')} *
                   </label>
                   <textarea
@@ -196,7 +193,7 @@ const ContactSection = () => {
                     onChange={handleChange}
                     required
                     rows={4}
-                    className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    className="flex w-full rounded-xl border border-input bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     placeholder={t('contact.form.message')}
                   ></textarea>
                 </div>
@@ -204,7 +201,7 @@ const ContactSection = () => {
                 <button
                   type="submit"
                   disabled={formStatus === 'submitting'}
-                  className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-6 py-3 text-base font-medium text-primary-foreground shadow hover:bg-primary/90 transition-colors w-full"
+                  className="btn-blue w-full"
                 >
                   {formStatus === 'submitting' ? (
                     <>
@@ -221,7 +218,7 @@ const ContactSection = () => {
                     {t('contact.form.error')} <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>
                   </p>
                 )}
-                <p className="mt-4 text-xs text-foreground/60">
+                <p className="mt-4 text-xs text-foreground/80">
                   {t('contact.form.privacy')}{' '}
                   <a href={pagePath('privacy', language)} className="underline hover:text-primary">{t('footer.privacy')}</a>.
                 </p>
@@ -231,10 +228,10 @@ const ContactSection = () => {
           
           <div className="lg:col-span-2 fade-in-left">
             <div className="glass-card p-8 mb-8">
-              <h3 className="text-xl font-semibold mb-6">{t('contact.info.title')}</h3>
+              <h3 className="text-xl font-extrabold text-primary mb-6">{t('contact.info.title')}</h3>
               <div className="space-y-4">
                 <div className="flex items-start">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary mr-4">
+                  <div className="icon-tile mr-4">
                     <Phone size={20} />
                   </div>
                   <div>
@@ -246,7 +243,7 @@ const ContactSection = () => {
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary mr-4">
+                  <div className="icon-tile mr-4">
                     <Mail size={20} />
                   </div>
                   <div>
@@ -260,7 +257,7 @@ const ContactSection = () => {
             </div>
             
             <div className="glass-card p-8">
-              <h3 className="text-xl font-semibold mb-6">{t('contact.hours.title')}</h3>
+              <h3 className="text-xl font-extrabold text-primary mb-6">{t('contact.hours.title')}</h3>
               <ul className="space-y-3">
                 <li className="flex justify-between">
                   <span className="text-sm text-foreground/80">{t('contact.hours.weekdays')}</span>
