@@ -1,6 +1,7 @@
 import { ArrowRight, Clock, TrendingUp, Users } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CALENDLY_URL } from "@/site";
+import HeroAdsMockup from "./HeroAdsMockup";
 
 const HeroSection = () => {
   const { t } = useLanguage();
@@ -36,16 +37,7 @@ const HeroSection = () => {
           </div>
 
           <div className="fade-in-left">
-            <div className="rounded-3xl bg-accent p-6 md:p-8 shadow-2xl shadow-navy/30">
-              <img
-                alt={t("hero.image.alt")}
-                className="w-full max-w-md mx-auto"
-                src="/img/publicidad-digital.webp"
-                width="746"
-                height="438"
-                {...{ fetchpriority: "high" }}
-              />
-            </div>
+            <HeroAdsMockup />
           </div>
         </div>
       </section>

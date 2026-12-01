@@ -228,3 +228,23 @@
     @apply opacity-0 animate-scale-in;
   }
 }
+
+/* Hero ads mockup animations */
+@keyframes ad-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes phone-float {
+  0%, 100% { transform: rotate(6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-8px); }
+}
+@keyframes cursor-tap {
+  0%, 70%, 100% { transform: translate(0, 0) scale(1); }
+  80% { transform: translate(-6px, -6px) scale(0.9); }
+}
+.ad-swap { animation: ad-in 0.5s ease both; }
+.hero-phone { animation: phone-float 6s ease-in-out infinite; }
+.hero-cursor { animation: cursor-tap 4.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ad-swap, .hero-phone, .hero-cursor { animation: none; }
+}
