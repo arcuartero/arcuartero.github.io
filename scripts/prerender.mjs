@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -32,14 +33,33 @@ for (const page of PAGES) {
 }
 
 // Sitemap with hreflang alternates for every page.
+// lastmod = date of the last commit that changed the page's *content* (texts), not its layout,
+// so Google only sees a new date when something it should re-read has changed.
 const today = new Date().toISOString().slice(0, 10);
+const moreGuidesSource = fs.readFileSync(path.join(root, 'src/content/guides-more.ts'), 'utf8');
+const contentSources = (page, language) => {
+  if (page === 'home') return [`src/translations/${language}.json`, 'src/components/TestimonialsSection.tsx'];
+  if (page === 'google-ads' || page === 'facebook-ads') return ['src/content/services.ts'];
+  if (page === 'calculator') return ['src/content/calculator.ts'];
+  if (page === 'guides') return ['src/content/guides.ts', 'src/content/guides-more.ts', 'src/content/calculator.ts'];
+  if (page.startsWith('guide-')) return [moreGuidesSource.includes(`'${page}': {`) ? 'src/content/guides-more.ts' : 'src/content/guides.ts'];
+  return ['src/content/legal.ts'];
+};
+const lastCommitDate = (files) => {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: root, encoding: 'utf8' }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : today;
+  } catch {
+    return today;
+  }
+};
 const urls = PAGES.flatMap((page) =>
   LANGUAGES.map((language) => {
     const alternates = [
       ...LANGUAGES.map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${pageUrl(page, alt)}" />`),
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(page, 'fr')}" />`,
     ].join('\n');
-    return `  <url>\n    <loc>${pageUrl(page, language)}</loc>\n    <lastmod>${today}</lastmod>\n${alternates}\n  </url>`;
+    return `  <url>\n    <loc>${pageUrl(page, language)}</loc>\n    <lastmod>${lastCommitDate(contentSources(page, language))}</lastmod>\n${alternates}\n  </url>`;
   })
 );
 fs.writeFileSync(
