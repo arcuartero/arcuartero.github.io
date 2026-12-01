@@ -261,3 +261,19 @@
 /* Horizontal carousels: scroll without a visible scrollbar */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Testimonials marquee */
+@keyframes marquee {
+  to { transform: translateX(calc(-50% - 0.625rem)); }
+}
+.marquee-track { animation: marquee 90s linear infinite; }
+.testimonial-marquee:hover .marquee-track,
+.testimonial-marquee:focus-within .marquee-track { animation-play-state: paused; }
+.testimonial-marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .testimonial-marquee { overflow-x: auto; }
+}
