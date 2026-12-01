@@ -257,3 +257,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ad-swap, .hero-phone, .hero-cursor, .map-pin { animation: none; }
 }
+
+/* Horizontal carousels: scroll without a visible scrollbar */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

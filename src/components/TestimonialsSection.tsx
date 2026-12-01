@@ -1,3 +1,5 @@
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
 import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
@@ -82,6 +84,25 @@ const TestimonialsSection = () => {
     language
   } = useLanguage();
 
+  const track = useRef<HTMLDivElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  const updateEdges = () => {
+    const el = track.current;
+    if (!el) return;
+    setAtStart(el.scrollLeft <= 8);
+    setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 8);
+  };
+
+  // Move by one card.
+  const scroll = (direction: 1 | -1) => {
+    const el = track.current;
+    const card = el?.firstElementChild as HTMLElement | null;
+    if (!el || !card) return;
+    el.scrollBy({ left: direction * (card.offsetWidth + 20), behavior: 'smooth' });
+  };
+
   const getLocalizedQuote = testimonial => {
     if (language === 'en' && testimonial.quoteEn) {
       return testimonial.quoteEn;
@@ -114,43 +135,51 @@ const TestimonialsSection = () => {
     return stars;
   };
 
-  return <section id="testimonials" className="section-padding bg-secondary relative overflow-hidden">
-      
-      <div className="container-tight relative">
-        <div className="text-center mb-16 fade-up">
-          <div className="eyebrow mb-4">
-            {t('testimonials.badge')}
+  return <section id="testimonials" className="section-padding bg-navy text-white relative overflow-hidden">
+      <div className="max-w-6xl mx-auto relative">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 fade-up">
+          <div className="max-w-3xl">
+            <div className="eyebrow-on-dark mb-4">
+              {t('testimonials.badge')}
+            </div>
+            <h2 className="section-title !text-white mb-4">
+              {t('testimonials.title')}
+            </h2>
+            <p className="text-lg text-white/80">
+              {t('testimonials.description')}
+            </p>
           </div>
-          <h2 className="section-title mb-6">
-            {t('testimonials.title')}
-          </h2>
-          <p className="text-lg text-foreground/80 max-w-3xl mx-auto">
-            {t('testimonials.description')}
-          </p>
+          <div className="flex gap-3 flex-shrink-0">
+            <button type="button" onClick={() => scroll(-1)} disabled={atStart} aria-label="Previous" className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-navy transition hover:brightness-95 disabled:opacity-30 disabled:cursor-not-allowed">
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button type="button" onClick={() => scroll(1)} disabled={atEnd} aria-label="Next" className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-navy transition hover:brightness-95 disabled:opacity-30 disabled:cursor-not-allowed">
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16 scale-in">
-          {testimonials.map(testimonial => <div key={testimonial.id} className="glass-card p-6 transition-transform duration-300 hover:-translate-y-1">
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary overflow-hidden">
-                    <img src={`https://flagcdn.com/${testimonial.countryCode.toLowerCase()}.svg`} alt={`${testimonial.location} flag`} className="w-full h-full object-cover" />
-                  </div>
-                  <div>
-                    <div className="font-extrabold text-primary">{testimonial.name}</div>
-                    <div className="text-sm text-foreground/70">{testimonial.location}</div>
-                  </div>
-                </div>
-                
+        <div ref={track} onScroll={updateEdges} className="no-scrollbar flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2" tabIndex={0} aria-label={t('testimonials.title')}>
+          {testimonials.map(testimonial => <figure key={testimonial.id} className="snap-start flex-shrink-0 w-[85%] sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.84rem)] rounded-2xl bg-white text-foreground p-6 flex flex-col">
+              <div className="flex items-center justify-between mb-4">
                 <div className="flex">
                   {renderStars(testimonial.rating)}
                 </div>
-                
-                <blockquote className="text-base leading-relaxed text-foreground/85">
-                  "{getLocalizedQuote(testimonial)}"
-                </blockquote>
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-navy" aria-hidden="true"><Quote className="h-5 w-5" /></span>
               </div>
-            </div>)}
+              <blockquote className="text-base leading-relaxed text-foreground/85 flex-1">
+                {getLocalizedQuote(testimonial)}
+              </blockquote>
+              <figcaption className="flex items-center gap-3 mt-6 pt-5 border-t border-border">
+                <div className="w-10 h-10 rounded-full bg-secondary overflow-hidden flex-shrink-0">
+                  <img src={`https://flagcdn.com/${testimonial.countryCode.toLowerCase()}.svg`} alt={`${testimonial.location} flag`} loading="lazy" className="w-full h-full object-cover" />
+                </div>
+                <div>
+                  <div className="font-extrabold text-primary">{testimonial.name}</div>
+                  <div className="text-sm text-foreground/70">{testimonial.location}</div>
+                </div>
+              </figcaption>
+            </figure>)}
         </div>
       </div>
     </section>;
