@@ -49,6 +49,61 @@ const ADS: Record<Language, { sponsored: string; ads: Ad[] }> = {
   },
 };
 
+// Decorative local map behind the ads (deterministic so server and client render the same).
+const MAP_BLOCKS = (() => {
+  let seed = 7;
+  const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  return Array.from({ length: 70 }, () => ({
+    x: 20 + rand() * 560,
+    y: 20 + rand() * 460,
+    w: 10 + rand() * 18,
+    h: 7 + rand() * 12,
+    r: -30 + rand() * 60,
+  }));
+})();
+
+const ROADS = [
+  "M-20 140 C 80 120, 140 200, 240 180 S 420 90, 620 130",
+  "M-20 360 C 90 330, 170 420, 300 380 S 480 300, 620 340",
+  "M120 -20 C 140 90, 90 180, 150 270 S 210 420, 170 520",
+  "M430 -20 C 400 80, 470 160, 440 250 S 380 400, 450 520",
+  "M260 -20 C 280 120, 330 200, 300 300 S 300 430, 330 520",
+  "M-20 250 C 120 260, 220 230, 300 250 S 480 280, 620 230",
+];
+
+const MapPin = ({ x, y, delay }: { x: string; y: string; delay: string }) => (
+  <svg className="absolute map-pin" style={{ left: x, top: y, animationDelay: delay }} width="26" height="34" viewBox="0 0 26 34">
+    <path d="M13 33 C 13 33 2 20 2 12 A 11 11 0 0 1 24 12 C 24 20 13 33 13 33 Z" fill="hsl(var(--accent))" />
+    <circle cx="13" cy="12" r="4.5" fill="hsl(var(--primary))" />
+  </svg>
+);
+
+const LocalMap = () => (
+  <>
+    <div className="pointer-events-none absolute -inset-x-16 -inset-y-12 z-0 local-map">
+      <svg className="h-full w-full" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
+        {MAP_BLOCKS.map((b, i) => (
+          <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} rx="2" transform={`rotate(${b.r.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)})`} fill="hsl(240 85% 66% / 0.45)" />
+        ))}
+        {ROADS.map((d) => (
+          <g key={d}>
+            <path d={d} fill="none" stroke="hsl(240 90% 60% / 0.85)" strokeWidth="15" strokeLinecap="round" />
+            <path d={d} fill="none" stroke="hsl(232 100% 78% / 0.8)" strokeWidth="3" strokeLinecap="round" />
+          </g>
+        ))}
+        <circle cx="470" cy="300" r="22" fill="none" stroke="hsl(240 90% 60% / 0.9)" strokeWidth="13" />
+        <circle cx="470" cy="300" r="22" fill="none" stroke="hsl(232 100% 78% / 0.85)" strokeWidth="3" />
+      </svg>
+    </div>
+    <div className="pointer-events-none absolute -inset-x-16 -inset-y-12 z-0">
+      <MapPin x="24%" y="80%" delay="0s" />
+      <MapPin x="91%" y="64%" delay="0.8s" />
+      <MapPin x="16%" y="14%" delay="1.6s" />
+      <MapPin x="62%" y="88%" delay="1.2s" />
+    </div>
+  </>
+);
+
 const ROTATE_MS = 4200;
 const TYPE_MS = 55;
 
@@ -102,6 +157,8 @@ const HeroAdsMockup = () => {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
+      <LocalMap />
+
       {/* Google search ad */}
       <div className="absolute left-0 top-12 sm:top-16 z-10 w-[68%] -rotate-[4deg] rounded-2xl bg-white p-3.5 sm:p-4 text-left shadow-2xl shadow-navy/40">
         <div className="flex items-center gap-2 rounded-full border border-slate-200 px-3 py-2 shadow-sm">
