@@ -43,15 +43,13 @@ const HeroSection = () => {
       </section>
 
       <section className="px-4 sm:px-6 md:px-8 py-12 md:py-16">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5 fade-up-delay-2">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x divide-border fade-up-delay-2">
           {stats.map(({ icon: Icon, title, description }) => (
-            <div key={title} className="glass-card p-6 flex items-start gap-4">
-              <span className="icon-tile">
-                <Icon className="h-6 w-6" aria-hidden="true" />
-              </span>
+            <div key={title} className="flex items-start gap-4 md:px-8 first:md:pl-0 last:md:pr-0">
+              <Icon className="h-8 w-8 flex-shrink-0 text-primary mt-0.5" strokeWidth={2.2} aria-hidden="true" />
               <div>
-                <p className="text-lg font-extrabold text-primary mb-1">{title}</p>
-                <p className="text-sm text-foreground/75">{description}</p>
+                <p className="text-xl font-extrabold text-primary mb-1">{title}</p>
+                <p className="text-foreground/75">{description}</p>
               </div>
             </div>
           ))}

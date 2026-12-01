@@ -4,28 +4,22 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const AboutMeSection = () => {
   const { t } = useLanguage();
+  // "Name, role" -> name as the heading, role underneath.
+  const [name, ...rest] = t('about.subtitle').split(', ');
+  const roleText = rest.join(', ');
+  const role = roleText.charAt(0).toUpperCase() + roleText.slice(1);
   
   return (
-    <section id="about" className="section-padding">
-      <div className="container-tight">
-        <h2 
-          dangerouslySetInnerHTML={{
-            __html: t('about.subtitle').replace('<span>', '<span class="text-primary">').replace('</span>', '</span>')
-          }} 
-          className="section-title mb-12 mt-2 text-center fade-up"
-        />
-        
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-24 items-center">
-          <div className="md:col-span-5 flex justify-center md:justify-start fade-up order-1 md:order-none">
-            <div className="relative">
-              <div className="absolute inset-0 rounded-3xl bg-accent -rotate-3 scale-[1.03]"></div>
-              <div className="relative overflow-hidden w-full max-w-[400px] aspect-square rounded-3xl border-4 border-white bg-white shadow-xl shadow-navy/15">
-                <img alt={t('about.image.alt')} src="/img/alberto-rodriguez-cuartero.webp" width="800" height="800" loading="lazy" decoding="async" className="w-full h-full rounded-[1.25rem] object-cover" />
-              </div>
-            </div>
+    <section id="about" className="section-padding !pt-4 md:!pt-8">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 items-center">
+          <div className="md:col-span-5 fade-up">
+            <img alt={t('about.image.alt')} src="/img/alberto-rodriguez-cuartero-portatil.webp" width="900" height="900" loading="lazy" decoding="async" className="w-full aspect-square rounded-3xl object-cover shadow-xl shadow-navy/15" />
           </div>
-          
-          <div className="md:col-span-7 fade-up-delay-1 order-2 md:order-none">
+
+          <div className="md:col-span-7 fade-up-delay-1">
+            <h2 className="section-title mb-2">{name}</h2>
+            <p className="text-xl md:text-2xl font-extrabold text-primary mb-6">{role}</p>
             <p className="text-lg text-foreground/80 mb-6">
               {t('about.description')}
             </p>
