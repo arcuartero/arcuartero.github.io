@@ -261,3 +261,18 @@
 /* Horizontal carousels: scroll without a visible scrollbar */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Services illustrations */
+@keyframes svc-magnify { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(-14px,6px) rotate(-4deg); } }
+@keyframes svc-rays { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.85); } }
+@keyframes svc-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes svc-bar { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+.svc-magnifier { animation: svc-magnify 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.svc-rays { animation: svc-rays 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.svc-post-1 { animation: svc-float 4.5s ease-in-out infinite; }
+.svc-post-2 { animation: svc-float 4.5s ease-in-out -2.2s infinite; }
+.svc-bar-2 { animation: svc-bar 5s ease-in-out infinite; }
+.svc-bar-3 { animation: svc-bar 5s ease-in-out -2.5s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .svc-magnifier, .svc-rays, .svc-post-1, .svc-post-2, .svc-bar-2, .svc-bar-3 { animation: none; }
+}
