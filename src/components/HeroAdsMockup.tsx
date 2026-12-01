@@ -13,10 +13,10 @@ interface Ad {
 }
 
 const VISUALS = [
-  { icon: Truck, bg: "from-orange-400 to-amber-300", badge: "bg-orange-100 text-orange-700" },
-  { icon: Home, bg: "from-rose-600 to-orange-400", badge: "bg-rose-100 text-rose-700" },
-  { icon: Wrench, bg: "from-sky-500 to-cyan-300", badge: "bg-sky-100 text-sky-700" },
-  { icon: Trees, bg: "from-emerald-600 to-lime-400", badge: "bg-emerald-100 text-emerald-700" },
+  { icon: Truck, photo: "/img/ads/mudanzas.webp", bg: "from-orange-400 to-amber-300", badge: "bg-orange-100 text-orange-700" },
+  { icon: Home, photo: "/img/ads/tejados.webp", bg: "from-rose-600 to-orange-400", badge: "bg-rose-100 text-rose-700" },
+  { icon: Wrench, photo: "/img/ads/fontaneria.webp", bg: "from-sky-500 to-cyan-300", badge: "bg-sky-100 text-sky-700" },
+  { icon: Trees, photo: "/img/ads/jardin.webp", bg: "from-emerald-600 to-lime-400", badge: "bg-emerald-100 text-emerald-700" },
 ];
 
 const ADS: Record<Language, { sponsored: string; ads: Ad[] }> = {
@@ -63,6 +63,11 @@ const HeroAdsMockup = () => {
 
   useEffect(() => {
     reducedMotion.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Warm the cache so the next photos appear without a flash.
+    VISUALS.slice(1).forEach(({ photo }) => {
+      const img = new Image();
+      img.src = photo;
+    });
   }, []);
 
   // Rotate businesses (paused on hover and when the user prefers reduced motion).
@@ -155,8 +160,8 @@ const HeroAdsMockup = () => {
               </div>
               <MoreHorizontal className="ml-auto h-3.5 w-3.5 text-slate-700" />
             </div>
-            <div className={`relative mt-2 -mx-3 aspect-square bg-gradient-to-br ${visual.bg} flex items-center justify-center overflow-hidden`}>
-              <Icon className="h-20 w-20 text-white drop-shadow-lg" strokeWidth={1.5} />
+            <div className={`relative mt-2 -mx-3 aspect-square bg-gradient-to-br ${visual.bg} overflow-hidden`}>
+              <img src={visual.photo} alt="" width="480" height="480" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
               <p className="absolute bottom-2 left-2 right-2 rounded-lg bg-white/90 px-2 py-1 text-[10px] font-extrabold leading-tight text-slate-900">{ad.headline}</p>
             </div>
             <div className="-mx-3 flex items-center justify-between bg-primary px-3 py-2 text-[10px] font-bold text-white">
