@@ -21,8 +21,8 @@ const BenefitsSection = () => {
             <img
               src="/img/panel-resultados-campanas.webp"
               alt=""
-              width="623"
-              height="414"
+              width="1200"
+              height="800"
               loading="lazy"
               decoding="async"
               className="w-full rounded-3xl object-cover shadow-xl shadow-navy/15 aspect-[4/3] lg:aspect-auto lg:h-full"
