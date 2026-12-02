@@ -151,19 +151,19 @@
   }
 
   .btn-lime {
-    @apply inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 text-base font-bold text-navy transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary;
+    @apply inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-accent px-6 text-base font-bold text-navy transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary;
   }
 
   .btn-blue {
-    @apply inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-base font-bold text-white transition hover:bg-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+    @apply inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-primary px-6 text-base font-bold text-white transition hover:bg-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
   }
 
   .btn-ghost-dark {
-    @apply inline-flex h-12 items-center justify-center rounded-full border-2 border-white/40 px-6 text-base font-bold text-white transition hover:bg-white/10;
+    @apply inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border-2 border-white/40 px-6 text-base font-bold text-white transition hover:bg-white/10;
   }
 
   .btn-ghost-light {
-    @apply inline-flex h-12 items-center justify-center rounded-full border-2 border-primary/25 px-6 text-base font-bold text-primary transition hover:bg-secondary;
+    @apply inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border-2 border-primary/25 px-6 text-base font-bold text-primary transition hover:bg-secondary;
   }
 
   /* Lime highlight box with icon and vertical rule ("L'essentiel") */

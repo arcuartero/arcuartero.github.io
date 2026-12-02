@@ -28,7 +28,7 @@ const Header = () => {
         <a href={home} aria-label="Admastr">
           <Logo />
         </a>
-        <nav className="hidden md:flex items-center space-x-8 text-sm" aria-label="Main">
+        <nav className="hidden lg:flex items-center space-x-8 text-sm" aria-label="Main">
           {NAV_ITEMS.map((item) => (
             <a key={item} href={`${home}#${item}`} className="font-semibold text-white/85 hover:text-white transition-colors">
               {t(`header.${item}`)}
@@ -38,13 +38,13 @@ const Header = () => {
             {guidesUi[language].nav}
           </a>
         </nav>
-        <div className="hidden md:flex items-center space-x-4">
+        <div className="hidden lg:flex items-center space-x-4">
           <LanguageSelector />
           <a href={`${home}#contact`} className="btn-lime h-10 px-5 text-sm">
             {t('header.contact')}
           </a>
         </div>
-        <div className="md:hidden flex items-center space-x-2">
+        <div className="lg:hidden flex items-center space-x-2">
           <LanguageSelector />
           <button
             type="button"
@@ -69,7 +69,7 @@ const Header = () => {
         </div>
       </div>
       {menuOpen && (
-        <nav id="mobile-menu" className="md:hidden max-w-7xl mx-auto mt-4 pb-2 flex flex-col space-y-1" aria-label="Mobile">
+        <nav id="mobile-menu" className="lg:hidden max-w-7xl mx-auto mt-4 pb-2 flex flex-col space-y-1" aria-label="Mobile">
           {NAV_ITEMS.map((item) => (
             <a key={item} href={`${home}#${item}`} onClick={() => setMenuOpen(false)} className="py-2 font-semibold text-white/90 hover:text-white transition-colors">
               {t(`header.${item}`)}

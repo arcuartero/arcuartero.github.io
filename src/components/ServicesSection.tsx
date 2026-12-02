@@ -212,7 +212,7 @@ const ServiceCard = ({ title, icon, illustration, description, features, metrics
           </div>
         ))}
       </div>
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col xl:flex-row gap-3">
         <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn-lime flex-1 text-sm sm:text-base">
           {t('contact.alternativecta')}
         </a>
