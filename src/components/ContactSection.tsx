@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Phone, Mail } from "lucide-react";
+import { CalendarDays, Phone, Mail } from "lucide-react";
 import { CONTACT_EMAIL, FORMSPREE_ENDPOINT, pagePath } from "@/site";
 
 const ContactSection = () => {
@@ -81,8 +81,36 @@ const ContactSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
-          <div className="lg:col-span-3 glass-card p-8 md:p-10 fade-in-right">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr] rounded-3xl border-2 border-primary overflow-hidden bg-white fade-up">
+          <aside className="hero-band p-8 md:p-10 flex flex-col">
+            <h3 className="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-8">{t('contact.info.title')}</h3>
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
+                <Phone className="h-7 w-7 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold">{t('contact.info.phone')}</p>
+                  <a href="tel:+33624154552" className="!text-accent text-lg font-extrabold hover:underline">+33 6 24 15 45 52</a>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <Mail className="h-7 w-7 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="font-semibold">{t('contact.info.email')}</p>
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="!text-accent text-lg font-extrabold break-all hover:underline">{CONTACT_EMAIL}</a>
+                </div>
+              </div>
+            </div>
+            <hr className="my-8 border-white/40" />
+            <div className="flex items-center gap-3 mb-5">
+              <CalendarDays className="h-6 w-6" aria-hidden="true" />
+              <p className="text-lg font-extrabold">{t('contact.hours.title')}</p>
+            </div>
+            <ul className="space-y-3">
+              <li className="flex justify-between gap-4"><span>{t('contact.hours.weekdays')}</span><span className="font-extrabold text-accent">{t('contact.hours.weekdays.hours')}</span></li>
+              <li className="flex justify-between gap-4"><span>{t('contact.hours.weekend')}</span><span className="font-extrabold text-accent">{t('contact.hours.weekend.hours')}</span></li>
+            </ul>
+          </aside>
+          <div className="p-6 md:p-8">
             {formStatus === 'success' ? (
               <div className="text-center py-8">
                 <div className="w-16 h-16 bg-accent text-navy rounded-2xl flex items-center justify-center mx-auto mb-6">
@@ -115,7 +143,7 @@ const ContactSection = () => {
                       value={formState.name}
                       onChange={handleChange}
                       required
-                      className="flex h-11 w-full rounded-xl border border-input bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="flex h-11 w-full rounded-xl border-2 border-primary/60 bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       placeholder={t('contact.form.name')}
                     />
                   </div>
@@ -130,7 +158,7 @@ const ContactSection = () => {
                       value={formState.email}
                       onChange={handleChange}
                       required
-                      className="flex h-11 w-full rounded-xl border border-input bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="flex h-11 w-full rounded-xl border-2 border-primary/60 bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       placeholder="you@example.com"
                     />
                   </div>
@@ -144,7 +172,7 @@ const ContactSection = () => {
                       name="phone"
                       value={formState.phone}
                       onChange={handleChange}
-                      className="flex h-11 w-full rounded-xl border border-input bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="flex h-11 w-full rounded-xl border-2 border-primary/60 bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       placeholder="+33 624 15 45 52"
                     />
                   </div>
@@ -158,7 +186,7 @@ const ContactSection = () => {
                       name="company"
                       value={formState.company}
                       onChange={handleChange}
-                      className="flex h-11 w-full rounded-xl border border-input bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="flex h-11 w-full rounded-xl border-2 border-primary/60 bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       placeholder={t('contact.form.company')}
                     />
                   </div>
@@ -174,7 +202,7 @@ const ContactSection = () => {
                     value={formState.service}
                     onChange={handleChange}
                     required
-                    className="flex h-11 w-full rounded-xl border border-input bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    className="flex h-11 w-full rounded-xl border-2 border-primary/60 bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >
                     <option value="both">{t('contact.form.service.both')}</option>
                     <option value="google">{t('contact.form.service.google')}</option>
@@ -193,7 +221,7 @@ const ContactSection = () => {
                     onChange={handleChange}
                     required
                     rows={4}
-                    className="flex w-full rounded-xl border border-input bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    className="flex w-full rounded-xl border-2 border-primary/60 bg-white px-3.5 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     placeholder={t('contact.form.message')}
                   ></textarea>
                 </div>
@@ -224,51 +252,6 @@ const ContactSection = () => {
                 </p>
               </form>
             )}
-          </div>
-          
-          <div className="lg:col-span-2 fade-in-left">
-            <div className="glass-card p-8 mb-8">
-              <h3 className="text-xl font-extrabold text-primary mb-6">{t('contact.info.title')}</h3>
-              <div className="space-y-4">
-                <div className="flex items-start">
-                  <div className="icon-tile mr-4">
-                    <Phone size={20} />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-medium">{t('contact.info.phone')}</h4>
-                    <a href="tel:+33624154552" className="text-sm text-foreground/80 hover:text-primary transition-colors">
-                      +33 624 15 45 52
-                    </a>
-                  </div>
-                </div>
-                
-                <div className="flex items-start">
-                  <div className="icon-tile mr-4">
-                    <Mail size={20} />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-medium">{t('contact.info.email')}</h4>
-                    <a href="mailto:arcuartero@gmail.com" className="text-sm text-foreground/80 hover:text-primary transition-colors">
-                      arcuartero@gmail.com
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="glass-card p-8">
-              <h3 className="text-xl font-extrabold text-primary mb-6">{t('contact.hours.title')}</h3>
-              <ul className="space-y-3">
-                <li className="flex justify-between">
-                  <span className="text-sm text-foreground/80">{t('contact.hours.weekdays')}</span>
-                  <span className="text-sm font-medium">{t('contact.hours.weekdays.hours')}</span>
-                </li>
-                <li className="flex justify-between">
-                  <span className="text-sm text-foreground/80">{t('contact.hours.weekend')}</span>
-                  <span className="text-sm font-medium">{t('contact.hours.weekend.hours')}</span>
-                </li>
-              </ul>
-            </div>
           </div>
         </div>
       </div>
