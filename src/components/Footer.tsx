@@ -15,7 +15,7 @@ const Footer = () => {
   const quickLinks = ['about', 'services', 'testimonials', 'faq', 'contact'];
 
   return (
-    <footer className="bg-navy text-white py-16 px-4 sm:px-6 md:px-8">
+    <footer className="bg-primary text-white py-16 px-4 sm:px-6 md:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           <div>
