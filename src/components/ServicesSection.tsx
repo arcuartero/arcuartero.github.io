@@ -82,65 +82,92 @@ const ServicesSection = () => {
 };
 
 const QUERIES = { fr: 'plombier urgent', es: 'fontanero urgente', en: 'plumber near me' } as const;
+const AD_LABEL = { fr: 'Annonce', es: 'Anuncio', en: 'Ad' } as const;
 
-const Rays = ({ className }: { className: string }) => (
-  <g className={className}>
-    <path d="M0 0 L8 -14" /><path d="M14 6 L28 -4" /><path d="M18 22 L34 18" />
-  </g>
-);
+const P = 'hsl(var(--primary))';
+const L = 'hsl(var(--accent))';
+const N = 'hsl(var(--navy))';
 
 // Decorative, gently animated illustrations (hidden from screen readers).
 const SearchIllustration = () => {
   const { language } = useLanguage();
   return (
-    <svg viewBox="0 0 400 210" className="w-full max-w-[380px] mx-auto overflow-visible" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <g stroke="hsl(var(--primary))" strokeWidth="4">
-        <rect x="40" y="118" width="230" height="34" rx="17" fill="#fff" />
-        <rect x="40" y="166" width="230" height="34" rx="17" fill="#fff" />
-        <circle cx="62" cy="135" r="7" strokeWidth="3" /><path d="M67 140 L72 145" strokeWidth="3" />
-        <circle cx="62" cy="183" r="7" strokeWidth="3" /><path d="M67 188 L72 193" strokeWidth="3" />
-        <path d="M86 135 H170" strokeWidth="3" /><path d="M86 183 H220" strokeWidth="3" />
-        <rect x="44" y="58" width="236" height="44" rx="22" fill="hsl(var(--accent))" />
-        <circle cx="72" cy="78" r="9" strokeWidth="3.5" /><path d="M78 84 L85 91" strokeWidth="3.5" />
-        <text x="98" y="88" fill="hsl(var(--navy))" stroke="none" fontSize="19" fontWeight="800" fontFamily="inherit" className="svc-type">{QUERIES[language]}</text>
+    <svg viewBox="0 0 400 230" className="w-full max-w-[400px] mx-auto overflow-visible" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
+      {/* browser window */}
+      <rect x="20" y="10" width="300" height="210" rx="18" fill="#fff" stroke={P} strokeWidth="4" />
+      <path d="M20 40 H320" stroke={P} strokeWidth="3" />
+      <circle cx="40" cy="25" r="4" fill={P} /><circle cx="54" cy="25" r="4" fill={L} stroke={P} strokeWidth="1.5" /><circle cx="68" cy="25" r="4" fill="#fff" stroke={P} strokeWidth="2" />
+      {/* search bar */}
+      <rect x="38" y="54" width="264" height="34" rx="17" fill="#fff" stroke={P} strokeWidth="3" />
+      <circle cx="58" cy="71" r="6.5" stroke={P} strokeWidth="3" /><path d="M63 76 L68 81" stroke={P} strokeWidth="3" />
+      <text x="78" y="77" fill={N} fontSize="15" fontWeight="700" fontFamily="inherit">{QUERIES[language]}</text>
+      <rect x="0" y="0" width="2.5" height="18" rx="1" fill={P} className="svc-caret" transform={`translate(${82 + QUERIES[language].length * 8} 62)`} />
+      {/* sponsored result */}
+      <g className="svc-ad">
+        <rect x="38" y="100" width="264" height="58" rx="12" fill={L} stroke={P} strokeWidth="3" />
+        <rect x="50" y="110" width="44" height="16" rx="8" fill={P} />
+        <text x="72" y="122" textAnchor="middle" fill="#fff" fontSize="9.5" fontWeight="800" fontFamily="inherit">{AD_LABEL[language]}</text>
+        <path d="M102 118 H200" stroke={P} strokeWidth="3.5" />
+        <path d="M50 138 H250 M50 147 H200" stroke={N} strokeWidth="2.5" opacity="0.6" />
       </g>
+      {/* organic results */}
+      <path d="M40 176 H190 M40 186 H260 M40 204 H170" stroke={P} strokeWidth="3" opacity="0.35" />
+      {/* magnifier with glass shine */}
       <g className="svc-magnifier">
-        <circle cx="318" cy="84" r="50" stroke="hsl(var(--primary))" strokeWidth="11" fill="hsl(0 0% 100% / 0.35)" />
-        <path d="M354 120 L384 152" stroke="hsl(var(--primary))" strokeWidth="17" />
+        <circle cx="318" cy="118" r="46" fill="hsl(0 0% 100% / 0.4)" stroke={P} strokeWidth="10" />
+        <path d="M292 102 A30 30 0 0 1 312 88" stroke="#fff" strokeWidth="6" />
+        <path d="M351 151 L382 182" stroke={P} strokeWidth="16" />
       </g>
-      <g transform="translate(360 26)" stroke="hsl(var(--accent))" strokeWidth="7"><Rays className="svc-rays" /></g>
+      {/* click cursor */}
+      <g className="svc-click">
+        <path d="M236 128 L262 156 L249 156 L243 169 Z" fill={L} stroke={N} strokeWidth="2.5" />
+        <path d="M228 120 L222 114 M236 116 L236 108 M244 120 L250 114" stroke={P} strokeWidth="3" className="svc-click-rays" />
+      </g>
+      {/* sparkle */}
+      <g className="svc-rays" stroke={L} strokeWidth="6"><path d="M362 34 L370 20 M374 44 L388 36 M376 58 L392 58" /></g>
     </svg>
   );
 };
 
-const PostCard = ({ x, y, w, rotate, network, className }: { x: number; y: number; w: number; rotate: number; network: 'fb' | 'ig'; className: string }) => {
-  const h = w * 1.18;
+const PostCard = ({ x, y, w, network, className, likes }: { x: number; y: number; w: number; network: 'fb' | 'ig'; className: string; likes: string }) => {
+  const h = w * 1.25;
+  const img = { x: x + 12, y: y + 44, w: w - 24, h: w * 0.62 };
   return (
-    <g className={className} style={{ transformOrigin: `${x + w / 2}px ${y + h / 2}px` }}>
-      <g transform={`rotate(${rotate} ${x + w / 2} ${y + h / 2})`}>
-        <rect x={x} y={y} width={w} height={h} rx="12" fill="#fff" stroke="hsl(var(--primary))" strokeWidth="4" />
-        {network === 'fb' ? (
-          <g transform={`translate(${x + 14} ${y + 12})`}><circle cx="13" cy="13" r="13" fill="hsl(var(--primary))" /><path d="M15 26 V15 H19 L20 11 H15 V8.5 C15 7.3 15.5 6.6 17 6.6 H20 V3 C19 2.8 17.8 2.7 16.6 2.7 C13 2.7 11 4.6 11 8 V11 H7.5 V15 H11 V26" fill="#fff" /></g>
-        ) : (
-          <g transform={`translate(${x + 14} ${y + 12})`} stroke="hsl(var(--primary))" strokeWidth="3" fill="none"><rect x="1" y="1" width="22" height="22" rx="7" /><circle cx="12" cy="12" r="5" /><circle cx="18" cy="6" r="1" fill="hsl(var(--primary))" /></g>
-        )}
-        <path d={`M${x + 50} ${y + 20} H${x + w - 16} M${x + 50} ${y + 30} H${x + w - 36}`} stroke="hsl(var(--primary))" strokeWidth="3" />
-        <rect x={x + 12} y={y + 46} width={w - 24} height={w * 0.55} rx="6" fill="hsl(var(--accent))" stroke="hsl(var(--primary))" strokeWidth="3" />
-        <path d={`M${x + 14} ${y + 46 + w * 0.5} L${x + w * 0.32} ${y + 46 + w * 0.25} L${x + w * 0.5} ${y + 46 + w * 0.42} L${x + w * 0.66} ${y + 46 + w * 0.3} L${x + w - 14} ${y + 46 + w * 0.5}`} stroke="hsl(var(--primary))" strokeWidth="3" />
-        <circle cx={x + w * 0.66} cy={y + 46 + w * 0.15} r={w * 0.06} fill="#fff" stroke="hsl(var(--primary))" strokeWidth="3" />
-        <g transform={`translate(${x + 14} ${y + h - 26})`} stroke="hsl(var(--primary))" strokeWidth="2.6" fill="none">
-          <path d="M8 15 C-3 7 3 -1 8 4 C13 -1 19 7 8 15 Z" /><circle cx="30" cy="8" r="7" /><path d="M46 2 L60 7 L50 11 L47 18 Z" />
-        </g>
+    <g className={className}>
+      <rect x={x} y={y} width={w} height={h} rx="14" fill="#fff" stroke={P} strokeWidth="4" />
+      {network === 'fb' ? (
+        <g transform={`translate(${x + 12} ${y + 10})`}><circle cx="12" cy="12" r="12" fill={P} /><path d="M14 24 V14 H17.5 L18.3 10.5 H14 V8.3 C14 7.2 14.5 6.5 15.8 6.5 H18.5 V3.3 C17.6 3.1 16.6 3 15.5 3 C12.3 3 10.4 4.8 10.4 7.9 V10.5 H7.2 V14 H10.4 V24" fill="#fff" /></g>
+      ) : (
+        <g transform={`translate(${x + 12} ${y + 10})`} stroke={P} strokeWidth="2.8"><rect x="1" y="1" width="22" height="22" rx="7" /><circle cx="12" cy="12" r="5" /><circle cx="18" cy="6" r="0.8" fill={P} /></g>
+      )}
+      <path d={`M${x + 44} ${y + 18} H${x + w - 18} M${x + 44} ${y + 28} H${x + w - 40}`} stroke={P} strokeWidth="3" />
+      <rect x={img.x} y={img.y} width={img.w} height={img.h} rx="8" fill={L} stroke={P} strokeWidth="3" />
+      <path d={`M${img.x + 4} ${img.y + img.h - 6} L${img.x + img.w * 0.32} ${img.y + img.h * 0.45} L${img.x + img.w * 0.52} ${img.y + img.h * 0.7} L${img.x + img.w * 0.68} ${img.y + img.h * 0.52} L${img.x + img.w - 4} ${img.y + img.h - 6}`} stroke={P} strokeWidth="3" />
+      <circle cx={img.x + img.w * 0.72} cy={img.y + img.h * 0.26} r={w * 0.055} fill="#fff" stroke={P} strokeWidth="3" />
+      <g transform={`translate(${x + 14} ${y + h - 24})`} stroke={P} strokeWidth="2.6">
+        <path d="M8 14 C-2 7 3 -1 8 4 C13 -1 18 7 8 14 Z" fill={L} className="svc-like" />
+        <circle cx="29" cy="8" r="6.5" /><path d="M44 2 L57 7 L48 10 L45 16 Z" />
       </g>
+      <rect x={x + w - 48} y={y + h - 30} width="36" height="18" rx="9" fill={P} className="svc-count" />
+      <text x={x + w - 30} y={y + h - 17.5} textAnchor="middle" fill="#fff" fontSize="10" fontWeight="800" fontFamily="inherit">{likes}</text>
     </g>
   );
 };
 
+const Heart = ({ x, y, className }: { x: number; y: number; className: string }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path className={className} d="M10 18 C-3 9 3 -1 10 5 C17 -1 23 9 10 18 Z" fill={L} stroke={P} strokeWidth="2.5" />
+  </g>
+);
+
 const SocialIllustration = () => (
-  <svg viewBox="0 0 400 210" className="w-full max-w-[380px] mx-auto overflow-visible" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
-    <PostCard x={70} y={30} w={150} rotate={-4} network="fb" className="svc-post-1" />
-    <PostCard x={232} y={56} w={112} rotate={5} network="ig" className="svc-post-2" />
-    <g transform="translate(40 34) scale(-1 1)" stroke="hsl(var(--accent))" strokeWidth="7"><Rays className="svc-rays" /></g>
+  <svg viewBox="0 0 400 230" className="w-full max-w-[400px] mx-auto overflow-visible" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <PostCard x={58} y={18} w={150} network="fb" className="svc-post-1" likes="+128" />
+    <PostCard x={228} y={48} w={122} network="ig" className="svc-post-2" likes="+96" />
+    <Heart x={196} y={150} className="svc-heart svc-heart-1" />
+    <Heart x={340} y={120} className="svc-heart svc-heart-2" />
+    <Heart x={40} y={120} className="svc-heart svc-heart-3" />
+    <g className="svc-rays" stroke={L} strokeWidth="6"><path d="M38 34 L30 20 M26 44 L12 36 M24 58 L8 58" /></g>
   </svg>
 );
 
