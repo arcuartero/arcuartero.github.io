@@ -129,6 +129,10 @@
   "contact.title": "Ready to Boost Your Campaigns?",
   "contact.description": "Contact me for a free consultation where we'll analyze your current situation and I'll provide you with personalized recommendations.",
   
+  "contact.form.title": "Send me a message",
+  "contact.calendar.title": "Book a consultation",
+  "contact.calendar.load": "See available times",
+  "contact.calendar.note": "Pick the day and time that suit you best for a free 30-minute call.",
   "contact.form.name": "Full Name",
   "contact.form.email": "Email",
   "contact.form.phone": "Phone Number",

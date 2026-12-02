@@ -129,6 +129,10 @@
   "contact.title": "Prêt à booster vos campagnes?",
   "contact.description": "Contactez-moi pour une consultation gratuite où nous analyserons votre situation actuelle et je vous fournirai des recommandations personnalisées.",
   
+  "contact.form.title": "Envoyez-moi un message",
+  "contact.calendar.title": "Réservez un rendez-vous",
+  "contact.calendar.load": "Voir les créneaux disponibles",
+  "contact.calendar.note": "Choisissez le jour et l’heure qui vous conviennent pour un appel gratuit de 30 minutes.",
   "contact.form.name": "Nom complet",
   "contact.form.email": "Email",
   "contact.form.phone": "Téléphone",

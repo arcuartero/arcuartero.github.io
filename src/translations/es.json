@@ -129,6 +129,10 @@
   "contact.title": "¿Listo para potenciar tus campañas?",
   "contact.description": "Contacta conmigo para una consulta gratuita donde analizaremos tu situación actual y te proporcionaré recomendaciones personalizadas.",
   
+  "contact.form.title": "Envíame un mensaje",
+  "contact.calendar.title": "Reserva una consulta",
+  "contact.calendar.load": "Ver horarios disponibles",
+  "contact.calendar.note": "Elige el día y la hora que mejor te vengan para una llamada gratuita de 30 minutos.",
   "contact.form.name": "Nombre completo",
   "contact.form.email": "Email",
   "contact.form.phone": "Teléfono",
