@@ -100,8 +100,8 @@ const CalculatorPage = () => {
       <Header />
       <main>
         <header className="hero-band pt-28 pb-14 md:pt-36 md:pb-20 px-4 sm:px-6 md:px-8">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-14 items-start">
-            <div className="lg:pt-6">
+          <div className="max-w-6xl mx-auto flex flex-col gap-10">
+            <div className="max-w-3xl">
               <Breadcrumbs tone="dark" items={[{ name: ui.home, href: pagePath('home', language) }, { name: c.name }]} />
               <h1 className="text-4xl md:text-5xl lg:leading-[1.08] font-extrabold tracking-tight text-white mb-6">{c.title}</h1>
               <p className="text-lg text-white/85">{c.intro}</p>
@@ -114,7 +114,8 @@ const CalculatorPage = () => {
                 </span>
                 <p className="text-xl md:text-2xl font-extrabold text-primary">{c.name}</p>
               </div>
-              <form className="grid gap-4 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
+              <div className="grid gap-6 lg:grid-cols-2 lg:gap-8 items-start">
+              <form className="grid gap-4 sm:grid-cols-2 content-start" onSubmit={(e) => e.preventDefault()}>
                 <Field id="calc-cpc" label={c.inputs.cpc} help={c.inputs.cpcHelp} value={cpc} onChange={setCpc} suffix="€" />
                 <Field id="calc-conversion" label={c.inputs.conversion} help={c.inputs.conversionHelp} value={conversion} onChange={setConversion} suffix="%" />
                 <Field id="calc-close" label={c.inputs.close} help={c.inputs.closeHelp} value={close} onChange={setClose} suffix="%" />
@@ -124,7 +125,8 @@ const CalculatorPage = () => {
                 </div>
               </form>
 
-              <div className="mt-6 rounded-2xl bg-navy text-white p-5 md:p-6" aria-live="polite">
+              <div>
+              <div className="rounded-2xl bg-navy text-white p-5 md:p-6" aria-live="polite">
                 {valid ? (
                   <>
                     <div className="flex items-center gap-4">
@@ -154,6 +156,8 @@ const CalculatorPage = () => {
               <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn-blue mt-5 w-full">
                 {ui.ctaButton}
               </a>
+              </div>
+              </div>
             </section>
           </div>
         </header>

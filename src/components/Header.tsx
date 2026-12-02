@@ -69,16 +69,16 @@ const Header = () => {
         </div>
       </div>
       {menuOpen && (
-        <nav id="mobile-menu" className="lg:hidden max-w-7xl mx-auto mt-4 pb-2 flex flex-col space-y-1" aria-label="Mobile">
+        <nav id="mobile-menu" className="lg:hidden max-w-7xl mx-auto mt-4 mb-1 flex flex-col rounded-2xl bg-white p-3 shadow-2xl shadow-navy/40" aria-label="Mobile">
           {NAV_ITEMS.map((item) => (
-            <a key={item} href={`${home}#${item}`} onClick={() => setMenuOpen(false)} className="py-2 font-semibold text-white/90 hover:text-white transition-colors">
+            <a key={item} href={`${home}#${item}`} onClick={() => setMenuOpen(false)} className="rounded-xl px-4 py-3 font-bold text-primary hover:bg-secondary transition-colors">
               {t(`header.${item}`)}
             </a>
           ))}
-          <a href={pagePath('guides', language)} className="py-2 font-semibold text-white/90 hover:text-white transition-colors">
+          <a href={pagePath('guides', language)} className="rounded-xl px-4 py-3 font-bold text-primary hover:bg-secondary transition-colors">
             {guidesUi[language].nav}
           </a>
-          <a href={`${home}#contact`} onClick={() => setMenuOpen(false)} className="btn-lime mt-2 h-11 text-sm">
+          <a href={`${home}#contact`} onClick={() => setMenuOpen(false)} className="btn-lime mt-2">
             {t('header.contact')}
           </a>
         </nav>
