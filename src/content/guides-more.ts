@@ -541,7 +541,7 @@ export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = 
           title: 'Paso 6: dale tiempo y presupuesto suficientes',
           paragraphs: [
             'Con muy pocos clics al mes es imposible sacar conclusiones. Si la campaña está limitada por presupuesto o en fase de aprendizaje tras un cambio importante, espera a tener datos antes de seguir cambiando cosas.',
-            'Para una revisión más completa de la configuración de la cuenta, usa la [checklist de auditoría de Google Ads](page:guide-google-ads-audit), o pide una segunda opinión a un [experto en Google Ads](page:google-ads).',
+            'Para una revisión más completa de la configuración de la cuenta, usa la [checklist de auditoría de Google Ads](page:guide-google-ads-audit), o pide una segunda opinión a un [experto en Google Ads](page:google-ads) con una [auditoría de Google Ads gratis](page:audit).',
           ],
         },
       ],
@@ -615,7 +615,7 @@ export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = 
           title: 'Step 6: give it enough time and budget',
           paragraphs: [
             'With very few clicks a month, it is impossible to draw conclusions. If the campaign is limited by budget or in a learning phase after a major change, wait for data before changing more.',
-            'For a fuller review of your account settings, use the [Google Ads audit checklist](page:guide-google-ads-audit), or ask a [Google Ads expert](page:google-ads) for a second opinion.',
+            'For a fuller review of your account settings, use the [Google Ads audit checklist](page:guide-google-ads-audit), or ask a [Google Ads expert](page:google-ads) for a second opinion with a [free Google Ads audit](page:audit).',
           ],
         },
       ],
@@ -689,7 +689,7 @@ export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = 
           title: 'Étape 6 : laisser assez de temps et de budget',
           paragraphs: [
             'Avec très peu de clics par mois, impossible de conclure. Si la campagne est limitée par le budget ou en phase d’apprentissage après un changement important, attendez d’avoir des données avant de modifier autre chose.',
-            'Pour une revue plus complète des réglages du compte, utilisez la [checklist d’audit Google Ads](page:guide-google-ads-audit), ou demandez un second avis à un [expert Google Ads](page:google-ads).',
+            'Pour une revue plus complète des réglages du compte, utilisez la [checklist d’audit Google Ads](page:guide-google-ads-audit), ou demandez un second avis à un [expert Google Ads](page:google-ads) grâce à un [audit Google Ads gratuit](page:audit).',
           ],
         },
       ],
@@ -1176,7 +1176,7 @@ export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = 
           title: 'Complétalo con tu Perfil de Empresa de Google',
           paragraphs: [
             'En las búsquedas locales («cerca de mí», «en Luxemburgo»), tu Perfil de Empresa de Google pesa mucho. Vincúlalo a Google Ads para mostrar tu dirección en los anuncios y pide reseñas a tus clientes.',
-            'Desde Dippach puedo ayudarte con campañas para Luxemburgo y la Gran Región en francés, inglés y español. Si buscas un [consultor de Google Ads en Luxemburgo](page:google-ads), la primera consulta es gratuita.',
+            'Desde Dippach puedo ayudarte con campañas para Luxemburgo y la Gran Región en francés, inglés y español. Si buscas un [consultor de Google Ads en Luxemburgo](page:luxembourg), la primera consulta es gratuita.',
           ],
         },
       ],
@@ -1237,7 +1237,7 @@ export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = 
           title: 'Complete it with your Google Business Profile',
           paragraphs: [
             'For local searches (“near me”, “in Luxembourg”), your Google Business Profile carries a lot of weight. Link it to Google Ads to show your address in ads, and ask customers for reviews.',
-            'From Dippach I can help with campaigns for Luxembourg and the Greater Region in French, English and Spanish. If you are looking for a [Google Ads consultant in Luxembourg](page:google-ads), the first consultation is free.',
+            'From Dippach I can help with campaigns for Luxembourg and the Greater Region in French, English and Spanish. If you are looking for a [Google Ads consultant in Luxembourg](page:luxembourg), the first consultation is free.',
           ],
         },
       ],
@@ -1298,7 +1298,7 @@ export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = 
           title: 'Complétez avec votre fiche d’établissement Google',
           paragraphs: [
             'Pour les recherches locales (« près de chez moi », « au Luxembourg »), votre fiche d’établissement Google pèse lourd. Associez-la à Google Ads pour afficher votre adresse dans les annonces, et demandez des avis à vos clients.',
-            'Depuis Dippach, je peux vous accompagner sur des campagnes pour le Luxembourg et la Grande Région, en français, en anglais et en espagnol. Si vous cherchez un [consultant Google Ads au Luxembourg](page:google-ads), la première consultation est gratuite.',
+            'Depuis Dippach, je peux vous accompagner sur des campagnes pour le Luxembourg et la Grande Région, en français, en anglais et en espagnol. Si vous cherchez un [consultant Google Ads au Luxembourg](page:luxembourg), la première consultation est gratuite.',
           ],
         },
       ],

@@ -41,6 +41,7 @@ const contentSources = (page, language) => {
   if (page === 'home') return [`src/translations/${language}.json`, 'src/components/TestimonialsSection.tsx'];
   if (page === 'google-ads' || page === 'facebook-ads') return ['src/content/services.ts'];
   if (page === 'calculator') return ['src/content/calculator.ts'];
+  if (page === 'luxembourg' || page === 'audit') return ['src/content/services-more.ts'];
   if (page === 'guides') return ['src/content/guides.ts', 'src/content/guides-more.ts', 'src/content/calculator.ts'];
   if (page.startsWith('guide-')) return [moreGuidesSource.includes(`'${page}': {`) ? 'src/content/guides-more.ts' : 'src/content/guides.ts'];
   return ['src/content/legal.ts'];

@@ -599,7 +599,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
           title: 'Qué hacer si encuentras problemas',
           paragraphs: [
             'Empieza por el seguimiento de conversiones: sin datos fiables, cualquier otra optimización es a ciegas. Después elimina el gasto desperdiciado (términos irrelevantes, Display no deseado, ubicaciones incorrectas) y, por último, mejora anuncios y páginas de destino.',
-            'Si prefieres que lo revise un [consultor de Google Ads](page:google-ads), en la consulta gratuita de 30 minutos puedo echar un vistazo a tu cuenta y decirte cuáles son las mejoras prioritarias.',
+            'Si prefieres que lo revise un [consultor de Google Ads](page:google-ads), pide una [auditoría gratuita de tu cuenta](page:audit): en la consulta gratuita de 30 minutos puedo echar un vistazo a tu cuenta y decirte cuáles son las mejoras prioritarias.',
           ],
         },
       ],
@@ -655,7 +655,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
           title: 'What to do if you find problems',
           paragraphs: [
             'Start with conversion tracking: without reliable data, every other optimisation is blind. Then cut wasted spend (irrelevant terms, unwanted Display, wrong locations) and finally improve ads and landing pages.',
-            'If you would rather have a [Google Ads consultant](page:google-ads) look at it, in the free 30-minute consultation I can review your account and tell you which improvements to prioritise.',
+            'If you would rather have a [Google Ads consultant](page:google-ads) look at it, request a [free account audit](page:audit): in the free 30-minute consultation I can review your account and tell you which improvements to prioritise.',
           ],
         },
       ],
@@ -711,7 +711,7 @@ export const guides: Record<GuideKey, Record<Language, GuideContent>> = {
           title: 'Que faire si vous trouvez des problèmes',
           paragraphs: [
             'Commencez par le suivi des conversions : sans données fiables, toute autre optimisation se fait à l’aveugle. Supprimez ensuite les dépenses inutiles (termes hors sujet, Display non souhaité, mauvaises zones), puis améliorez les annonces et les pages de destination.',
-            'Si vous préférez l’avis d’un [consultant Google Ads](page:google-ads), lors de la consultation gratuite de 30 minutes je peux regarder votre compte et vous indiquer les améliorations prioritaires.',
+            'Si vous préférez l’avis d’un [consultant Google Ads](page:google-ads), demandez un [audit gratuit de votre compte](page:audit) : lors de la consultation gratuite de 30 minutes je peux regarder votre compte et vous indiquer les améliorations prioritaires.',
           ],
         },
       ],

@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
+import RichText from "@/components/RichText";
 import { services, serviceUi } from "@/content/services";
 import { CALENDLY_URL, GUIDE_PAGES, pagePath, SERVICE_PAGES, type ServiceKey } from "@/site";
 import { guideMeta, guides } from "@/content/guides";
@@ -64,14 +65,14 @@ const ServicePage = ({ service }: { service: ServiceKey }) => {
               <section key={section.title}>
                 <h2 className="section-title mb-6">{section.title}</h2>
                 {section.paragraphs?.map((p) => (
-                  <p key={p} className="text-lg text-foreground/80 mb-4 max-w-3xl leading-relaxed">{p}</p>
+                  <p key={p} className="text-lg text-foreground/80 mb-4 max-w-3xl leading-relaxed"><RichText text={p} /></p>
                 ))}
                 {section.bullets && (
                   <ul className="grid gap-4 md:grid-cols-2">
                     {section.bullets.map((b) => (
                       <li key={b} className="glass-card p-5 flex items-start gap-4">
                         <span className="icon-tile h-10 w-10"><Check className="w-5 h-5" aria-hidden="true" /></span>
-                        <span className="text-foreground/85 pt-2">{b}</span>
+                        <span className="text-foreground/85 pt-2"><RichText text={b} /></span>
                       </li>
                     ))}
                   </ul>

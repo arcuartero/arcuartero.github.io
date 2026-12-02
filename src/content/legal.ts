@@ -35,7 +35,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
           paragraphs: [
             `El sitio ${SITE_URL} es editado por ${OWNER_NAME}, profesional independiente establecido en Dippach (Luxemburgo), que presta servicios de consultoría en publicidad digital con el nombre comercial Admastr.`,
           ],
-          bullets: [`Email: ${CONTACT_EMAIL}`, `Teléfono y WhatsApp: ${CONTACT_PHONE_DISPLAY}`, 'Dirección: Dippach, Luxemburgo'],
+          bullets: [`Email: ${CONTACT_EMAIL}`, `Teléfono y WhatsApp: ${CONTACT_PHONE_DISPLAY}`, 'Dirección: 63 route de Luxembourg, Dippach (Luxemburgo)', 'RCS Luxemburgo: A44548'],
         },
         { title: 'Alojamiento', paragraphs: [`El sitio está alojado por ${HOST}, a través del servicio GitHub Pages.`] },
         {
@@ -67,7 +67,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
           paragraphs: [
             `${SITE_URL} is published by ${OWNER_NAME}, an independent professional established in Dippach, Luxembourg, who provides digital advertising consulting services under the trade name Admastr.`,
           ],
-          bullets: [`Email: ${CONTACT_EMAIL}`, `Phone and WhatsApp: ${CONTACT_PHONE_DISPLAY}`, 'Address: Dippach, Luxembourg'],
+          bullets: [`Email: ${CONTACT_EMAIL}`, `Phone and WhatsApp: ${CONTACT_PHONE_DISPLAY}`, 'Address: 63 route de Luxembourg, Dippach (Luxembourg)', 'RCS Luxembourg: A44548'],
         },
         { title: 'Hosting', paragraphs: [`The site is hosted by ${HOST}, via the GitHub Pages service.`] },
         {
@@ -99,7 +99,7 @@ export const legal: Record<LegalKey, Record<Language, LegalDoc>> = {
           paragraphs: [
             `Le site ${SITE_URL} est édité par ${OWNER_NAME}, indépendant établi à Dippach (Luxembourg), qui exerce une activité de conseil en publicité digitale sous le nom commercial Admastr.`,
           ],
-          bullets: [`E-mail : ${CONTACT_EMAIL}`, `Téléphone et WhatsApp : ${CONTACT_PHONE_DISPLAY}`, 'Adresse : Dippach, Luxembourg'],
+          bullets: [`E-mail : ${CONTACT_EMAIL}`, `Téléphone et WhatsApp : ${CONTACT_PHONE_DISPLAY}`, 'Adresse : 63 route de Luxembourg, Dippach (Luxembourg)', 'RCS Luxembourg : A44548'],
         },
         { title: 'Hébergement', paragraphs: [`Le site est hébergé par ${HOST}, via le service GitHub Pages.`] },
         {
