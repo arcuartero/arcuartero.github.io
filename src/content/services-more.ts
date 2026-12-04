@@ -2,7 +2,7 @@ import type { Language } from '../contexts/LanguageContext';
 import type { ServiceContent } from './services';
 
 // Extra service-type pages. Internal links use [anchor](page:page-key).
-export type MoreServiceKey = 'luxembourg' | 'audit';
+export type MoreServiceKey = 'luxembourg' | 'audit' | 'luxembourg-meta';
 
 const GOOGLE_METRICS = {
   fr: [
@@ -19,6 +19,24 @@ const GOOGLE_METRICS = {
     { value: '+80%', label: 'Click-through rate (CTR)' },
     { value: '-40%', label: 'Cost per click (CPC)' },
     { value: '+125%', label: 'Conversions' },
+  ],
+};
+
+const META_METRICS = {
+  fr: [
+    { value: '+210%', label: 'Portée' },
+    { value: '-35%', label: 'Coût par résultat' },
+    { value: '+95%', label: 'Ventes' },
+  ],
+  es: [
+    { value: '+210%', label: 'Alcance' },
+    { value: '-35%', label: 'Coste por resultado' },
+    { value: '+95%', label: 'Ventas' },
+  ],
+  en: [
+    { value: '+210%', label: 'Reach' },
+    { value: '-35%', label: 'Cost per result' },
+    { value: '+95%', label: 'Sales' },
   ],
 };
 
@@ -69,7 +87,7 @@ export const moreServices: Record<MoreServiceKey, Record<Language, ServiceConten
           title: 'Tarif',
           paragraphs: [
             'Je travaille au forfait mensuel fixe, selon le nombre de campagnes, de langues et de zones. Je ne prends pas de pourcentage sur votre budget publicitaire, que vous payez directement à Google. Sans engagement.',
-            'Pour estimer votre budget, utilisez le [calculateur de budget Google Ads](page:calculator) ou lisez mon guide sur [Google Ads pour les entreprises locales au Luxembourg](page:guide-google-ads-luxembourg).',
+            'Pour estimer votre budget, utilisez le [calculateur de budget Google Ads](page:calculator) ou lisez mon guide sur [Google Ads pour les entreprises locales au Luxembourg](page:guide-google-ads-luxembourg). Pour Facebook et Instagram, voir [consultant Facebook Ads au Luxembourg](page:luxembourg-meta).',
           ],
         },
       ],
@@ -128,7 +146,7 @@ export const moreServices: Record<MoreServiceKey, Record<Language, ServiceConten
           title: 'Precio',
           paragraphs: [
             'Trabajo con tarifa fija mensual según el número de campañas, idiomas y zonas. No cobro un porcentaje de tu inversión, que pagas directamente a Google. Sin permanencia.',
-            'Para estimar tu presupuesto, usa la [calculadora de presupuesto de Google Ads](page:calculator) o lee mi guía sobre [Google Ads para negocios locales en Luxemburgo](page:guide-google-ads-luxembourg).',
+            'Para estimar tu presupuesto, usa la [calculadora de presupuesto de Google Ads](page:calculator) o lee mi guía sobre [Google Ads para negocios locales en Luxemburgo](page:guide-google-ads-luxembourg). Para Facebook e Instagram, mira [consultor de Facebook Ads en Luxemburgo](page:luxembourg-meta).',
           ],
         },
       ],
@@ -187,7 +205,7 @@ export const moreServices: Record<MoreServiceKey, Record<Language, ServiceConten
           title: 'Pricing',
           paragraphs: [
             'I charge a flat monthly fee based on the number of campaigns, languages and areas. I don’t take a percentage of your ad spend, which you pay directly to Google. No long-term contract.',
-            'To estimate your budget, use the [Google Ads budget calculator](page:calculator) or read my guide on [Google Ads for local businesses in Luxembourg](page:guide-google-ads-luxembourg).',
+            'To estimate your budget, use the [Google Ads budget calculator](page:calculator) or read my guide on [Google Ads for local businesses in Luxembourg](page:guide-google-ads-luxembourg). For Facebook and Instagram, see [Facebook Ads consultant in Luxembourg](page:luxembourg-meta).',
           ],
         },
       ],
@@ -346,6 +364,185 @@ export const moreServices: Record<MoreServiceKey, Record<Language, ServiceConten
         { q: 'Is the audit really free?', a: 'Yes, with no commitment. You keep the recommendations and then decide whether you want help applying them.' },
         { q: 'What access do you need?', a: 'Read-only access to your Google Ads account is enough. I don’t change anything without your approval.' },
         { q: 'What if I don’t have campaigns yet?', a: 'Then book the free consultation and we will prepare the starting strategy together.' },
+      ],
+    },
+  },
+  'luxembourg-meta': {
+    fr: {
+      metaTitle: 'Consultant Facebook Ads au Luxembourg | Admastr',
+      metaDescription:
+        'Consultant Facebook et Instagram Ads à Dippach : campagnes Meta pour le Luxembourg et la Grande Région. Forfait fixe.',
+      name: 'Consultant Facebook Ads au Luxembourg',
+      badge: 'Meta Ads · Luxembourg',
+      h1: 'Consultant Facebook Ads et Instagram Ads au Luxembourg',
+      intro: [
+        'Je suis Alberto Rodríguez Cuartero, consultant Facebook Ads et Google Ads freelance, basé à Dippach. Je crée et gère des campagnes Facebook et Instagram pour les entreprises du Luxembourg et de la Grande Région.',
+        'Au Luxembourg, votre public parle plusieurs langues et beaucoup de clients vivent de l’autre côté de la frontière. Je construis des audiences et des publicités adaptées à chaque langue et à chaque zone, je mesure chaque contact et j’optimise en continu. Vous travaillez directement avec moi, au forfait mensuel et sans engagement.',
+      ],
+      sections: [
+        {
+          title: 'Pourquoi un consultant Meta Ads local ?',
+          bullets: [
+            'Audiences par langue (français, anglais, portugais, espagnol…) au lieu d’une seule campagne générique.',
+            'Ciblage du Luxembourg et, si besoin, de Thionville, Metz, Arlon ou Trèves pour toucher les frontaliers.',
+            'Créations pensées pour un marché local : vos équipes, vos réalisations, vos offres.',
+            'Rendez-vous possible en personne au Luxembourg ou en visioconférence.',
+          ],
+        },
+        {
+          title: 'Ce que comprend l’accompagnement',
+          bullets: [
+            'Audit de votre compte publicitaire Meta et de vos concurrents locaux.',
+            'Stratégie d’entonnoir : notoriété, considération et conversion.',
+            'Audiences personnalisées et similaires à partir de vos clients et visiteurs.',
+            'Conception et rédaction des publicités (image, vidéo, carrousel) pour Facebook et Instagram.',
+            'Installation du pixel Meta et du suivi des conversions : formulaires, appels et WhatsApp.',
+            'Retargeting, tests A/B et rapport mensuel avec le coût par contact.',
+          ],
+        },
+        {
+          title: 'Ma méthode',
+          steps: [
+            { title: 'Analyse', text: 'J’étudie votre activité, votre public et ce que font vos concurrents sur Meta.' },
+            { title: 'Stratégie', text: 'Je définis langues, zones, audiences, messages et budget.' },
+            { title: 'Lancement', text: 'J’installe le pixel, je crée les publicités et je lance les campagnes.' },
+            { title: 'Optimisation', text: 'Je teste créations et audiences, j’arrête ce qui ne marche pas et je développe ce qui vend.' },
+          ],
+        },
+        {
+          title: 'Tarif',
+          paragraphs: [
+            'Je travaille au forfait mensuel fixe, selon le nombre de campagnes, de langues et de créations. Je ne prends pas de pourcentage sur votre budget publicitaire, que vous payez directement à Meta. Sans engagement.',
+            'Pour préparer votre budget, lisez mon guide [Quel budget pour Facebook Ads](page:guide-facebook-ads-budget). Vous cherchez aussi des clients sur Google ? Voir mon accompagnement de [consultant Google Ads au Luxembourg](page:luxembourg).',
+          ],
+        },
+      ],
+      resultsTitle: 'Résultats de mes campagnes Facebook et Instagram Ads',
+      resultsIntro: 'Améliorations moyennes obtenues sur les comptes Meta Ads que je gère :',
+      metrics: META_METRICS.fr,
+      faq: [
+        { q: 'Gérez-vous aussi Instagram Ads ?', a: 'Oui. Facebook et Instagram se gèrent depuis le même Gestionnaire de publicités Meta : vos campagnes peuvent être diffusées sur les deux réseaux.' },
+        { q: 'Dans quelles langues pouvez-vous créer les publicités ?', a: 'En français, en anglais et en espagnol. Pour l’allemand, le luxembourgeois ou le portugais, je peux travailler avec vos textes ou ceux d’un traducteur.' },
+        { q: 'Quel budget faut-il pour Facebook Ads au Luxembourg ?', a: 'Cela dépend de votre secteur et de votre objectif. À titre indicatif, environ 300 € par mois suffisent pour démarrer avec une campagne bien ciblée.' },
+        { q: 'Faut-il que je fournisse les publicités ?', a: 'Non. Je m’occupe des visuels et des textes ; j’ai seulement besoin de vos éléments de marque et de photos de votre activité si vous en avez.' },
+      ],
+    },
+    es: {
+      metaTitle: 'Consultor de Facebook Ads en Luxemburgo | Admastr',
+      metaDescription:
+        'Consultor freelance de Facebook e Instagram Ads en Dippach: campañas de Meta para Luxemburgo y la Gran Región. Tarifa fija, sin permanencia.',
+      name: 'Consultor de Facebook Ads en Luxemburgo',
+      badge: 'Meta Ads · Luxemburgo',
+      h1: 'Consultor de Facebook Ads e Instagram Ads en Luxemburgo',
+      intro: [
+        'Soy Alberto Rodríguez Cuartero, consultor freelance de Facebook Ads y Google Ads con base en Dippach. Creo y gestiono campañas de Facebook e Instagram para empresas de Luxemburgo y de la Gran Región.',
+        'En Luxemburgo tu público habla varios idiomas y muchos clientes viven al otro lado de la frontera. Creo audiencias y anuncios adaptados a cada idioma y zona, mido cada contacto y optimizo de forma continua. Trabajas directamente conmigo, con tarifa fija mensual y sin permanencia.',
+      ],
+      sections: [
+        {
+          title: '¿Por qué un consultor de Meta Ads local?',
+          bullets: [
+            'Audiencias por idioma (francés, inglés, portugués, español…) en lugar de una única campaña genérica.',
+            'Segmentación de Luxemburgo y, si hace falta, de Thionville, Metz, Arlon o Tréveris para llegar a los fronterizos.',
+            'Creatividades pensadas para un mercado local: tu equipo, tus trabajos, tus ofertas.',
+            'Reunión en persona en Luxemburgo o por videollamada.',
+          ],
+        },
+        {
+          title: 'Qué incluye el servicio',
+          bullets: [
+            'Auditoría de tu cuenta publicitaria de Meta y de tu competencia local.',
+            'Estrategia de embudo: captación, consideración y conversión.',
+            'Audiencias personalizadas y similares a partir de tus clientes y visitas.',
+            'Diseño y textos de los anuncios (imagen, vídeo, carrusel) para Facebook e Instagram.',
+            'Píxel de Meta y seguimiento de conversiones: formularios, llamadas y WhatsApp.',
+            'Retargeting, pruebas A/B e informe mensual con el coste por contacto.',
+          ],
+        },
+        {
+          title: 'Cómo trabajo',
+          steps: [
+            { title: 'Análisis', text: 'Estudio tu negocio, tu público y lo que hace tu competencia en Meta.' },
+            { title: 'Estrategia', text: 'Defino idiomas, zonas, audiencias, mensajes y presupuesto.' },
+            { title: 'Lanzamiento', text: 'Instalo el píxel, creo los anuncios y lanzo las campañas.' },
+            { title: 'Optimización', text: 'Pruebo creatividades y audiencias, corto lo que no funciona y escalo lo que vende.' },
+          ],
+        },
+        {
+          title: 'Precio',
+          paragraphs: [
+            'Trabajo con tarifa fija mensual según el número de campañas, idiomas y creatividades. No cobro un porcentaje de tu inversión, que pagas directamente a Meta. Sin permanencia.',
+            'Para preparar tu presupuesto, lee mi guía [¿Cuánto invertir en Facebook Ads?](page:guide-facebook-ads-budget). ¿También quieres clientes desde Google? Mira mi servicio de [consultor de Google Ads en Luxemburgo](page:luxembourg).',
+          ],
+        },
+      ],
+      resultsTitle: 'Resultados de mis campañas de Facebook e Instagram Ads',
+      resultsIntro: 'Mejoras medias obtenidas en las cuentas de Meta Ads que gestiono:',
+      metrics: META_METRICS.es,
+      faq: [
+        { q: '¿Gestionas también Instagram Ads?', a: 'Sí. Facebook e Instagram se gestionan desde el mismo Administrador de anuncios de Meta, así que tus campañas pueden salir en las dos redes.' },
+        { q: '¿En qué idiomas puedes crear los anuncios?', a: 'En francés, inglés y español. Para alemán, luxemburgués o portugués, puedo trabajar con tus textos o los de un traductor.' },
+        { q: '¿Qué presupuesto hace falta para Facebook Ads en Luxemburgo?', a: 'Depende de tu sector y objetivo. Como referencia, unos 300 € al mes bastan para empezar con una campaña bien enfocada.' },
+        { q: '¿Tengo que darte los anuncios hechos?', a: 'No. Me encargo de los diseños y los textos; solo necesito tu material de marca y fotos de tu actividad si las tienes.' },
+      ],
+    },
+    en: {
+      metaTitle: 'Facebook Ads Consultant in Luxembourg | Admastr',
+      metaDescription:
+        'Freelance Facebook and Instagram Ads consultant in Dippach: Meta campaigns for Luxembourg and the Greater Region. Flat fee, no contract.',
+      name: 'Facebook Ads consultant in Luxembourg',
+      badge: 'Meta Ads · Luxembourg',
+      h1: 'Facebook Ads and Instagram Ads consultant in Luxembourg',
+      intro: [
+        'I’m Alberto Rodríguez Cuartero, a freelance Facebook Ads and Google Ads consultant based in Dippach. I build and manage Facebook and Instagram campaigns for businesses in Luxembourg and the Greater Region.',
+        'In Luxembourg your audience speaks several languages and many customers live across the border. I build audiences and ads for each language and area, track every lead and optimise continuously. You work directly with me, on a flat monthly fee with no long-term contract.',
+      ],
+      sections: [
+        {
+          title: 'Why a local Meta Ads consultant?',
+          bullets: [
+            'Audiences by language (French, English, Portuguese, Spanish…) instead of one generic campaign.',
+            'Targeting Luxembourg and, if needed, Thionville, Metz, Arlon or Trier to reach cross-border workers.',
+            'Creatives made for a local market: your team, your work, your offers.',
+            'Meetings in person in Luxembourg or by video call.',
+          ],
+        },
+        {
+          title: 'What the service includes',
+          bullets: [
+            'Audit of your Meta ad account and your local competitors.',
+            'Funnel strategy: awareness, consideration and conversion.',
+            'Custom and lookalike audiences built from your customers and visitors.',
+            'Ad design and copy (image, video, carousel) for Facebook and Instagram.',
+            'Meta pixel and conversion tracking: forms, calls and WhatsApp.',
+            'Retargeting, A/B tests and a monthly report with cost per lead.',
+          ],
+        },
+        {
+          title: 'How I work',
+          steps: [
+            { title: 'Analysis', text: 'I study your business, your audience and what competitors do on Meta.' },
+            { title: 'Strategy', text: 'I define languages, areas, audiences, messaging and budget.' },
+            { title: 'Launch', text: 'I set up the pixel, create the ads and launch the campaigns.' },
+            { title: 'Optimisation', text: 'I test creatives and audiences, cut what doesn’t work and scale what sells.' },
+          ],
+        },
+        {
+          title: 'Pricing',
+          paragraphs: [
+            'I charge a flat monthly fee based on the number of campaigns, languages and creatives. I don’t take a percentage of your ad spend, which you pay directly to Meta. No long-term contract.',
+            'To plan your budget, read my guide [How much to spend on Facebook Ads](page:guide-facebook-ads-budget). Want customers from Google too? See my [Google Ads consultant in Luxembourg](page:luxembourg) service.',
+          ],
+        },
+      ],
+      resultsTitle: 'Results of my Facebook and Instagram Ads campaigns',
+      resultsIntro: 'Average improvements achieved in the Meta Ads accounts I manage:',
+      metrics: META_METRICS.en,
+      faq: [
+        { q: 'Do you also manage Instagram Ads?', a: 'Yes. Facebook and Instagram are managed from the same Meta Ads Manager, so your campaigns can run on both networks.' },
+        { q: 'Which languages can you create ads in?', a: 'French, English and Spanish. For German, Luxembourgish or Portuguese, I can work with your copy or a translator’s.' },
+        { q: 'What budget do I need for Facebook Ads in Luxembourg?', a: 'It depends on your sector and goal. As a guide, around €300 per month is enough to start with one well-focused campaign.' },
+        { q: 'Do I need to provide the ads?', a: 'No. I handle visuals and copy; I just need your brand assets and photos of your business if you have them.' },
       ],
     },
   },

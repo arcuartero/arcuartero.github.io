@@ -126,7 +126,7 @@ const service = (key: ServiceKey, language: Language) => {
     name: c.name,
     description: c.metaDescription,
     url: pageUrl(key, language),
-    serviceType: { 'google-ads': 'Google Ads management', 'facebook-ads': 'Facebook and Instagram Ads management', luxembourg: 'Google Ads management', audit: 'Google Ads audit' }[key],
+    serviceType: { 'google-ads': 'Google Ads management', 'facebook-ads': 'Facebook and Instagram Ads management', luxembourg: 'Google Ads management', 'luxembourg-meta': 'Facebook and Instagram Ads management', audit: 'Google Ads audit' }[key],
     provider: { '@id': BUSINESS_ID },
     areaServed: 'Worldwide',
     availableLanguage: ['es', 'en', 'fr'],
