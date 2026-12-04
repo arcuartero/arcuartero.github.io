@@ -82,7 +82,8 @@ const writeRedirect = (fromPath, target) => {
 fs.rmSync(path.join(dist, 'index.html'));
 writeRedirect('/', pageUrl('home', DEFAULT_LANGUAGE));
 for (const page of PAGES) {
-  if (page !== 'home') writeRedirect(legacySpanishPath(page), pageUrl(page, 'es'));
+  // Only pages that existed before every language got its own folder (Dec 2026).
+  if (page !== 'home' && page !== 'luxembourg' && page !== 'audit') writeRedirect(legacySpanishPath(page), pageUrl(page, 'es'));
 }
 console.log(`redirects: / and ${PAGES.length - 1} old Spanish URLs`);
 
