@@ -27,6 +27,7 @@ export const GUIDE_PAGES = [
   'guide-facebook-ads-budget',
   'guide-performance-max',
   'guide-google-ads-luxembourg',
+  'guide-meta-agency-vs-freelance',
 ] as const;
 export type GuideKey = (typeof GUIDE_PAGES)[number];
 
@@ -96,6 +97,11 @@ const SLUGS: Record<PageKey, Record<Language, string>> = {
     fr: 'guides/budget-facebook-ads',
   },
   'guide-performance-max': { es: 'guias/performance-max', en: 'guides/performance-max', fr: 'guides/performance-max' },
+  'guide-meta-agency-vs-freelance': {
+    es: 'guias/agencia-o-freelance-facebook-ads',
+    en: 'guides/facebook-ads-agency-vs-freelancer',
+    fr: 'guides/agence-ou-freelance-facebook-ads',
+  },
   'guide-google-ads-luxembourg': {
     es: 'guias/google-ads-luxemburgo',
     en: 'guides/google-ads-luxembourg',

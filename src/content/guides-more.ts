@@ -9,7 +9,8 @@ export type MoreGuideKey =
   | 'guide-ads-not-converting'
   | 'guide-facebook-ads-budget'
   | 'guide-performance-max'
-  | 'guide-google-ads-luxembourg';
+  | 'guide-google-ads-luxembourg'
+  | 'guide-meta-agency-vs-freelance';
 
 export const moreGuideMeta: Record<MoreGuideKey, { service: ServiceKey; readingMinutes: number }> = {
   'guide-agency-vs-freelance': { service: 'google-ads', readingMinutes: 11 },
@@ -18,6 +19,7 @@ export const moreGuideMeta: Record<MoreGuideKey, { service: ServiceKey; readingM
   'guide-facebook-ads-budget': { service: 'facebook-ads', readingMinutes: 5 },
   'guide-performance-max': { service: 'google-ads', readingMinutes: 6 },
   'guide-google-ads-luxembourg': { service: 'google-ads', readingMinutes: 6 },
+  'guide-meta-agency-vs-freelance': { service: 'facebook-ads', readingMinutes: 10 },
 };
 
 export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = {
@@ -170,7 +172,7 @@ export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = 
         {
           title: 'How I work',
           paragraphs: [
-            'I work as a freelance consultant: I personally manage every account, on a flat monthly fee, with no percentage of ad spend and no long-term contract, and the account is always yours. If you are looking for a [freelance Google Ads specialist](page:google-ads), the first consultation is free, and you can start with a [free Google Ads audit](page:audit).',
+            'I work as a freelance consultant: I personally manage every account, on a flat monthly fee, with no percentage of ad spend and no long-term contract, and the account is always yours. If you are looking for a [freelance Google Ads specialist](page:google-ads), the first consultation is free, and you can start with a [free Google Ads audit](page:audit). Hiring for Meta instead? Read [Facebook Ads agency vs freelancer](page:guide-meta-agency-vs-freelance).',
           ],
         },
       ],
@@ -343,7 +345,7 @@ export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = 
         {
           title: 'Ma façon de travailler',
           paragraphs: [
-            'Je travaille en consultant freelance : je gère personnellement chaque compte, au forfait mensuel fixe, sans pourcentage sur le budget et sans engagement, et le compte vous appartient toujours. Si vous cherchez un [spécialiste Google Ads freelance](page:google-ads), la première consultation est gratuite, et vous pouvez commencer par un [audit Google Ads gratuit](page:audit).',
+            'Je travaille en consultant freelance : je gère personnellement chaque compte, au forfait mensuel fixe, sans pourcentage sur le budget et sans engagement, et le compte vous appartient toujours. Si vous cherchez un [spécialiste Google Ads freelance](page:google-ads), la première consultation est gratuite, et vous pouvez commencer par un [audit Google Ads gratuit](page:audit). Vous recrutez pour Meta ? Lisez [agence ou freelance Facebook Ads](page:guide-meta-agency-vs-freelance).',
           ],
         },
       ],
@@ -501,7 +503,7 @@ export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = 
         {
           title: 'Cómo trabajo yo',
           paragraphs: [
-            'Trabajo como consultor freelance: gestiono personalmente cada cuenta, con tarifa fija mensual, sin porcentaje sobre la inversión y sin permanencia, y la cuenta siempre es tuya. Si buscas un [especialista freelance en Google Ads](page:google-ads), la primera consulta es gratuita, y puedes empezar con una [auditoría de Google Ads gratis](page:audit).',
+            'Trabajo como consultor freelance: gestiono personalmente cada cuenta, con tarifa fija mensual, sin porcentaje sobre la inversión y sin permanencia, y la cuenta siempre es tuya. Si buscas un [especialista freelance en Google Ads](page:google-ads), la primera consulta es gratuita, y puedes empezar con una [auditoría de Google Ads gratis](page:audit). ¿Vas a contratar para Meta? Lee [¿agencia o freelance para Facebook Ads?](page:guide-meta-agency-vs-freelance).',
           ],
         },
       ],
@@ -1584,6 +1586,473 @@ export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = 
           q: 'Puis-je cibler le Luxembourg et la France avec la même campagne ?',
           a: 'C’est possible, mais mieux vaut les séparer : les langues, les prix et la concurrence diffèrent, et des campagnes séparées permettent de piloter le budget de chaque marché.',
         },
+      ],
+    },
+  },
+  'guide-meta-agency-vs-freelance': {
+    en: {
+      metaTitle: 'Facebook Ads Agency vs Freelancer: How to Choose | Admastr',
+      metaDescription:
+        'Facebook Ads agency or freelancer? Creatives, asset ownership, pixel and tracking, pricing and a decision scorecard to choose well for Meta Ads.',
+      title: 'Facebook Ads agency vs freelancer: which one should you hire?',
+      summary:
+        'For Facebook and Instagram Ads, the deciding factor is usually creative production. A freelance Meta Ads consultant is the better fit when you need strategy, audiences, tracking and optimisation, and you can supply photos and videos of your business (or the freelancer works with a designer). An agency is the better fit when you need a constant flow of new visuals and videos, several markets at once or a large budget. Whatever you choose, make sure your Business Manager, ad account, page, pixel and audiences stay in your name.',
+      sections: [
+        {
+          title: 'Why Meta Ads is a different decision from Google Ads',
+          paragraphs: [
+            'On Google, people are searching and the keyword does much of the work. On Facebook and Instagram, nobody is searching: the ad itself has to stop the scroll. That makes images, videos and copy the main lever of results, and ads wear out quickly when the same audience sees them again and again. So the question is not only who manages the campaigns, but who produces enough good creatives. If you are hiring for Google instead, read [Google Ads agency vs freelancer](page:guide-agency-vs-freelance).',
+          ],
+        },
+        {
+          title: 'The short version',
+          table: {
+            headers: ['', 'Freelance Meta Ads consultant', 'Agency'],
+            rows: [
+              ['Who manages your ads', 'The specialist you talk to', 'Often a junior media buyer supervised by an account lead'],
+              ['Creatives', 'From your material, templates or a partner designer', 'In-house designers, video and sometimes UGC creators'],
+              ['Pricing', 'Usually a flat monthly fee, creatives quoted separately', 'Flat fee, percentage of spend, plus creative packages'],
+              ['Speed of tests', 'Fast decisions, limited production volume', 'More production capacity, slower approval loops'],
+              ['Best for', 'Local businesses, services, small shops, lead generation', 'E-commerce at scale, many markets, brands needing constant content'],
+            ],
+          },
+        },
+        {
+          title: 'Creatives: the factor that tips the balance',
+          bullets: [
+            'Meta needs several creatives per campaign to test: different images, videos, hooks and formats (feed, stories, reels).',
+            'Creatives fatigue: when frequency rises, results usually drop and new ads are needed.',
+            'Real content works well for local businesses: your team, your work, before/after photos, short customer testimonials filmed on a phone.',
+            'An agency can produce volume; a freelancer can direct production and use your material, templates or a partner designer.',
+          ],
+          after: ['Before choosing, estimate how many new creatives you need per month and who will produce them. That answer often decides for you.'],
+        },
+        {
+          title: 'Who should own your Meta assets',
+          paragraphs: ['This is the most common problem when changing provider on Meta. Everything below should be created or owned in your Business Manager, with the provider added as a partner:'],
+          bullets: [
+            'Business Manager (Meta Business Suite) and the ad account, with your own payment method.',
+            'Facebook page and Instagram account.',
+            'Meta pixel, Conversions API setup and custom conversions.',
+            'Custom and lookalike audiences built from your data.',
+            'The ads, images and videos created for you, once they are paid for.',
+          ],
+        },
+        {
+          title: 'Tracking: pixel, Conversions API and attribution',
+          paragraphs: [
+            'Meta optimises towards the events it receives. A good provider sets up the pixel and the Conversions API, checks that leads or purchases are recorded once, and compares Meta’s figures with your real sales, because Meta’s attribution often credits more conversions than you see in your CRM. Ask how they will report this difference.',
+          ],
+        },
+        {
+          title: 'How each one charges',
+          table: {
+            headers: ['Model', 'How it works', 'What to watch'],
+            rows: [
+              ['Flat monthly fee', 'Fixed amount for strategy, setup, management and reporting', 'Check how many creatives are included, if any'],
+              ['Percentage of ad spend', 'A share of what you spend on Meta', 'Income grows with spend, not with your profit'],
+              ['Creative packages', 'A price per batch of images or videos', 'Ask for formats, number of variations and rights of use'],
+              ['Hybrid', 'Base fee plus a percentage or creative packages', 'Get every component in writing'],
+            ],
+          },
+          after: ['In every case, the ad budget should be charged to your own card in your own ad account, never resold through the provider.'],
+        },
+        {
+          title: 'Advantages of a freelancer for Meta Ads',
+          bullets: [
+            'Direct contact with the person choosing audiences, budgets and creatives.',
+            'Lower fees and quick decisions on what to test next.',
+            'Strong fit for local businesses that can provide real photos and videos.',
+            'Often combines Meta and Google Ads, so both channels follow the same strategy.',
+          ],
+        },
+        {
+          title: 'Disadvantages of a freelancer',
+          bullets: [
+            'Limited creative production unless working with partners or your own material.',
+            'Continuity risk during holidays, unless there is a back-up plan.',
+            'Fewer resources for large-scale video production or many languages at once.',
+          ],
+        },
+        {
+          title: 'Advantages and disadvantages of an agency',
+          table: {
+            headers: ['Advantages', 'Disadvantages'],
+            rows: [
+              ['In-house designers and video for a constant flow of creatives', 'Higher fees, especially with creative packages'],
+              ['Team cover and processes', 'The person running the ads may be junior and may change'],
+              ['Capacity for many markets and formats', 'Longer approval loops slow down testing'],
+              ['Experience with large e-commerce budgets', 'Some agencies keep the Business Manager or pixel in their name'],
+            ],
+          },
+        },
+        {
+          title: 'Three typical scenarios',
+          table: {
+            headers: ['Situation', 'Usually the better fit', 'Why'],
+            rows: [
+              ['Local service business wanting leads (renovation, removals, beauty, clinic)', 'Freelancer', 'Needs good targeting, lead forms and real photos more than heavy production'],
+              ['Small online shop testing Meta for the first time', 'Freelancer', 'A few strong creatives and solid tracking matter more than volume'],
+              ['Fast-growing e-commerce brand selling in several countries', 'Agency or freelancer with a creative studio', 'Needs many new videos every month and several languages'],
+            ],
+          },
+        },
+        {
+          title: 'Decision scorecard',
+          table: {
+            headers: ['Question', 'Points to a freelancer', 'Points to an agency'],
+            rows: [
+              ['How many new creatives do you need per month?', 'A handful', 'Dozens'],
+              ['Can you supply photos or videos of your business?', 'Yes', 'No'],
+              ['How many markets and languages?', 'One or two', 'Many'],
+              ['Is direct contact with the specialist important?', 'Very', 'Less'],
+              ['Monthly ad budget', 'Small to medium', 'Large'],
+            ],
+          },
+        },
+        {
+          title: 'Questions to ask before hiring',
+          numbered: [
+            'Will the Business Manager, ad account, pixel and audiences be in my name?',
+            'Who will create the ads, how many per month, and who owns them?',
+            'How will you set up and verify the pixel and the Conversions API?',
+            'How do you report results, and how do you compare them with my real sales or leads?',
+            'How do you charge, and are creatives included?',
+            'Can you show me ads you have made for businesses like mine?',
+          ],
+        },
+        {
+          title: 'How to switch provider without losing your data',
+          numbered: [
+            'Check that you are an admin of the Business Manager, ad account, page and pixel.',
+            'If anything belongs to the provider, ask for the transfer or for new assets in your name before giving notice.',
+            'Download the ads and creatives you paid for.',
+            'Add the new provider as a partner, then remove the previous one.',
+            'Keep the same pixel and audiences so the learning history is not lost.',
+          ],
+        },
+        {
+          title: 'How I work',
+          paragraphs: [
+            'I work as a freelance consultant for [Facebook and Instagram Ads management](page:facebook-ads): I personally run every account on a flat monthly fee, everything stays in your Business Manager, and I design ads from your material or with partners when more production is needed. For businesses in Luxembourg, see my [Facebook Ads consultant in Luxembourg](page:luxembourg-meta) service. To plan spend, read [how much to invest in Facebook Ads](page:guide-facebook-ads-budget).',
+          ],
+        },
+      ],
+      faq: [
+        { q: 'Is a freelancer enough for Facebook and Instagram Ads?', a: 'Yes for most small businesses, as long as there is a plan for creatives: your own photos and videos, templates, or a partner designer.' },
+        { q: 'Who should pay Meta for the ads?', a: 'You, with your own payment method in your own ad account. The provider is only paid for their work.' },
+        { q: 'How many creatives do I need?', a: 'Several per campaign to test at the start, and new ones regularly when results drop because the audience has seen them too often.' },
+        { q: 'Can I keep my pixel and audiences if I change provider?', a: 'Yes, if they are in your Business Manager. If they are in the provider’s, ask for a transfer before ending the contract.' },
+      ],
+    },
+    fr: {
+      metaTitle: 'Agence ou freelance Facebook Ads ? Comment choisir | Admastr',
+      metaDescription:
+        'Agence ou freelance Facebook Ads ? Créations, propriété des actifs, pixel et suivi, tarifs et grille de décision pour bien choisir sur Meta.',
+      title: 'Agence ou freelance Facebook Ads : qui choisir ?',
+      summary:
+        'Pour Facebook et Instagram Ads, le critère décisif est souvent la production de créations. Un consultant Meta Ads freelance convient quand vous avez besoin de stratégie, d’audiences, de suivi et d’optimisation, et que vous pouvez fournir des photos et vidéos de votre activité (ou qu’il travaille avec un graphiste). Une agence convient quand il faut un flux constant de nouveaux visuels et vidéos, plusieurs marchés ou un gros budget. Dans tous les cas, gardez à votre nom le Business Manager, le compte publicitaire, la page, le pixel et les audiences.',
+      sections: [
+        {
+          title: 'Pourquoi Meta Ads est un choix différent de Google Ads',
+          paragraphs: [
+            'Sur Google, l’internaute cherche et le mot-clé fait une grande partie du travail. Sur Facebook et Instagram, personne ne cherche : la publicité doit arrêter le défilement. Images, vidéos et textes deviennent le principal levier, et les publicités s’usent vite quand la même audience les voit souvent. La question n’est donc pas seulement qui gère les campagnes, mais qui produit assez de bonnes créations. Si vous recrutez pour Google, lisez [agence ou freelance Google Ads](page:guide-agency-vs-freelance).',
+          ],
+        },
+        {
+          title: 'L’essentiel en un tableau',
+          table: {
+            headers: ['', 'Consultant Meta Ads freelance', 'Agence'],
+            rows: [
+              ['Qui gère vos publicités', 'Le spécialiste avec qui vous parlez', 'Souvent un media buyer junior supervisé'],
+              ['Créations', 'À partir de votre matériel, de modèles ou d’un graphiste partenaire', 'Graphistes, vidéo et parfois créateurs UGC en interne'],
+              ['Tarifs', 'Souvent un forfait mensuel, créations chiffrées à part', 'Forfait, pourcentage du budget et packs de créations'],
+              ['Vitesse des tests', 'Décisions rapides, production limitée', 'Plus de production, validations plus longues'],
+              ['Idéal pour', 'Commerces locaux, services, petites boutiques, génération de contacts', 'E-commerce à grande échelle, nombreux marchés, marques avec besoin constant de contenu'],
+            ],
+          },
+        },
+        {
+          title: 'Les créations : le critère qui fait pencher la balance',
+          bullets: [
+            'Meta a besoin de plusieurs créations par campagne pour tester : images, vidéos, accroches et formats (fil, stories, reels).',
+            'Les créations s’usent : quand la fréquence augmente, les résultats baissent souvent et il faut de nouvelles publicités.',
+            'Le contenu authentique fonctionne bien pour les entreprises locales : votre équipe, vos réalisations, des avant/après, de courts témoignages filmés au téléphone.',
+            'Une agence peut produire du volume ; un freelance peut diriger la production et utiliser votre matériel, des modèles ou un graphiste partenaire.',
+          ],
+          after: ['Avant de choisir, estimez combien de nouvelles créations il vous faut par mois et qui les produira. Cette réponse décide souvent pour vous.'],
+        },
+        {
+          title: 'À qui doivent appartenir vos actifs Meta',
+          paragraphs: ['C’est le problème le plus fréquent lors d’un changement de prestataire sur Meta. Tout ce qui suit doit être créé ou détenu dans votre Business Manager, le prestataire étant ajouté comme partenaire :'],
+          bullets: [
+            'Le Business Manager (Meta Business Suite) et le compte publicitaire, avec votre propre moyen de paiement.',
+            'La page Facebook et le compte Instagram.',
+            'Le pixel Meta, l’API Conversions et les conversions personnalisées.',
+            'Les audiences personnalisées et similaires créées à partir de vos données.',
+            'Les publicités, images et vidéos créées pour vous, une fois payées.',
+          ],
+        },
+        {
+          title: 'Le suivi : pixel, API Conversions et attribution',
+          paragraphs: [
+            'Meta optimise vers les événements qu’il reçoit. Un bon prestataire installe le pixel et l’API Conversions, vérifie que chaque contact ou achat n’est compté qu’une fois, et compare les chiffres de Meta à vos ventes réelles, car l’attribution de Meta attribue souvent plus de conversions que votre CRM. Demandez comment cet écart sera présenté.',
+          ],
+        },
+        {
+          title: 'Comment chacun facture',
+          table: {
+            headers: ['Modèle', 'Fonctionnement', 'À surveiller'],
+            rows: [
+              ['Forfait mensuel', 'Montant fixe pour stratégie, mise en place, gestion et rapports', 'Vérifiez combien de créations sont incluses'],
+              ['Pourcentage du budget', 'Une part de ce que vous dépensez sur Meta', 'Les revenus augmentent avec la dépense, pas avec votre marge'],
+              ['Packs de créations', 'Un prix par lot d’images ou de vidéos', 'Demandez formats, variantes et droits d’utilisation'],
+              ['Hybride', 'Forfait plus pourcentage ou packs de créations', 'Faites tout préciser par écrit'],
+            ],
+          },
+          after: ['Dans tous les cas, le budget publicitaire doit être débité sur votre carte, dans votre compte publicitaire, jamais refacturé par le prestataire.'],
+        },
+        {
+          title: 'Avantages d’un freelance pour Meta Ads',
+          bullets: [
+            'Contact direct avec la personne qui choisit audiences, budgets et créations.',
+            'Tarifs plus bas et décisions rapides sur les prochains tests.',
+            'Très adapté aux entreprises locales qui peuvent fournir de vraies photos et vidéos.',
+            'Combine souvent Meta et Google Ads, avec une stratégie commune.',
+          ],
+        },
+        {
+          title: 'Inconvénients d’un freelance',
+          bullets: [
+            'Production de créations limitée sans partenaires ou sans votre matériel.',
+            'Risque de continuité pendant les congés, sans plan de secours.',
+            'Moins de ressources pour la vidéo à grande échelle ou de nombreuses langues.',
+          ],
+        },
+        {
+          title: 'Avantages et inconvénients d’une agence',
+          table: {
+            headers: ['Avantages', 'Inconvénients'],
+            rows: [
+              ['Graphistes et vidéo en interne pour un flux constant de créations', 'Tarifs plus élevés, surtout avec les packs de créations'],
+              ['Équipe et processus', 'La personne qui gère les publicités peut être junior et changer'],
+              ['Capacité pour de nombreux marchés et formats', 'Validations plus longues qui ralentissent les tests'],
+              ['Expérience des gros budgets e-commerce', 'Certaines agences gardent le Business Manager ou le pixel à leur nom'],
+            ],
+          },
+        },
+        {
+          title: 'Trois situations types',
+          table: {
+            headers: ['Situation', 'Le plus adapté', 'Pourquoi'],
+            rows: [
+              ['Entreprise de services locale qui veut des contacts (rénovation, déménagement, beauté, cabinet)', 'Freelance', 'A besoin d’un bon ciblage, de formulaires et de vraies photos plus que d’une grosse production'],
+              ['Petite boutique en ligne qui teste Meta pour la première fois', 'Freelance', 'Quelques bonnes créations et un suivi fiable comptent plus que le volume'],
+              ['Marque e-commerce en forte croissance dans plusieurs pays', 'Agence ou freelance avec un studio créatif', 'A besoin de nombreuses vidéos chaque mois et de plusieurs langues'],
+            ],
+          },
+        },
+        {
+          title: 'Grille de décision',
+          table: {
+            headers: ['Question', 'Plutôt freelance', 'Plutôt agence'],
+            rows: [
+              ['Combien de nouvelles créations par mois ?', 'Quelques-unes', 'Des dizaines'],
+              ['Pouvez-vous fournir photos ou vidéos de votre activité ?', 'Oui', 'Non'],
+              ['Combien de marchés et de langues ?', 'Un ou deux', 'Beaucoup'],
+              ['Le contact direct avec le spécialiste est-il important ?', 'Très', 'Moins'],
+              ['Budget publicitaire mensuel', 'Petit à moyen', 'Important'],
+            ],
+          },
+        },
+        {
+          title: 'Les questions à poser avant de signer',
+          numbered: [
+            'Le Business Manager, le compte publicitaire, le pixel et les audiences seront-ils à mon nom ?',
+            'Qui créera les publicités, combien par mois, et à qui appartiendront-elles ?',
+            'Comment allez-vous installer et vérifier le pixel et l’API Conversions ?',
+            'Comment présentez-vous les résultats, et comment les comparez-vous à mes ventes ou contacts réels ?',
+            'Comment facturez-vous, et les créations sont-elles incluses ?',
+            'Pouvez-vous me montrer des publicités réalisées pour des entreprises comme la mienne ?',
+          ],
+        },
+        {
+          title: 'Changer de prestataire sans perdre vos données',
+          numbered: [
+            'Vérifiez que vous êtes administrateur du Business Manager, du compte publicitaire, de la page et du pixel.',
+            'Si un élément appartient au prestataire, demandez son transfert ou de nouveaux actifs à votre nom avant de donner votre préavis.',
+            'Téléchargez les publicités et créations que vous avez payées.',
+            'Ajoutez le nouveau prestataire comme partenaire, puis retirez l’ancien.',
+            'Gardez le même pixel et les mêmes audiences pour ne pas perdre l’historique d’apprentissage.',
+          ],
+        },
+        {
+          title: 'Ma façon de travailler',
+          paragraphs: [
+            'Je travaille en consultant freelance pour la [gestion de publicités Facebook et Instagram](page:facebook-ads) : je gère personnellement chaque compte au forfait mensuel, tout reste dans votre Business Manager, et je conçois les publicités à partir de votre matériel ou avec des partenaires quand il faut plus de production. Pour les entreprises au Luxembourg, voir mon service de [consultant Facebook Ads au Luxembourg](page:luxembourg-meta). Pour prévoir votre dépense, lisez [quel budget pour Facebook Ads](page:guide-facebook-ads-budget).',
+          ],
+        },
+      ],
+      faq: [
+        { q: 'Un freelance suffit-il pour Facebook et Instagram Ads ?', a: 'Oui pour la plupart des PME, à condition d’avoir un plan pour les créations : vos propres photos et vidéos, des modèles ou un graphiste partenaire.' },
+        { q: 'Qui doit payer Meta pour les publicités ?', a: 'Vous, avec votre propre moyen de paiement dans votre propre compte publicitaire. Le prestataire n’est payé que pour son travail.' },
+        { q: 'Combien de créations faut-il ?', a: 'Plusieurs par campagne pour tester au départ, puis de nouvelles régulièrement quand les résultats baissent parce que l’audience les a trop vues.' },
+        { q: 'Puis-je garder mon pixel et mes audiences si je change de prestataire ?', a: 'Oui, s’ils sont dans votre Business Manager. S’ils sont dans celui du prestataire, demandez leur transfert avant la fin du contrat.' },
+      ],
+    },
+    es: {
+      metaTitle: '¿Agencia o freelance para Facebook Ads? Cómo elegir | Admastr',
+      metaDescription:
+        '¿Agencia o freelance de Facebook Ads? Creatividades, propiedad de los activos, píxel y medición, precios y tabla de decisión para Meta.',
+      title: '¿Agencia o freelance para Facebook Ads?',
+      summary:
+        'En Facebook e Instagram Ads, lo que suele decidir es la producción de creatividades. Un consultor freelance de Meta Ads encaja cuando necesitas estrategia, audiencias, medición y optimización, y puedes aportar fotos y vídeos de tu negocio (o el freelance trabaja con un diseñador). Una agencia encaja cuando necesitas un flujo constante de imágenes y vídeos nuevos, varios mercados a la vez o un gran presupuesto. Elijas lo que elijas, asegúrate de que el Business Manager, la cuenta publicitaria, la página, el píxel y las audiencias estén a tu nombre.',
+      sections: [
+        {
+          title: 'Por qué Meta Ads es una decisión distinta a Google Ads',
+          paragraphs: [
+            'En Google la gente busca y la palabra clave hace gran parte del trabajo. En Facebook e Instagram nadie busca: el anuncio tiene que frenar el scroll. Por eso imágenes, vídeos y textos son la palanca principal, y los anuncios se desgastan rápido cuando la misma audiencia los ve una y otra vez. La pregunta no es solo quién gestiona las campañas, sino quién produce suficientes creatividades buenas. Si vas a contratar para Google, lee [¿agencia o freelance para Google Ads?](page:guide-agency-vs-freelance).',
+          ],
+        },
+        {
+          title: 'Resumen en una tabla',
+          table: {
+            headers: ['', 'Consultor freelance de Meta Ads', 'Agencia'],
+            rows: [
+              ['Quién gestiona tus anuncios', 'El especialista con el que hablas', 'A menudo un media buyer junior supervisado'],
+              ['Creatividades', 'Con tu material, plantillas o un diseñador colaborador', 'Diseñadores, vídeo y a veces creadores UGC propios'],
+              ['Precio', 'Normalmente tarifa fija, creatividades aparte', 'Tarifa fija, porcentaje de la inversión y paquetes creativos'],
+              ['Velocidad de pruebas', 'Decisiones rápidas, producción limitada', 'Más producción, aprobaciones más lentas'],
+              ['Ideal para', 'Negocios locales, servicios, tiendas pequeñas, captación de contactos', 'E-commerce a gran escala, muchos mercados, marcas con necesidad constante de contenido'],
+            ],
+          },
+        },
+        {
+          title: 'Las creatividades: lo que inclina la balanza',
+          bullets: [
+            'Meta necesita varias creatividades por campaña para probar: imágenes, vídeos, ganchos y formatos (feed, stories, reels).',
+            'Las creatividades se desgastan: cuando sube la frecuencia, los resultados suelen bajar y hacen falta anuncios nuevos.',
+            'El contenido real funciona bien en negocios locales: tu equipo, tus trabajos, antes y después, testimonios cortos grabados con el móvil.',
+            'Una agencia puede producir volumen; un freelance puede dirigir la producción y usar tu material, plantillas o un diseñador colaborador.',
+          ],
+          after: ['Antes de elegir, calcula cuántas creatividades nuevas necesitas al mes y quién las va a producir. Esa respuesta suele decidir por ti.'],
+        },
+        {
+          title: 'De quién deben ser tus activos de Meta',
+          paragraphs: ['Es el problema más habitual al cambiar de proveedor en Meta. Todo lo siguiente debe crearse o estar en tu Business Manager, con el proveedor añadido como socio:'],
+          bullets: [
+            'El Business Manager (Meta Business Suite) y la cuenta publicitaria, con tu propio método de pago.',
+            'La página de Facebook y la cuenta de Instagram.',
+            'El píxel de Meta, la API de Conversiones y las conversiones personalizadas.',
+            'Las audiencias personalizadas y similares creadas con tus datos.',
+            'Los anuncios, imágenes y vídeos creados para ti, una vez pagados.',
+          ],
+        },
+        {
+          title: 'La medición: píxel, API de Conversiones y atribución',
+          paragraphs: [
+            'Meta optimiza hacia los eventos que recibe. Un buen proveedor configura el píxel y la API de Conversiones, comprueba que cada contacto o compra se cuenta una sola vez y compara las cifras de Meta con tus ventas reales, porque la atribución de Meta suele asignarse más conversiones de las que ves en tu CRM. Pregunta cómo te van a mostrar esa diferencia.',
+          ],
+        },
+        {
+          title: 'Cómo cobra cada uno',
+          table: {
+            headers: ['Modelo', 'Cómo funciona', 'Qué vigilar'],
+            rows: [
+              ['Tarifa fija mensual', 'Importe fijo por estrategia, puesta en marcha, gestión e informes', 'Comprueba cuántas creatividades incluye'],
+              ['Porcentaje de la inversión', 'Una parte de lo que gastas en Meta', 'Los ingresos suben con el gasto, no con tu margen'],
+              ['Paquetes creativos', 'Un precio por lote de imágenes o vídeos', 'Pregunta formatos, variantes y derechos de uso'],
+              ['Híbrido', 'Tarifa base más porcentaje o paquetes creativos', 'Pide cada parte por escrito'],
+            ],
+          },
+          after: ['En cualquier caso, la inversión en anuncios debe cargarse en tu tarjeta, en tu propia cuenta publicitaria, nunca revendida por el proveedor.'],
+        },
+        {
+          title: 'Ventajas de un freelance para Meta Ads',
+          bullets: [
+            'Contacto directo con quien elige audiencias, presupuestos y creatividades.',
+            'Tarifas más bajas y decisiones rápidas sobre qué probar después.',
+            'Encaja muy bien con negocios locales que pueden aportar fotos y vídeos reales.',
+            'A menudo combina Meta y Google Ads con una misma estrategia.',
+          ],
+        },
+        {
+          title: 'Inconvenientes de un freelance',
+          bullets: [
+            'Producción de creatividades limitada sin colaboradores o sin tu material.',
+            'Riesgo de continuidad en vacaciones si no hay un plan de respaldo.',
+            'Menos recursos para vídeo a gran escala o muchos idiomas a la vez.',
+          ],
+        },
+        {
+          title: 'Ventajas e inconvenientes de una agencia',
+          table: {
+            headers: ['Ventajas', 'Inconvenientes'],
+            rows: [
+              ['Diseñadores y vídeo propios para un flujo constante de creatividades', 'Tarifas más altas, sobre todo con paquetes creativos'],
+              ['Equipo y procesos', 'Quien gestiona los anuncios puede ser junior y cambiar'],
+              ['Capacidad para muchos mercados y formatos', 'Aprobaciones más largas que frenan las pruebas'],
+              ['Experiencia con grandes presupuestos de e-commerce', 'Algunas agencias dejan el Business Manager o el píxel a su nombre'],
+            ],
+          },
+        },
+        {
+          title: 'Tres situaciones típicas',
+          table: {
+            headers: ['Situación', 'Suele encajar mejor', 'Por qué'],
+            rows: [
+              ['Negocio de servicios local que busca contactos (reformas, mudanzas, estética, clínica)', 'Freelance', 'Necesita buena segmentación, formularios y fotos reales más que una gran producción'],
+              ['Tienda online pequeña que prueba Meta por primera vez', 'Freelance', 'Unas pocas creatividades buenas y una medición fiable importan más que el volumen'],
+              ['Marca de e-commerce que crece rápido en varios países', 'Agencia o freelance con estudio creativo', 'Necesita muchos vídeos nuevos cada mes y varios idiomas'],
+            ],
+          },
+        },
+        {
+          title: 'Tabla de decisión',
+          table: {
+            headers: ['Pregunta', 'Apunta a freelance', 'Apunta a agencia'],
+            rows: [
+              ['¿Cuántas creatividades nuevas necesitas al mes?', 'Unas pocas', 'Decenas'],
+              ['¿Puedes aportar fotos o vídeos de tu negocio?', 'Sí', 'No'],
+              ['¿Cuántos mercados e idiomas?', 'Uno o dos', 'Muchos'],
+              ['¿Es importante el contacto directo con el especialista?', 'Mucho', 'Menos'],
+              ['Presupuesto mensual en anuncios', 'Pequeño a medio', 'Grande'],
+            ],
+          },
+        },
+        {
+          title: 'Preguntas que debes hacer antes de contratar',
+          numbered: [
+            '¿El Business Manager, la cuenta publicitaria, el píxel y las audiencias estarán a mi nombre?',
+            '¿Quién creará los anuncios, cuántos al mes y de quién serán?',
+            '¿Cómo vas a configurar y verificar el píxel y la API de Conversiones?',
+            '¿Cómo presentas los resultados y cómo los comparas con mis ventas o contactos reales?',
+            '¿Cómo cobras y están incluidas las creatividades?',
+            '¿Puedes enseñarme anuncios que hayas hecho para negocios como el mío?',
+          ],
+        },
+        {
+          title: 'Cómo cambiar de proveedor sin perder tus datos',
+          numbered: [
+            'Comprueba que eres administrador del Business Manager, la cuenta publicitaria, la página y el píxel.',
+            'Si algo es del proveedor, pide el traspaso o activos nuevos a tu nombre antes de comunicar la baja.',
+            'Descarga los anuncios y creatividades que has pagado.',
+            'Añade al nuevo proveedor como socio y después retira al anterior.',
+            'Mantén el mismo píxel y las mismas audiencias para no perder el historial de aprendizaje.',
+          ],
+        },
+        {
+          title: 'Cómo trabajo yo',
+          paragraphs: [
+            'Trabajo como consultor freelance de [publicidad en Facebook e Instagram](page:facebook-ads): gestiono personalmente cada cuenta con tarifa fija mensual, todo queda en tu Business Manager y diseño los anuncios con tu material o con colaboradores cuando hace falta más producción. Para negocios en Luxemburgo, mira mi servicio de [consultor de Facebook Ads en Luxemburgo](page:luxembourg-meta). Para planificar la inversión, lee [cuánto invertir en Facebook Ads](page:guide-facebook-ads-budget).',
+          ],
+        },
+      ],
+      faq: [
+        { q: '¿Basta con un freelance para Facebook e Instagram Ads?', a: 'Sí para la mayoría de pymes, siempre que haya un plan para las creatividades: tus propias fotos y vídeos, plantillas o un diseñador colaborador.' },
+        { q: '¿Quién debe pagar a Meta los anuncios?', a: 'Tú, con tu propio método de pago en tu propia cuenta publicitaria. Al proveedor solo se le paga por su trabajo.' },
+        { q: '¿Cuántas creatividades necesito?', a: 'Varias por campaña para probar al principio, y nuevas con regularidad cuando los resultados bajan porque la audiencia ya las ha visto demasiado.' },
+        { q: '¿Puedo conservar mi píxel y mis audiencias si cambio de proveedor?', a: 'Sí, si están en tu Business Manager. Si están en el del proveedor, pide el traspaso antes de terminar el contrato.' },
       ],
     },
   },
