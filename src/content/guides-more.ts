@@ -12,7 +12,7 @@ export type MoreGuideKey =
   | 'guide-google-ads-luxembourg';
 
 export const moreGuideMeta: Record<MoreGuideKey, { service: ServiceKey; readingMinutes: number }> = {
-  'guide-agency-vs-freelance': { service: 'google-ads', readingMinutes: 5 },
+  'guide-agency-vs-freelance': { service: 'google-ads', readingMinutes: 11 },
   'guide-conversion-tracking': { service: 'google-ads', readingMinutes: 7 },
   'guide-ads-not-converting': { service: 'google-ads', readingMinutes: 6 },
   'guide-facebook-ads-budget': { service: 'facebook-ads', readingMinutes: 5 },
@@ -22,126 +22,125 @@ export const moreGuideMeta: Record<MoreGuideKey, { service: ServiceKey; readingM
 
 export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = {
   'guide-agency-vs-freelance': {
-    es: {
-      metaTitle: '¿Agencia o freelance para Google Ads? Cómo elegir | Admastr',
-      metaDescription:
-        'Agencia o consultor freelance de Google Ads: diferencias de precio, trato y riesgos, y las preguntas que debes hacer antes de contratar.',
-      title: '¿Agencia o freelance para gestionar Google Ads?',
-      summary:
-        'Un consultor freelance suele encajar mejor en pymes y negocios con una o pocas cuentas: hablas directamente con quien gestiona, la tarifa es más ajustada y las decisiones son rápidas. Una agencia tiene sentido cuando necesitas muchos perfiles a la vez (diseño, vídeo, SEO, desarrollo) o inversiones muy grandes en muchos mercados. En ambos casos, lo que más pesa es quién gestiona realmente tu cuenta, cómo se cobra y si la cuenta es tuya.',
-      sections: [
-        {
-          title: 'Las diferencias que importan',
-          table: {
-            headers: ['', 'Consultor freelance', 'Agencia'],
-            rows: [
-              ['Quién gestiona tu cuenta', 'La misma persona con la que hablas', 'A menudo un gestor junior supervisado por un responsable de cuenta'],
-              ['Cómo se cobra', 'Normalmente tarifa fija mensual', 'Tarifa fija, porcentaje de la inversión o una combinación'],
-              ['Comunicación', 'Directa, sin intermediarios', 'A través de un responsable de cuenta'],
-              ['Capacidad', 'Una persona: elige con cuidado cuántos clientes acepta', 'Equipo amplio y más servicios bajo un mismo contrato'],
-              ['Continuidad', 'Depende de una persona (vacaciones, enfermedad)', 'El equipo cubre ausencias, aunque puede haber rotación de gestores'],
-            ],
-          },
-        },
-        {
-          title: 'Cuándo encaja un freelance',
-          bullets: [
-            'Tienes una pyme, un negocio local o una tienda online con una o pocas cuentas.',
-            'Quieres hablar directamente con quien toca tus campañas.',
-            'Prefieres una tarifa fija que no suba cuando aumentas la inversión.',
-            'Necesitas a alguien especializado en Google Ads y Meta Ads, no un paquete de servicios.',
-          ],
-        },
-        {
-          title: 'Cuándo encaja una agencia',
-          bullets: [
-            'Necesitas a la vez publicidad, diseño, vídeo, SEO y desarrollo web con un único proveedor.',
-            'Gestionas inversiones muy grandes en muchos países y canales al mismo tiempo.',
-            'Tu empresa exige procesos formales de compra, varios interlocutores o cobertura permanente.',
-          ],
-        },
-        {
-          title: 'Preguntas que debes hacer antes de contratar',
-          numbered: [
-            '¿Quién gestionará mi cuenta en el día a día y qué experiencia tiene?',
-            '¿La cuenta de Google Ads estará a mi nombre, con acceso de administrador para mí?',
-            '¿Cómo se cobra: tarifa fija o porcentaje de la inversión? ¿Hay permanencia?',
-            '¿Qué métricas aparecerán en los informes y cada cuánto los recibiré?',
-            '¿Cómo se configurará y verificará el seguimiento de conversiones?',
-            '¿Puede enseñarme casos o referencias de negocios parecidos al mío?',
-          ],
-          after: [
-            'Si las respuestas son vagas, sobre todo sobre la propiedad de la cuenta y las conversiones, es una señal de alarma. Para revisar a quien ya gestiona tu cuenta, usa la [auditoría de Google Ads en 10 puntos](page:guide-google-ads-audit).',
-          ],
-        },
-        {
-          title: 'Cómo trabajo yo',
-          paragraphs: [
-            'Trabajo como consultor freelance: gestiono personalmente cada cuenta, con tarifa fija mensual, sin porcentaje sobre la inversión y sin permanencia, y la cuenta siempre es tuya. Si buscas un [especialista freelance en Google Ads](page:google-ads), la primera consulta es gratuita.',
-          ],
-        },
-      ],
-      faq: [
-        {
-          q: '¿Es más barato un freelance que una agencia?',
-          a: 'Suele serlo, porque no hay estructura ni márgenes de intermediación, pero depende del alcance. Compara el precio total y, sobre todo, quién hará el trabajo.',
-        },
-        {
-          q: '¿Puedo cambiar de agencia sin perder el historial de mi cuenta?',
-          a: 'Sí, si la cuenta de Google Ads está a tu nombre: basta con dar acceso al nuevo gestor y retirar el del anterior. Si la cuenta pertenece a la agencia, pide que te la transfiera antes de cambiar.',
-        },
-        {
-          q: '¿Qué pasa con mis campañas si el freelance se va de vacaciones?',
-          a: 'Las campañas siguen funcionando con su configuración. Pregunta cómo se organizan las ausencias y quién vigila el presupuesto durante ese tiempo.',
-        },
-      ],
-    },
     en: {
-      metaTitle: 'Google Ads Agency or Freelancer? How to Choose | Admastr',
+      metaTitle: 'Google Ads Agency vs Freelancer: How to Choose | Admastr',
       metaDescription:
-        'Google Ads agency or freelance consultant: differences in price, contact and risk, and the questions to ask before you hire.',
-      title: 'Agency or freelancer to manage your Google Ads?',
+        'Google Ads agency vs freelancer: pricing models, pros and cons, real scenarios, a decision scorecard and the contract terms to check before hiring.',
+      title: 'Google Ads agency vs freelancer: which one should you hire?',
       summary:
-        'A freelance consultant is usually the better fit for small businesses with one or a few accounts: you talk directly to the person running your campaigns, fees are leaner and decisions are quick. An agency makes sense when you need many skills at once (design, video, SEO, development) or very large budgets across many markets. Either way, what matters most is who actually manages your account, how you are charged and whether the account is yours.',
+        'A freelance Google Ads consultant is usually the better choice for small and mid-sized businesses with one or a few accounts: you talk directly to the person running your campaigns, the fee is lower and decisions are fast. An agency is the better choice when you need several skills at once (design, video, SEO, development), cover for absences, or very large budgets across many markets. In both cases, what decides results is who actually manages the account day to day, how they are paid, and whether the account and its data stay yours.',
       sections: [
         {
-          title: 'The differences that matter',
+          title: 'The short version',
           table: {
             headers: ['', 'Freelance consultant', 'Agency'],
             rows: [
-              ['Who manages your account', 'The same person you talk to', 'Often a junior manager supervised by an account lead'],
-              ['How you pay', 'Usually a flat monthly fee', 'Flat fee, percentage of ad spend or a mix'],
+              ['Who manages your account', 'The specialist you talk to', 'Often a junior manager supervised by an account lead'],
+              ['Typical pricing', 'Flat monthly fee', 'Flat fee, percentage of ad spend, or both'],
               ['Communication', 'Direct, no middlemen', 'Through an account manager'],
-              ['Capacity', 'One person: chooses carefully how many clients to take on', 'Larger team and more services under one contract'],
-              ['Continuity', 'Depends on one person (holidays, illness)', 'The team covers absences, though account managers may change'],
+              ['Scope', 'Focused: Google Ads and often Meta Ads', 'Broad: ads, design, SEO, web, video under one contract'],
+              ['Continuity', 'Depends on one person', 'Team covers holidays and illness, but staff may rotate'],
+              ['Best for', 'Small and mid-sized businesses, local services, one to a few accounts', 'Large budgets, many markets, many channels at once'],
             ],
           },
         },
         {
-          title: 'When a freelancer is the right fit',
-          bullets: [
-            'You run a small business, a local business or an online shop with one or a few accounts.',
-            'You want to talk directly to the person running your campaigns.',
-            'You prefer a flat fee that doesn’t rise when you increase ad spend.',
-            'You need a Google Ads and Meta Ads specialist, not a bundle of services.',
+          title: 'How each one charges',
+          paragraphs: [
+            'Pricing model matters as much as price, because it shapes incentives. These are the four models you will find most often:',
+          ],
+          table: {
+            headers: ['Model', 'How it works', 'What to watch'],
+            rows: [
+              ['Flat monthly fee', 'A fixed amount per month, set by scope (campaigns, markets, languages)', 'Clear and predictable; check what is included and how scope changes are priced'],
+              ['Percentage of ad spend', 'A share of what you spend on Google', 'Income grows when you spend more, not when you earn more; ask for a cap or a minimum'],
+              ['Hybrid', 'A base fee plus a percentage above a spend threshold', 'Common in agencies; make sure the thresholds are written down'],
+              ['Performance-based', 'Paid per lead or sale, sometimes with a base fee', 'Rare and hard to measure fairly; agree upfront on what counts as a lead'],
+            ],
+          },
+          after: [
+            'Setup fees for the first month (audit, tracking, campaign build) are common with both freelancers and agencies. They are reasonable as long as you know exactly what you get for them. Whatever the model, the ad budget itself should always be paid by you directly to Google, from your own account.',
           ],
         },
         {
-          title: 'When an agency is the right fit',
+          title: 'Advantages of a freelance Google Ads consultant',
           bullets: [
-            'You need advertising, design, video, SEO and web development from a single supplier.',
-            'You manage very large budgets across many countries and channels at once.',
-            'Your company requires formal procurement, several contacts or round-the-clock cover.',
+            'You talk directly to the person who touches your campaigns: no information lost between sales, account manager and specialist.',
+            'Lower overhead usually means a lower fee for the same hands-on work.',
+            'Fast decisions: a change agreed in the morning can be live the same day.',
+            'Real specialisation: most freelancers focus on a few platforms they know deeply.',
+            'Flexibility: shorter commitments and easier adjustments of scope.',
           ],
+        },
+        {
+          title: 'Disadvantages of a freelancer',
+          bullets: [
+            'Limited capacity: a good freelancer cannot take on unlimited clients, so availability may be tight.',
+            'Continuity risk during holidays or illness, unless there is a clear back-up plan.',
+            'Narrower skill set: design, video, SEO or web development may need other providers.',
+            'Quality varies a lot: without an agency brand behind them, you need to check references carefully.',
+          ],
+        },
+        {
+          title: 'Advantages of a Google Ads agency',
+          bullets: [
+            'A team with several profiles: strategists, designers, analysts, developers.',
+            'Cover for absences and processes that do not depend on one person.',
+            'One supplier for several channels, which simplifies purchasing for larger companies.',
+            'Often access to partner programmes, beta features and internal tools.',
+          ],
+        },
+        {
+          title: 'Disadvantages of an agency',
+          bullets: [
+            'The senior person who sells you the service is often not the one who manages your account.',
+            'Account managers may change, and each change means re-explaining your business.',
+            'Higher fees to cover structure, sales and management layers.',
+            'Percentage-of-spend pricing can push budget up rather than profitability.',
+            'Small accounts can get less attention than the agency’s biggest clients.',
+          ],
+        },
+        {
+          title: 'The middle ground: a freelancer with a network',
+          paragraphs: [
+            'Many experienced freelancers work with trusted partners for design, video or web development. You keep a single specialist in charge of your campaigns and strategy, and bring in other skills only when you need them. For many small businesses, this combines the best of both options.',
+          ],
+        },
+        {
+          title: 'Three typical scenarios',
+          table: {
+            headers: ['Situation', 'Usually the better fit', 'Why'],
+            rows: [
+              ['Local service business (plumber, removals, clinic) with one market and a modest budget', 'Freelancer', 'Needs close attention to search terms, calls and local targeting more than a large team'],
+              ['Online shop with several product categories and a growing budget', 'Freelancer or small agency', 'Shopping and Performance Max need solid tracking and creative assets; check feed and e-commerce experience'],
+              ['Company advertising in many countries, on many channels, with a large budget', 'Agency', 'Needs several people in parallel, formal reporting and cover at all times'],
+            ],
+          },
+        },
+        {
+          title: 'Decision scorecard',
+          paragraphs: ['Answer each question. The more answers fall in one column, the clearer your choice.'],
+          table: {
+            headers: ['Question', 'Points to a freelancer', 'Points to an agency'],
+            rows: [
+              ['How many ad accounts and markets?', 'One to a few', 'Many'],
+              ['Do you need design, video or web work every month?', 'Occasionally', 'Constantly'],
+              ['How important is talking to the person doing the work?', 'Very important', 'Less important'],
+              ['How sensitive are you to fees?', 'Very', 'Less'],
+              ['Do you need cover every day of the year?', 'No', 'Yes'],
+              ['Do you require formal procurement and several contacts?', 'No', 'Yes'],
+            ],
+          },
         },
         {
           title: 'Questions to ask before hiring',
           numbered: [
-            'Who will manage my account day to day, and what experience do they have?',
+            'Who will manage my account day to day, and what experience do they have in my industry?',
             'Will the Google Ads account be in my name, with admin access for me?',
-            'How do you charge: flat fee or percentage of ad spend? Is there a minimum term?',
-            'Which metrics will the reports include, and how often will I get them?',
+            'How do you charge, what is included, and is there a minimum term or notice period?',
             'How will conversion tracking be set up and verified?',
+            'Which metrics will the reports include, and how often will I get them?',
+            'What happens to the campaigns if you are unavailable?',
             'Can you show me cases or references from businesses like mine?',
           ],
           after: [
@@ -149,9 +148,29 @@ export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = 
           ],
         },
         {
+          title: 'What the contract should say',
+          bullets: [
+            'The Google Ads account, its data and the conversion tracking belong to you.',
+            'Fees, what they include and how changes of scope are priced.',
+            'Minimum term (if any), notice period and what happens on exit.',
+            'Report frequency and the metrics covered.',
+            'Who owns the ads, images and texts created for you once they are paid for.',
+          ],
+        },
+        {
+          title: 'How to switch provider without losing data',
+          numbered: [
+            'Make sure you have admin access to the Google Ads account (and to Google Analytics and Tag Manager).',
+            'If the account belongs to your current provider, ask them to transfer it or link it to your own manager account before giving notice.',
+            'Give the new freelancer or agency access, and only then remove the previous one.',
+            'Ask for a quick handover: what was tested, what works, and any pending changes.',
+            'Let the new manager audit the account before making big changes, so history and learning are not thrown away.',
+          ],
+        },
+        {
           title: 'How I work',
           paragraphs: [
-            'I work as a freelance consultant: I personally manage every account, on a flat monthly fee, with no percentage of ad spend and no long-term contract, and the account is always yours. If you are looking for a [freelance Google Ads specialist](page:google-ads), the first consultation is free.',
+            'I work as a freelance consultant: I personally manage every account, on a flat monthly fee, with no percentage of ad spend and no long-term contract, and the account is always yours. If you are looking for a [freelance Google Ads specialist](page:google-ads), the first consultation is free, and you can start with a [free Google Ads audit](page:audit).',
           ],
         },
       ],
@@ -161,61 +180,140 @@ export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = 
           a: 'Usually, because there is no overhead or intermediary margin, but it depends on scope. Compare the total price and, above all, who will actually do the work.',
         },
         {
+          q: 'Is a freelancer riskier than an agency?',
+          a: 'The main risk is continuity. It is reduced if the account is in your name, tracking is documented and the freelancer has a back-up plan for absences.',
+        },
+        {
           q: 'Can I change agency without losing my account history?',
           a: 'Yes, if the Google Ads account is in your name: just give the new manager access and remove the previous one. If the agency owns the account, ask them to transfer it before you switch.',
         },
         {
-          q: 'What happens to my campaigns when the freelancer is on holiday?',
-          a: 'Campaigns keep running with their settings. Ask how absences are handled and who watches the budget in the meantime.',
+          q: 'Should I manage Google Ads myself instead?',
+          a: 'It is possible with a small budget and time to learn, but setup mistakes are paid for in wasted clicks. Many businesses start with a professional setup and then decide whether to continue alone.',
+        },
+        {
+          q: 'How long should I give a new provider before judging results?',
+          a: 'Usually around three months: the first weeks are spent on tracking, structure and learning. Improvements in the cost per lead should be visible by then.',
         },
       ],
     },
     fr: {
       metaTitle: 'Agence ou freelance Google Ads ? Comment choisir | Admastr',
       metaDescription:
-        'Agence ou consultant freelance Google Ads : différences de prix, de suivi et de risques, et les questions à poser avant de signer.',
-      title: 'Agence ou freelance pour gérer Google Ads ?',
+        'Agence ou freelance Google Ads : modèles de prix, avantages et inconvénients, cas types, grille de décision et clauses de contrat à vérifier.',
+      title: 'Agence ou freelance Google Ads : qui choisir ?',
       summary:
-        'Un consultant freelance convient généralement mieux aux PME et aux entreprises qui ont un ou quelques comptes : vous parlez directement à la personne qui gère vos campagnes, le tarif est plus serré et les décisions sont rapides. Une agence a du sens si vous avez besoin de nombreux profils en même temps (graphisme, vidéo, SEO, développement) ou de très gros budgets sur de nombreux marchés. Dans les deux cas, l’essentiel est de savoir qui gère réellement votre compte, comment vous êtes facturé et si le compte vous appartient.',
+        'Un consultant Google Ads freelance est généralement le meilleur choix pour les PME qui ont un ou quelques comptes : vous parlez directement à la personne qui gère vos campagnes, le tarif est plus bas et les décisions sont rapides. Une agence est préférable si vous avez besoin de plusieurs compétences à la fois (graphisme, vidéo, SEO, développement), d’une continuité garantie ou de très gros budgets sur de nombreux marchés. Dans tous les cas, ce qui fait les résultats, c’est qui gère réellement le compte au quotidien, comment il est rémunéré et si le compte et ses données restent à vous.',
       sections: [
         {
-          title: 'Les différences qui comptent',
+          title: 'L’essentiel en un tableau',
           table: {
             headers: ['', 'Consultant freelance', 'Agence'],
             rows: [
-              ['Qui gère votre compte', 'La personne avec qui vous parlez', 'Souvent un chargé de compte junior supervisé par un responsable'],
-              ['Mode de facturation', 'En général un forfait mensuel fixe', 'Forfait, pourcentage du budget ou les deux'],
+              ['Qui gère votre compte', 'Le spécialiste avec qui vous parlez', 'Souvent un chargé de compte junior supervisé'],
+              ['Tarification habituelle', 'Forfait mensuel fixe', 'Forfait, pourcentage du budget ou les deux'],
               ['Communication', 'Directe, sans intermédiaire', 'Via un chargé de clientèle'],
-              ['Capacité', 'Une personne : elle choisit avec soin combien de clients elle accepte', 'Équipe plus large et davantage de services dans un même contrat'],
-              ['Continuité', 'Dépend d’une personne (congés, maladie)', 'L’équipe couvre les absences, mais les interlocuteurs peuvent changer'],
+              ['Périmètre', 'Ciblé : Google Ads et souvent Meta Ads', 'Large : publicité, graphisme, SEO, web, vidéo'],
+              ['Continuité', 'Dépend d’une personne', 'L’équipe couvre les absences, mais les interlocuteurs changent'],
+              ['Idéal pour', 'PME, services locaux, un ou quelques comptes', 'Gros budgets, nombreux marchés et canaux'],
             ],
           },
         },
         {
-          title: 'Quand choisir un freelance',
-          bullets: [
-            'Vous êtes une PME, un commerce local ou une boutique en ligne avec un ou quelques comptes.',
-            'Vous voulez parler directement à la personne qui gère vos campagnes.',
-            'Vous préférez un forfait fixe qui n’augmente pas quand vous augmentez le budget.',
-            'Vous cherchez un spécialiste Google Ads et Meta Ads, pas un ensemble de services.',
+          title: 'Comment chacun facture',
+          paragraphs: ['Le mode de rémunération compte autant que le prix, car il oriente les intérêts. Voici les quatre modèles les plus courants :'],
+          table: {
+            headers: ['Modèle', 'Fonctionnement', 'À surveiller'],
+            rows: [
+              ['Forfait mensuel fixe', 'Un montant fixe selon le périmètre (campagnes, marchés, langues)', 'Clair et prévisible ; vérifiez ce qui est inclus'],
+              ['Pourcentage du budget', 'Une part de ce que vous dépensez sur Google', 'Les revenus augmentent quand vous dépensez plus, pas quand vous gagnez plus'],
+              ['Hybride', 'Un forfait de base plus un pourcentage au-delà d’un seuil', 'Fréquent en agence ; faites préciser les seuils par écrit'],
+              ['À la performance', 'Payé au contact ou à la vente, parfois avec un forfait', 'Rare et difficile à mesurer ; définissez ce qu’est un contact valable'],
+            ],
+          },
+          after: [
+            'Des frais de mise en place le premier mois (audit, suivi, création des campagnes) sont courants chez les freelances comme en agence ; ils sont raisonnables si vous savez exactement ce qu’ils couvrent. Dans tous les cas, le budget publicitaire doit être payé par vous directement à Google, depuis votre propre compte.',
           ],
         },
         {
-          title: 'Quand choisir une agence',
+          title: 'Avantages d’un consultant Google Ads freelance',
           bullets: [
-            'Vous avez besoin à la fois de publicité, de graphisme, de vidéo, de SEO et de développement avec un seul prestataire.',
-            'Vous gérez de très gros budgets sur de nombreux pays et canaux en même temps.',
-            'Votre entreprise impose des achats formalisés, plusieurs interlocuteurs ou une couverture permanente.',
+            'Vous parlez directement à la personne qui gère vos campagnes : aucune perte d’information entre commercial, chargé de compte et spécialiste.',
+            'Moins de structure, donc en général un tarif plus bas pour le même travail.',
+            'Décisions rapides : un changement validé le matin peut être en ligne le jour même.',
+            'Une vraie spécialisation sur quelques plateformes maîtrisées en profondeur.',
+            'Souplesse : engagements plus courts et périmètre facile à ajuster.',
           ],
+        },
+        {
+          title: 'Inconvénients d’un freelance',
+          bullets: [
+            'Capacité limitée : un bon freelance ne peut pas accepter un nombre illimité de clients.',
+            'Risque de continuité pendant les congés ou en cas de maladie, sans plan de secours.',
+            'Compétences plus ciblées : graphisme, vidéo, SEO ou web peuvent nécessiter d’autres prestataires.',
+            'Qualité très variable : vérifiez soigneusement les références.',
+          ],
+        },
+        {
+          title: 'Avantages d’une agence Google Ads',
+          bullets: [
+            'Une équipe aux profils variés : stratèges, graphistes, analystes, développeurs.',
+            'Continuité pendant les absences et processus qui ne reposent pas sur une seule personne.',
+            'Un seul fournisseur pour plusieurs canaux, plus simple pour les grandes entreprises.',
+            'Souvent un accès à des programmes partenaires, des bêtas et des outils internes.',
+          ],
+        },
+        {
+          title: 'Inconvénients d’une agence',
+          bullets: [
+            'La personne expérimentée qui vous vend le service n’est souvent pas celle qui gère votre compte.',
+            'Les interlocuteurs changent, et chaque changement oblige à réexpliquer votre activité.',
+            'Des tarifs plus élevés pour financer la structure et les couches de management.',
+            'La facturation au pourcentage peut pousser à augmenter le budget plutôt que la rentabilité.',
+            'Les petits comptes reçoivent parfois moins d’attention que les plus gros clients.',
+          ],
+        },
+        {
+          title: 'L’entre-deux : un freelance avec un réseau',
+          paragraphs: [
+            'Beaucoup de freelances expérimentés travaillent avec des partenaires de confiance pour le graphisme, la vidéo ou le web. Vous gardez un seul spécialiste aux commandes de vos campagnes et de la stratégie, et vous faites appel aux autres compétences seulement quand c’est utile. Pour beaucoup de PME, c’est le meilleur des deux mondes.',
+          ],
+        },
+        {
+          title: 'Trois situations types',
+          table: {
+            headers: ['Situation', 'Le plus adapté', 'Pourquoi'],
+            rows: [
+              ['Entreprise de services locale (plombier, déménagement, cabinet) sur un marché, budget modéré', 'Freelance', 'A besoin d’un suivi fin des recherches, des appels et du ciblage local plus que d’une grande équipe'],
+              ['Boutique en ligne avec plusieurs catégories et un budget en croissance', 'Freelance ou petite agence', 'Shopping et Performance Max demandent un bon suivi et des créations ; vérifiez l’expérience e-commerce'],
+              ['Entreprise présente dans de nombreux pays et canaux, avec un gros budget', 'Agence', 'A besoin de plusieurs personnes en parallèle, de reporting formel et d’une couverture permanente'],
+            ],
+          },
+        },
+        {
+          title: 'Grille de décision',
+          paragraphs: ['Répondez à chaque question : plus vos réponses tombent dans une colonne, plus le choix est clair.'],
+          table: {
+            headers: ['Question', 'Plutôt freelance', 'Plutôt agence'],
+            rows: [
+              ['Combien de comptes et de marchés ?', 'Un ou quelques-uns', 'Beaucoup'],
+              ['Besoin de graphisme, vidéo ou web chaque mois ?', 'Ponctuellement', 'En permanence'],
+              ['Parler à la personne qui fait le travail est-il important ?', 'Très important', 'Moins important'],
+              ['Sensibilité au coût des honoraires ?', 'Forte', 'Moindre'],
+              ['Besoin d’une couverture tous les jours de l’année ?', 'Non', 'Oui'],
+              ['Achats formalisés et plusieurs interlocuteurs ?', 'Non', 'Oui'],
+            ],
+          },
         },
         {
           title: 'Les questions à poser avant de signer',
           numbered: [
-            'Qui gérera mon compte au quotidien, et avec quelle expérience ?',
+            'Qui gérera mon compte au quotidien, et avec quelle expérience dans mon secteur ?',
             'Le compte Google Ads sera-t-il à mon nom, avec un accès administrateur pour moi ?',
-            'Comment facturez-vous : forfait ou pourcentage du budget ? Y a-t-il un engagement ?',
-            'Quels indicateurs contiendront les rapports, et à quelle fréquence ?',
+            'Comment facturez-vous, qu’est-ce qui est inclus, y a-t-il une durée minimale ou un préavis ?',
             'Comment le suivi des conversions sera-t-il mis en place et vérifié ?',
+            'Quels indicateurs contiendront les rapports, et à quelle fréquence ?',
+            'Que deviennent les campagnes si vous êtes indisponible ?',
             'Pouvez-vous me montrer des cas ou des références d’entreprises comme la mienne ?',
           ],
           after: [
@@ -223,25 +321,196 @@ export const moreGuides: Record<MoreGuideKey, Record<Language, GuideContent>> = 
           ],
         },
         {
+          title: 'Ce que doit prévoir le contrat',
+          bullets: [
+            'Le compte Google Ads, ses données et le suivi des conversions vous appartiennent.',
+            'Les honoraires, ce qu’ils incluent et le prix des changements de périmètre.',
+            'La durée minimale éventuelle, le préavis et ce qui se passe à la sortie.',
+            'La fréquence des rapports et les indicateurs couverts.',
+            'À qui appartiennent les annonces, images et textes créés pour vous une fois payés.',
+          ],
+        },
+        {
+          title: 'Changer de prestataire sans perdre de données',
+          numbered: [
+            'Vérifiez que vous avez un accès administrateur au compte Google Ads (ainsi qu’à Google Analytics et Tag Manager).',
+            'Si le compte appartient à votre prestataire actuel, demandez son transfert avant de donner votre préavis.',
+            'Donnez l’accès au nouveau freelance ou à la nouvelle agence, puis seulement ensuite retirez l’ancien.',
+            'Demandez une passation rapide : ce qui a été testé, ce qui fonctionne, les changements en cours.',
+            'Laissez le nouveau prestataire auditer le compte avant les grands changements, pour ne pas perdre l’historique ni l’apprentissage.',
+          ],
+        },
+        {
           title: 'Ma façon de travailler',
           paragraphs: [
-            'Je travaille en consultant freelance : je gère personnellement chaque compte, au forfait mensuel fixe, sans pourcentage sur le budget et sans engagement, et le compte vous appartient toujours. Si vous cherchez un [spécialiste Google Ads freelance](page:google-ads), la première consultation est gratuite.',
+            'Je travaille en consultant freelance : je gère personnellement chaque compte, au forfait mensuel fixe, sans pourcentage sur le budget et sans engagement, et le compte vous appartient toujours. Si vous cherchez un [spécialiste Google Ads freelance](page:google-ads), la première consultation est gratuite, et vous pouvez commencer par un [audit Google Ads gratuit](page:audit).',
           ],
         },
       ],
       faq: [
+        { q: 'Un freelance est-il moins cher qu’une agence ?', a: 'Souvent, car il n’y a ni structure ni marge d’intermédiaire, mais cela dépend du périmètre. Comparez le prix total et surtout qui fera réellement le travail.' },
+        { q: 'Un freelance est-il plus risqué qu’une agence ?', a: 'Le principal risque est la continuité. Il diminue si le compte est à votre nom, si le suivi est documenté et si le freelance a un plan de secours pour ses absences.' },
+        { q: 'Puis-je changer d’agence sans perdre l’historique de mon compte ?', a: 'Oui, si le compte Google Ads est à votre nom : il suffit de donner l’accès au nouveau prestataire et de retirer l’ancien. Sinon, demandez son transfert avant de changer.' },
+        { q: 'Vaut-il mieux gérer Google Ads soi-même ?', a: 'C’est possible avec un petit budget et du temps pour apprendre, mais les erreurs de paramétrage se paient en clics inutiles. Beaucoup d’entreprises commencent par une mise en place professionnelle, puis décident de continuer seules ou non.' },
+        { q: 'Combien de temps laisser à un nouveau prestataire avant de juger ?', a: 'En général environ trois mois : les premières semaines servent au suivi, à la structure et à l’apprentissage. Le coût par contact doit s’améliorer d’ici là.' },
+      ],
+    },
+    es: {
+      metaTitle: '¿Agencia o freelance para Google Ads? Cómo elegir | Admastr',
+      metaDescription:
+        'Agencia o freelance de Google Ads: modelos de precio, ventajas e inconvenientes, casos tipo, tabla de decisión y qué revisar en el contrato.',
+      title: '¿Agencia o freelance para gestionar Google Ads?',
+      summary:
+        'Un consultor freelance de Google Ads suele ser la mejor opción para pymes con una o pocas cuentas: hablas directamente con quien gestiona tus campañas, la tarifa es más baja y las decisiones son rápidas. Una agencia encaja mejor si necesitas varios perfiles a la vez (diseño, vídeo, SEO, desarrollo), cobertura garantizada o presupuestos muy grandes en muchos mercados. En ambos casos, lo que decide los resultados es quién gestiona de verdad la cuenta cada día, cómo cobra y si la cuenta y sus datos siguen siendo tuyos.',
+      sections: [
         {
-          q: 'Un freelance est-il moins cher qu’une agence ?',
-          a: 'Souvent, car il n’y a ni structure ni marge d’intermédiaire, mais cela dépend du périmètre. Comparez le prix total et surtout qui fera réellement le travail.',
+          title: 'Resumen en una tabla',
+          table: {
+            headers: ['', 'Consultor freelance', 'Agencia'],
+            rows: [
+              ['Quién gestiona tu cuenta', 'El especialista con el que hablas', 'A menudo un gestor junior supervisado'],
+              ['Cómo cobra normalmente', 'Tarifa fija mensual', 'Tarifa fija, porcentaje de la inversión o ambas'],
+              ['Comunicación', 'Directa, sin intermediarios', 'A través de un responsable de cuenta'],
+              ['Alcance', 'Enfocado: Google Ads y a menudo Meta Ads', 'Amplio: publicidad, diseño, SEO, web, vídeo'],
+              ['Continuidad', 'Depende de una persona', 'El equipo cubre ausencias, pero los interlocutores cambian'],
+              ['Ideal para', 'Pymes, servicios locales, una o pocas cuentas', 'Grandes presupuestos, muchos mercados y canales'],
+            ],
+          },
         },
         {
-          q: 'Puis-je changer d’agence sans perdre l’historique de mon compte ?',
-          a: 'Oui, si le compte Google Ads est à votre nom : il suffit de donner l’accès au nouveau prestataire et de retirer celui de l’ancien. Si le compte appartient à l’agence, demandez son transfert avant de changer.',
+          title: 'Cómo cobra cada uno',
+          paragraphs: ['El modelo de pago importa tanto como el precio, porque marca los incentivos. Estos son los cuatro modelos más habituales:'],
+          table: {
+            headers: ['Modelo', 'Cómo funciona', 'Qué vigilar'],
+            rows: [
+              ['Tarifa fija mensual', 'Un importe fijo según el alcance (campañas, mercados, idiomas)', 'Claro y previsible; revisa qué incluye'],
+              ['Porcentaje de la inversión', 'Una parte de lo que gastas en Google', 'Los ingresos suben cuando gastas más, no cuando ganas más'],
+              ['Híbrido', 'Una tarifa base más un porcentaje a partir de un umbral', 'Habitual en agencias; pide los umbrales por escrito'],
+              ['Por resultados', 'Pago por contacto o venta, a veces con una base fija', 'Poco común y difícil de medir; define qué cuenta como contacto'],
+            ],
+          },
+          after: [
+            'Los costes de puesta en marcha del primer mes (auditoría, seguimiento, creación de campañas) son habituales tanto en freelances como en agencias; son razonables si sabes exactamente qué incluyen. En cualquier caso, la inversión en anuncios debes pagarla tú directamente a Google, desde tu propia cuenta.',
+          ],
         },
         {
-          q: 'Que deviennent mes campagnes quand le freelance est en congés ?',
-          a: 'Les campagnes continuent de tourner avec leurs réglages. Demandez comment les absences sont organisées et qui surveille le budget pendant ce temps.',
+          title: 'Ventajas de un consultor freelance de Google Ads',
+          bullets: [
+            'Hablas directamente con quien toca tus campañas: no se pierde información entre comercial, responsable de cuenta y especialista.',
+            'Menos estructura, así que normalmente una tarifa más baja por el mismo trabajo.',
+            'Decisiones rápidas: un cambio acordado por la mañana puede estar activo ese mismo día.',
+            'Especialización real en pocas plataformas que domina a fondo.',
+            'Flexibilidad: compromisos más cortos y alcance fácil de ajustar.',
+          ],
         },
+        {
+          title: 'Inconvenientes de un freelance',
+          bullets: [
+            'Capacidad limitada: un buen freelance no puede aceptar clientes ilimitados.',
+            'Riesgo de continuidad en vacaciones o enfermedad si no hay un plan de respaldo.',
+            'Perfil más acotado: diseño, vídeo, SEO o web pueden requerir otros proveedores.',
+            'La calidad varía mucho: revisa bien las referencias.',
+          ],
+        },
+        {
+          title: 'Ventajas de una agencia de Google Ads',
+          bullets: [
+            'Un equipo con perfiles variados: estrategas, diseñadores, analistas, desarrolladores.',
+            'Cobertura en las ausencias y procesos que no dependen de una sola persona.',
+            'Un único proveedor para varios canales, más sencillo para empresas grandes.',
+            'A menudo acceso a programas de partners, betas y herramientas propias.',
+          ],
+        },
+        {
+          title: 'Inconvenientes de una agencia',
+          bullets: [
+            'La persona experta que te vende el servicio no suele ser la que gestiona tu cuenta.',
+            'Los gestores cambian, y cada cambio obliga a volver a explicar tu negocio.',
+            'Tarifas más altas para cubrir estructura, comerciales y mandos intermedios.',
+            'Cobrar por porcentaje puede empujar a subir el presupuesto en lugar de la rentabilidad.',
+            'Las cuentas pequeñas pueden recibir menos atención que los grandes clientes.',
+          ],
+        },
+        {
+          title: 'El término medio: un freelance con red de colaboradores',
+          paragraphs: [
+            'Muchos freelances con experiencia trabajan con colaboradores de confianza para diseño, vídeo o web. Mantienes a un solo especialista al mando de tus campañas y de la estrategia, y sumas otros perfiles solo cuando hacen falta. Para muchas pymes, combina lo mejor de ambas opciones.',
+          ],
+        },
+        {
+          title: 'Tres situaciones típicas',
+          table: {
+            headers: ['Situación', 'Suele encajar mejor', 'Por qué'],
+            rows: [
+              ['Negocio de servicios local (fontanero, mudanzas, clínica) en un mercado y con presupuesto moderado', 'Freelance', 'Necesita control fino de búsquedas, llamadas y segmentación local más que un gran equipo'],
+              ['Tienda online con varias categorías y presupuesto creciente', 'Freelance o agencia pequeña', 'Shopping y Performance Max exigen buen seguimiento y creatividades; revisa la experiencia en e-commerce'],
+              ['Empresa en muchos países y canales con un gran presupuesto', 'Agencia', 'Necesita varias personas en paralelo, informes formales y cobertura permanente'],
+            ],
+          },
+        },
+        {
+          title: 'Tabla de decisión',
+          paragraphs: ['Responde cada pregunta: cuantas más respuestas caigan en una columna, más clara será la elección.'],
+          table: {
+            headers: ['Pregunta', 'Apunta a freelance', 'Apunta a agencia'],
+            rows: [
+              ['¿Cuántas cuentas y mercados?', 'Una o pocas', 'Muchas'],
+              ['¿Necesitas diseño, vídeo o web cada mes?', 'De vez en cuando', 'Constantemente'],
+              ['¿Es importante hablar con quien hace el trabajo?', 'Muy importante', 'Menos importante'],
+              ['¿Te preocupa el coste de los honorarios?', 'Mucho', 'Menos'],
+              ['¿Necesitas cobertura todos los días del año?', 'No', 'Sí'],
+              ['¿Compras formales y varios interlocutores?', 'No', 'Sí'],
+            ],
+          },
+        },
+        {
+          title: 'Preguntas que debes hacer antes de contratar',
+          numbered: [
+            '¿Quién gestionará mi cuenta en el día a día y qué experiencia tiene en mi sector?',
+            '¿La cuenta de Google Ads estará a mi nombre, con acceso de administrador para mí?',
+            '¿Cómo cobras, qué incluye y hay permanencia o preaviso?',
+            '¿Cómo se configurará y verificará el seguimiento de conversiones?',
+            '¿Qué métricas tendrán los informes y cada cuánto los recibiré?',
+            '¿Qué pasa con las campañas si no estás disponible?',
+            '¿Puedes enseñarme casos o referencias de negocios parecidos al mío?',
+          ],
+          after: [
+            'Si las respuestas son vagas, sobre todo sobre la propiedad de la cuenta y las conversiones, es una señal de alarma. Para revisar a quien ya gestiona tu cuenta, usa la [auditoría de Google Ads en 10 puntos](page:guide-google-ads-audit).',
+          ],
+        },
+        {
+          title: 'Qué debe incluir el contrato',
+          bullets: [
+            'Que la cuenta de Google Ads, sus datos y el seguimiento de conversiones son tuyos.',
+            'Los honorarios, qué incluyen y cómo se cobran los cambios de alcance.',
+            'La permanencia (si la hay), el preaviso y qué ocurre al terminar.',
+            'La frecuencia de los informes y las métricas incluidas.',
+            'De quién son los anuncios, imágenes y textos creados para ti una vez pagados.',
+          ],
+        },
+        {
+          title: 'Cómo cambiar de proveedor sin perder datos',
+          numbered: [
+            'Asegúrate de tener acceso de administrador a la cuenta de Google Ads (y a Google Analytics y Tag Manager).',
+            'Si la cuenta pertenece a tu proveedor actual, pide que te la transfiera antes de comunicarle la baja.',
+            'Da acceso al nuevo freelance o agencia, y solo después retira el del anterior.',
+            'Pide un traspaso breve: qué se ha probado, qué funciona y qué cambios hay pendientes.',
+            'Deja que el nuevo gestor audite la cuenta antes de hacer grandes cambios, para no perder el historial ni el aprendizaje.',
+          ],
+        },
+        {
+          title: 'Cómo trabajo yo',
+          paragraphs: [
+            'Trabajo como consultor freelance: gestiono personalmente cada cuenta, con tarifa fija mensual, sin porcentaje sobre la inversión y sin permanencia, y la cuenta siempre es tuya. Si buscas un [especialista freelance en Google Ads](page:google-ads), la primera consulta es gratuita, y puedes empezar con una [auditoría de Google Ads gratis](page:audit).',
+          ],
+        },
+      ],
+      faq: [
+        { q: '¿Es más barato un freelance que una agencia?', a: 'Suele serlo, porque no hay estructura ni márgenes de intermediación, pero depende del alcance. Compara el precio total y, sobre todo, quién hará el trabajo.' },
+        { q: '¿Es más arriesgado un freelance que una agencia?', a: 'El principal riesgo es la continuidad. Se reduce si la cuenta está a tu nombre, el seguimiento está documentado y el freelance tiene un plan para sus ausencias.' },
+        { q: '¿Puedo cambiar de agencia sin perder el historial de mi cuenta?', a: 'Sí, si la cuenta de Google Ads está a tu nombre: basta con dar acceso al nuevo gestor y retirar el del anterior. Si no, pide que te la transfieran antes de cambiar.' },
+        { q: '¿Y si gestiono Google Ads yo mismo?', a: 'Es posible con poco presupuesto y tiempo para aprender, pero los errores de configuración se pagan en clics inútiles. Muchas empresas empiezan con una puesta en marcha profesional y luego deciden si siguen solas.' },
+        { q: '¿Cuánto tiempo dar a un nuevo proveedor antes de juzgar?', a: 'Normalmente unos tres meses: las primeras semanas se dedican al seguimiento, la estructura y el aprendizaje. Para entonces el coste por contacto debería mejorar.' },
       ],
     },
   },
