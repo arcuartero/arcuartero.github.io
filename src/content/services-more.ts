@@ -43,7 +43,7 @@ const META_METRICS = {
 export const moreServices: Record<MoreServiceKey, Record<Language, ServiceContent>> = {
   luxembourg: {
     fr: {
-      metaTitle: 'Consultant Google Ads au Luxembourg | Admastr',
+      metaTitle: 'Agence ou consultant Google Ads au Luxembourg | Admastr',
       metaDescription:
         'Consultant Google Ads freelance à Dippach : campagnes pour le Luxembourg et la Grande Région. Forfait fixe, sans engagement.',
       name: 'Consultant Google Ads au Luxembourg',
@@ -51,7 +51,7 @@ export const moreServices: Record<MoreServiceKey, Record<Language, ServiceConten
       h1: 'Consultant Google Ads au Luxembourg',
       intro: [
         'Je suis Alberto Rodríguez Cuartero, consultant Google Ads et Facebook Ads freelance, basé à Dippach. J’aide les entreprises du Luxembourg et de la Grande Région à trouver des clients grâce à des campagnes rentables et bien mesurées.',
-        'Le marché luxembourgeois est petit, multilingue et ouvert aux frontaliers : chaque clic compte. Je construis des campagnes par langue et par zone, je mesure chaque contact et j’optimise en continu. Vous travaillez directement avec moi, au forfait mensuel et sans engagement.',
+        'Vous cherchez une agence Google Ads au Luxembourg ? Je vous propose une alternative plus directe : le travail d’un spécialiste, sans intermédiaire ni frais d’agence. Le marché luxembourgeois est petit, multilingue et ouvert aux frontaliers : chaque clic compte. Je construis des campagnes par langue et par zone, je mesure chaque contact et j’optimise en continu. Vous travaillez directement avec moi, au forfait mensuel et sans engagement.',
       ],
       sections: [
         {
@@ -95,6 +95,7 @@ export const moreServices: Record<MoreServiceKey, Record<Language, ServiceConten
       resultsIntro: 'Améliorations moyennes obtenues sur les comptes Google Ads que je gère :',
       metrics: GOOGLE_METRICS.fr,
       faq: [
+        { q: 'Êtes-vous une agence Google Ads ?', a: 'Non, je suis consultant freelance. Vous avez les mêmes compétences qu’en agence, mais vous parlez directement avec la personne qui gère vos campagnes.' },
         { q: 'Travaillez-vous avec des entreprises de toute la Grande Région ?', a: 'Oui. Je suis basé à Dippach et je gère des campagnes pour le Luxembourg ainsi que pour les zones frontalières de France, de Belgique et d’Allemagne.' },
         { q: 'Dans quelles langues pouvez-vous créer les campagnes ?', a: 'En français, en anglais et en espagnol. Pour l’allemand ou le luxembourgeois, je peux travailler avec vos textes ou ceux d’un traducteur.' },
         { q: 'Peut-on se rencontrer en personne ?', a: 'Oui, au Luxembourg, ou en visioconférence si vous préférez. La première consultation de 30 minutes est gratuite.' },
@@ -102,7 +103,7 @@ export const moreServices: Record<MoreServiceKey, Record<Language, ServiceConten
       ],
     },
     es: {
-      metaTitle: 'Consultor de Google Ads en Luxemburgo | Admastr',
+      metaTitle: 'Agencia o consultor de Google Ads en Luxemburgo | Admastr',
       metaDescription:
         'Consultor freelance de Google Ads en Dippach: campañas para Luxemburgo y la Gran Región. Tarifa fija, sin permanencia.',
       name: 'Consultor de Google Ads en Luxemburgo',
@@ -161,7 +162,7 @@ export const moreServices: Record<MoreServiceKey, Record<Language, ServiceConten
       ],
     },
     en: {
-      metaTitle: 'Google Ads Consultant in Luxembourg | Admastr',
+      metaTitle: 'Google Ads Agency or Consultant in Luxembourg | Admastr',
       metaDescription:
         'Freelance Google Ads consultant in Dippach: campaigns for Luxembourg and the Greater Region. Flat fee, no contract.',
       name: 'Google Ads consultant in Luxembourg',
@@ -369,7 +370,7 @@ export const moreServices: Record<MoreServiceKey, Record<Language, ServiceConten
   },
   'luxembourg-meta': {
     fr: {
-      metaTitle: 'Consultant Facebook Ads au Luxembourg | Admastr',
+      metaTitle: 'Agence ou consultant Facebook Ads au Luxembourg | Admastr',
       metaDescription:
         'Consultant Facebook et Instagram Ads à Dippach : campagnes Meta pour le Luxembourg et la Grande Région. Forfait fixe.',
       name: 'Consultant Facebook Ads au Luxembourg',
@@ -377,7 +378,7 @@ export const moreServices: Record<MoreServiceKey, Record<Language, ServiceConten
       h1: 'Consultant Facebook Ads et Instagram Ads au Luxembourg',
       intro: [
         'Je suis Alberto Rodríguez Cuartero, consultant Facebook Ads et Google Ads freelance, basé à Dippach. Je crée et gère des campagnes Facebook et Instagram pour les entreprises du Luxembourg et de la Grande Région.',
-        'Au Luxembourg, votre public parle plusieurs langues et beaucoup de clients vivent de l’autre côté de la frontière. Je construis des audiences et des publicités adaptées à chaque langue et à chaque zone, je mesure chaque contact et j’optimise en continu. Vous travaillez directement avec moi, au forfait mensuel et sans engagement.',
+        'Vous cherchez une agence Facebook Ads au Luxembourg ? Je vous propose une alternative plus directe, sans intermédiaire ni frais d’agence. Au Luxembourg, votre public parle plusieurs langues et beaucoup de clients vivent de l’autre côté de la frontière. Je construis des audiences et des publicités adaptées à chaque langue et à chaque zone, je mesure chaque contact et j’optimise en continu. Vous travaillez directement avec moi, au forfait mensuel et sans engagement.',
       ],
       sections: [
         {
@@ -421,6 +422,7 @@ export const moreServices: Record<MoreServiceKey, Record<Language, ServiceConten
       resultsIntro: 'Améliorations moyennes obtenues sur les comptes Meta Ads que je gère :',
       metrics: META_METRICS.fr,
       faq: [
+        { q: 'Êtes-vous une agence Facebook Ads ?', a: 'Non, je suis consultant freelance : vous travaillez directement avec la personne qui gère vos campagnes.' },
         { q: 'Gérez-vous aussi Instagram Ads ?', a: 'Oui. Facebook et Instagram se gèrent depuis le même Gestionnaire de publicités Meta : vos campagnes peuvent être diffusées sur les deux réseaux.' },
         { q: 'Dans quelles langues pouvez-vous créer les publicités ?', a: 'En français, en anglais et en espagnol. Pour l’allemand, le luxembourgeois ou le portugais, je peux travailler avec vos textes ou ceux d’un traducteur.' },
         { q: 'Quel budget faut-il pour Facebook Ads au Luxembourg ?', a: 'Cela dépend de votre secteur et de votre objectif. À titre indicatif, environ 300 € par mois suffisent pour démarrer avec une campagne bien ciblée.' },
@@ -428,7 +430,7 @@ export const moreServices: Record<MoreServiceKey, Record<Language, ServiceConten
       ],
     },
     es: {
-      metaTitle: 'Consultor de Facebook Ads en Luxemburgo | Admastr',
+      metaTitle: 'Agencia o consultor de Facebook Ads en Luxemburgo | Admastr',
       metaDescription:
         'Consultor freelance de Facebook e Instagram Ads en Dippach: campañas de Meta para Luxemburgo y la Gran Región. Tarifa fija, sin permanencia.',
       name: 'Consultor de Facebook Ads en Luxemburgo',
@@ -487,7 +489,7 @@ export const moreServices: Record<MoreServiceKey, Record<Language, ServiceConten
       ],
     },
     en: {
-      metaTitle: 'Facebook Ads Consultant in Luxembourg | Admastr',
+      metaTitle: 'Facebook Ads Agency or Consultant in Luxembourg | Admastr',
       metaDescription:
         'Freelance Facebook and Instagram Ads consultant in Dippach: Meta campaigns for Luxembourg and the Greater Region. Flat fee, no contract.',
       name: 'Facebook Ads consultant in Luxembourg',

@@ -42,6 +42,7 @@ const contentSources = (page, language) => {
   if (page === 'google-ads' || page === 'facebook-ads') return ['src/content/services.ts'];
   if (page === 'calculator') return ['src/content/calculator.ts'];
   if (page === 'luxembourg' || page === 'luxembourg-meta' || page === 'audit') return ['src/content/services-more.ts'];
+  if (page === 'seo-local' || page === 'geo') return ['src/content/services-search.ts'];
   if (page === 'guides') return ['src/content/guides.ts', 'src/content/guides-more.ts', 'src/content/calculator.ts'];
   if (page.startsWith('guide-')) return [moreGuidesSource.includes(`'${page}': {`) ? 'src/content/guides-more.ts' : 'src/content/guides.ts'];
   return ['src/content/legal.ts'];
@@ -83,7 +84,7 @@ fs.rmSync(path.join(dist, 'index.html'));
 writeRedirect('/', pageUrl('home', DEFAULT_LANGUAGE));
 for (const page of PAGES) {
   // Only pages that existed before every language got its own folder (Dec 2026).
-  if (page !== 'home' && page !== 'luxembourg' && page !== 'luxembourg-meta' && page !== 'audit') writeRedirect(legacySpanishPath(page), pageUrl(page, 'es'));
+  if (page !== 'home' && page !== 'luxembourg' && page !== 'luxembourg-meta' && page !== 'audit' && page !== 'seo-local' && page !== 'geo') writeRedirect(legacySpanishPath(page), pageUrl(page, 'es'));
 }
 console.log(`redirects: / and ${PAGES.length - 1} old Spanish URLs`);
 

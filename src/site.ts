@@ -14,7 +14,7 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/albertorodriguezcuarter
 // While empty, the contact form falls back to opening the visitor's email app.
 export const FORMSPREE_ENDPOINT = '';
 
-export const SERVICE_PAGES = ['google-ads', 'facebook-ads', 'luxembourg', 'luxembourg-meta', 'audit'] as const;
+export const SERVICE_PAGES = ['google-ads', 'facebook-ads', 'luxembourg', 'luxembourg-meta', 'audit', 'seo-local', 'geo'] as const;
 export type ServiceKey = (typeof SERVICE_PAGES)[number];
 
 export const GUIDE_PAGES = [
@@ -59,6 +59,16 @@ const SLUGS: Record<PageKey, Record<Language, string>> = {
     fr: 'audit-google-ads-gratuit',
     es: 'auditoria-google-ads-gratis',
     en: 'free-google-ads-audit',
+  },
+  'seo-local': {
+    fr: 'seo-local-luxembourg',
+    es: 'seo-local-luxemburgo',
+    en: 'local-seo-luxembourg',
+  },
+  geo: {
+    fr: 'geo-luxembourg',
+    es: 'geo-luxemburgo',
+    en: 'geo-luxembourg',
   },
   guides: { es: 'guias', en: 'guides', fr: 'guides' },
   'guide-google-ads-cost': {

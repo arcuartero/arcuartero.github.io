@@ -1,6 +1,7 @@
 import type { Language } from '../contexts/LanguageContext';
 import type { ServiceKey } from '../site';
 import { moreServices } from './services-more';
+import { searchServices } from './services-search';
 
 export interface ContentSection {
   title: string;
@@ -77,6 +78,7 @@ export const serviceUi: Record<Language, ServiceUi> = {
 
 export const services: Record<ServiceKey, Record<Language, ServiceContent>> = {
   ...moreServices,
+  ...searchServices,
   'google-ads': {
     es: {
       metaTitle: 'Gestión de Google Ads | Consultor freelance certificado | Admastr',
